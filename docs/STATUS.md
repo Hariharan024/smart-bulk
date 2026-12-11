@@ -27,14 +27,14 @@ Rough overall for the 11-item improvement list: **~25% done, ~75% remaining.**
 
 ## Live services
 
-Checked 2026-12-11: **all four services are stopped.**
+Checked 2026-12-11 after restart: **all four services are running.**
 
 | Service | Port | State |
 |---|---|---|
-| PostgreSQL | 5432 | ❌ down |
-| API | 4000 | ❌ down |
-| Admin console | 5173 | ❌ down |
-| Resident app | 8081 | ❌ down |
+| PostgreSQL | 5432 | ✅ up |
+| API | 4000 | ✅ up, `/api/health` 200 |
+| Admin console | 5173 | ✅ up, HTTP 200 |
+| Resident app | 8081 | ✅ up, HTTP 200 |
 
 Start order:
 
