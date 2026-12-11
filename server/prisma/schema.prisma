@@ -1,0 +1,288 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  RESIDENT
+  ADMIN
+}
+
+enum OrderType {
+  INDIVIDUAL
+  BULK
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  READY_FOR_DELIVERY
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  REFUNDED
+}
+
+enum PaymentMethod {
+  SIMULATED_UPI
+  SIMULATED_CARD
+  CASH_ON_DELIVERY
+}
+
+enum CampaignStatus {
+  DRAFT
+  OPEN
+  QUORUM_REACHED
+  ORDERED
+  CLOSED
+  CANCELLED
+}
+
+enum QuotationStatus {
+  SUBMITTED
+  SELECTED
+  REJECTED
+}
+
+enum DeliveryStatus {
+  PENDING
+  ASSIGNED
+  OUT_FOR_DELIVERY
+  DELIVERED
+  FAILED
+}
+
+model Community {
+  id         String   @id @default(cuid())
+  name       String
+  pinCode    String   @unique
+  area       String?
+  city       String   @default("Chennai")
+  state      String   @default("Tamil Nadu")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  residents  User[]
+  campaigns  Campaign[]
+  orders     Order[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  username     String   @unique
+  email        String   @unique
+  phone        String?  @unique
+  pinCode      String?
+  passwordHash String
+  role         Role     @default(RESIDENT)
+  address      String?
+  communityId  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  community    Community? @relation(fields: [communityId], references: [id], onDelete: SetNull)
+  cartItems    CartItem[]
+  orders       Order[]
+  participations CampaignParticipant[]
+  campaignsCreated Campaign[] @relation("CampaignCreator")
+
+  @@index([communityId])
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  icon        String    @default("🛒")
+  products    Product[]
+  createdAt   DateTime  @default(now())
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  brand       String?
+  unit        String
+  price       Decimal  @db.Decimal(10, 2)
+  mrp         Decimal? @db.Decimal(10, 2)
+  imageEmoji  String   @default("📦")
+  active      Boolean  @default(true)
+  categoryId  String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  category    Category  @relation(fields: [categoryId], references: [id])
+  cartItems   CartItem[]
+  orderItems  OrderItem[]
+  campaigns   Campaign[]
+
+  @@index([categoryId])
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([userId])
+}
+
+model Order {
+  id              String        @id @default(cuid())
+  code            String        @unique
+  userId          String
+  communityId     String?
+  type            OrderType     @default(INDIVIDUAL)
+  status          OrderStatus   @default(PENDING)
+  paymentStatus   PaymentStatus @default(UNPAID)
+  paymentMethod   PaymentMethod?
+  totalAmount     Decimal       @db.Decimal(12, 2)
+  deliveryAddress String
+  notes           String?
+  campaignId      String?
+  placedAt        DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  user      User       @relation(fields: [userId], references: [id])
+  community Community? @relation(fields: [communityId], references: [id], onDelete: SetNull)
+  campaign  Campaign?  @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  items     OrderItem[]
+  payment   Payment?
+  delivery  Delivery?
+
+  @@index([userId])
+  @@index([communityId])
+  @@index([status])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  productId String?
+  name      String
+  unit      String
+  unitPrice Decimal @db.Decimal(10, 2)
+  quantity  Int
+  lineTotal Decimal @db.Decimal(12, 2)
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+}
+
+model Payment {
+  id        String        @id @default(cuid())
+  orderId   String        @unique
+  amount    Decimal       @db.Decimal(12, 2)
+  method    PaymentMethod
+  status    PaymentStatus @default(PAID)
+  reference String        @unique
+  paidAt    DateTime      @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Delivery {
+  id          String         @id @default(cuid())
+  orderId     String         @unique
+  status      DeliveryStatus @default(PENDING)
+  agentName   String?
+  trackingNote String?
+  updatedAt   DateTime       @updatedAt
+  deliveredAt DateTime?
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Supplier {
+  id          String   @id @default(cuid())
+  name        String
+  contactName String?
+  email       String?
+  phone       String?
+  city        String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  quotations Quotation[]
+}
+
+model Campaign {
+  id             String         @id @default(cuid())
+  code           String         @unique
+  title          String
+  description    String?
+  productId      String
+  communityId    String
+  targetQuantity Int
+  unitPrice      Decimal        @db.Decimal(10, 2)
+  status         CampaignStatus @default(OPEN)
+  deadline       DateTime
+  createdById    String
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  product      Product               @relation(fields: [productId], references: [id])
+  community    Community             @relation(fields: [communityId], references: [id])
+  createdBy    User                  @relation("CampaignCreator", fields: [createdById], references: [id])
+  participants CampaignParticipant[]
+  quotations   Quotation[]
+  orders       Order[]
+
+  @@index([communityId])
+  @@index([status])
+}
+
+model CampaignParticipant {
+  id         String   @id @default(cuid())
+  campaignId String
+  userId     String
+  quantity   Int
+  joinedAt   DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, userId])
+  @@index([userId])
+}
+
+model Quotation {
+  id           String          @id @default(cuid())
+  campaignId   String
+  supplierId   String
+  unitPrice    Decimal         @db.Decimal(10, 2)
+  leadTimeDays Int
+  validUntil   DateTime?
+  notes        String?
+  status       QuotationStatus @default(SUBMITTED)
+  createdAt    DateTime        @default(now())
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  supplier Supplier @relation(fields: [supplierId], references: [id])
+
+  @@unique([campaignId, supplierId])
+  @@index([campaignId])
+}
