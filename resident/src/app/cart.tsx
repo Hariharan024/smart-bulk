@@ -12,6 +12,7 @@ import { QuantityStepper } from '@/components/ui/quantity-stepper';
 import { Colors, Fonts, Radius } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { useCart, type CartItem } from '@/lib/cart';
+import { productImageSource } from '@/lib/product-images';
 import { fetchProducts } from '@/lib/products';
 import type { ProductView } from '@/lib/types';
 
@@ -252,15 +253,16 @@ function CartLine({
   const { product, quantity } = item;
   const [imageFailed, setImageFailed] = useState(false);
   const lineTotal = product.price * quantity;
-  const showImage = Boolean(product.imageUrl) && !imageFailed;
+  const imageSource = productImageSource(product);
+  const showImage = Boolean(imageSource) && !imageFailed;
 
   return (
     <View style={styles.line}>
       <View style={styles.lineTop}>
         <View style={[styles.lineImage, { backgroundColor: product.tint }]}>
-          {showImage && product.imageUrl ? (
+          {showImage && imageSource ? (
             <Image
-              source={{ uri: product.imageUrl }}
+              source={imageSource}
               style={styles.lineImageFill}
               contentFit="cover"
               transition={150}

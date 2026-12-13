@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { QuantityStepper } from '@/components/ui/quantity-stepper';
 import { Colors, Fonts, Radius } from '@/constants/theme';
+import { productImageSource } from '@/lib/product-images';
 import type { ProductView } from '@/lib/types';
 
 type ProductCardProps = {
@@ -34,7 +35,8 @@ export function ProductCard({
 }: ProductCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const inCart = quantity > 0;
-  const showImage = Boolean(product.imageUrl) && !imageFailed;
+  const imageSource = productImageSource(product);
+  const showImage = Boolean(imageSource) && !imageFailed;
 
   return (
     <View style={[styles.card, compact && styles.cardCompact]}>
@@ -48,9 +50,9 @@ export function ProductCard({
           { backgroundColor: product.tint },
         ]}
       >
-        {showImage && product.imageUrl ? (
+        {showImage && imageSource ? (
           <Image
-            source={{ uri: product.imageUrl }}
+            source={imageSource}
             style={styles.image}
             contentFit="cover"
             transition={200}

@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { QuantityStepper } from '@/components/ui/quantity-stepper';
 import { Colors, Fonts, Radius } from '@/constants/theme';
 import { useCart } from '@/lib/cart';
+import { productImageSource } from '@/lib/product-images';
 import { fetchProduct, fetchProducts } from '@/lib/products';
 import type { ProductView } from '@/lib/types';
 
@@ -99,7 +100,8 @@ export default function ProductScreen() {
   const savings = Math.max(0, product.mrp - product.price);
   const discount = product.mrp > product.price ? Math.round((savings / product.mrp) * 100) : 0;
   const inCart = quantityFor(product.id);
-  const showImage = Boolean(product.imageUrl) && !imageFailed;
+  const imageSource = productImageSource(product);
+  const showImage = Boolean(imageSource) && !imageFailed;
 
   return (
     <ScreenShell>
@@ -113,9 +115,9 @@ export default function ProductScreen() {
 
       <View style={[styles.main, wide && styles.mainWide]}>
         <View style={[styles.gallery, { backgroundColor: product.tint }]}>
-          {showImage && product.imageUrl ? (
+          {showImage && imageSource ? (
             <Image
-              source={{ uri: product.imageUrl }}
+              source={imageSource}
               style={styles.galleryImage}
               contentFit="cover"
               transition={220}

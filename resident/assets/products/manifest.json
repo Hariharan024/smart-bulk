@@ -1,0 +1,1645 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-13T13:21:18+00:00",
+  "project": "Smart Bulk",
+  "catalogueSize": 32,
+  "assetKey": "productId is the stable asset slug, derived from the seeded product name. It is not the database cuid, which is generated at runtime; the database was not read or modified.",
+  "imageSpec": {
+    "format": "webp",
+    "width": 1024,
+    "height": 1024,
+    "aspect": "1:1",
+    "webpQuality": 86,
+    "colourSpace": "sRGB"
+  },
+  "verificationMethod": [
+    "Product names, brands, units and categories were read from server/prisma/seed.js.",
+    "Candidate media and licence metadata were read from the Wikimedia Commons API (action=query, prop=imageinfo, iiprop=extmetadata).",
+    "Only CC0, public domain, CC BY and CC BY-SA files were accepted; NC, ND, GFDL-only and unknown licences were rejected.",
+    "Every downloaded file was decoded, normalised and re-checked for format and 1024x1024 dimensions.",
+    "Each output has a SHA-256 digest; duplicate digests would be flagged."
+  ],
+  "summary": {
+    "ready": 30,
+    "pending": 2,
+    "duplicates": 0,
+    "totalBytes": 3686404
+  },
+  "attribution": "Each entry records its author, file page and licence. CC BY and CC BY-SA assets require attribution; CC BY-SA also requires share-alike for adaptations. No credits are displayed in the app yet.",
+  "products": [
+    {
+      "productId": "sona-masoori-rice",
+      "productName": "Sona Masoori Rice",
+      "brand": "India Gate",
+      "unit": "25 kg bag",
+      "category": "Staples",
+      "emoji": "🍚",
+      "file": "sona-masoori-rice.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Raw white rice close-up. Generic medium-grain rice, not an India Gate 25 kg pack. Source is 480x480, upscaled to 1024.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 74642,
+          "sha256": "623172aa8147ddd7575f438ba087600e46e6be92de671350b28b1d83d9f75df6"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:White rice.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:White_rice.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/White_rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/White_rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "artist": "Lucy Gull",
+        "credit": "Own work",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "white rice"
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Lucy Gull / Wikimedia Commons / CC BY-SA 3.0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "whole-wheat-atta",
+      "productName": "Whole Wheat Atta",
+      "brand": "Aashirvaad",
+      "unit": "10 kg pack",
+      "category": "Staples",
+      "emoji": "🌾",
+      "file": "whole-wheat-atta.webp",
+      "status": "ready",
+      "packaging": "genuine-brand",
+      "notes": "Genuine Aashirvaad whole wheat atta pack with a bowl of flour. Pack size may differ from the 10 kg SKU.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 298196,
+          "sha256": "76a6da188723a15df7f1e3c83b045fae5c7a8cb93f28635ba4c10eb46c0428c2"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Atta-05.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Atta-05.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Atta-05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Atta-05.jpg/1920px-Atta-05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Nga Ahorangi",
+        "credit": "Own work",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Atta flour"
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Nga Ahorangi / Wikimedia Commons / CC BY-SA 4.0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "toor-dal",
+      "productName": "Toor Dal",
+      "brand": "Tata Sampann",
+      "unit": "5 kg pack",
+      "category": "Staples",
+      "emoji": "🫘",
+      "file": "toor-dal.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Raw toor dal in a bowl. Accurate product; pink patterned cloth background, not a neutral studio set.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 266864,
+          "sha256": "7d16558dd2b449068f22b732b9c701d9d010fb4fc444423764ff95032305349a"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Tur Dal.JPG",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Tur_Dal.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Tur_Dal.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Tur_Dal.JPG/1920px-Tur_Dal.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Miansari66",
+        "credit": "Own work",
+        "licence": "Public domain",
+        "licenceUrl": "",
+        "description": "Tur Dal or Toor dal, Arhar Ki dal"
+      },
+      "rights": {
+        "attributionRequired": false,
+        "shareAlike": false,
+        "commercialUse": "allowed"
+      },
+      "attribution": "Miansari66 / Wikimedia Commons / Public domain",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "sunflower-oil",
+      "productName": "Sunflower Oil",
+      "brand": "Fortune",
+      "unit": "5 L can",
+      "category": "Staples",
+      "emoji": "🌻",
+      "file": "sunflower-oil.webp",
+      "status": "ready",
+      "packaging": "different-brand",
+      "notes": "Refined sunflower oil bottle. Different brand and 1 L format, not the Fortune 5 L can.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 87886,
+          "sha256": "829f3c18c000adfa73f861e774877ff3801c4a0b8566b40f86d8fd464947d830"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Bottle 1 liter Sunflower refined oil.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Bottle_1_liter_Sunflower_refined_oil.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Bottle_1_liter_Sunflower_refined_oil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Bottle_1_liter_Sunflower_refined_oil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "artist": "Exgsp Gmbh LLC BOTTLE 1 liter Sunflower refined oil",
+        "credit": "Own work",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Refined deodorized sunflower oil manufactured from the natural sunflower seeds without chemical treatment. The color range of sunflower oil is from clear light yellow to golden hue. Sunflower oil consists of vitamins and a number of useful substances. The main part is made up by vitamin E, also consists of vitamins A, D, vegetable fats, which improve the process of metabolism and strengthen immune"
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Exgsp Gmbh LLC BOTTLE 1 liter Sunflower refined oil / Wikimedia Commons / CC BY-SA 4.0",
+      "transformation": {
+        "fit": "contain",
+        "canvas": "sampled edge colour",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "groundnut-oil",
+      "productName": "Groundnut Oil",
+      "brand": "Idhayam",
+      "unit": "5 L can",
+      "category": "Staples",
+      "emoji": "🥜",
+      "file": "groundnut-oil.webp",
+      "status": "ready",
+      "packaging": "different-brand",
+      "notes": "Peanut (groundnut) oil bottles. Different brand and small format, not the Idhayam 5 L can.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 105088,
+          "sha256": "0ee045907061853cbef2dac7d66e026aae8819ac08141fae6cc74978927fdd66"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Dune Aura Peanuts Oil Bottle.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Dune_Aura_Peanuts_Oil_Bottle.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Dune_Aura_Peanuts_Oil_Bottle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Dune_Aura_Peanuts_Oil_Bottle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "artist": "Dunesaura",
+        "credit": "Own work",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "description": "Cold-pressed mustard oil bottles by Dune Aura Industries Private Limited, Gurugram, Haryana, India"
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": false,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Dunesaura / Wikimedia Commons / CC BY 4.0",
+      "transformation": {
+        "fit": "contain",
+        "canvas": "sampled edge colour",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "tomatoes",
+      "productName": "Tomatoes",
+      "brand": "Local farm",
+      "unit": "1 kg",
+      "category": "Fresh Produce",
+      "emoji": "🍅",
+      "file": "tomatoes.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Fresh red tomatoes on a white background.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 31812,
+          "sha256": "f1846e166da4592a0c0073fee90030ab8b9bdfd6122afd7cdbb386b06f37e26e"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Red tomatoes. img 20.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Red_tomatoes._img_20.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Red_tomatoes._img_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Red_tomatoes._img_20.jpg/1920px-Red_tomatoes._img_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Dmitry Makeev",
+        "credit": "Own work",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Red tomatoes."
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Dmitry Makeev / Wikimedia Commons / CC BY-SA 4.0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "onions",
+      "productName": "Onions",
+      "brand": "Local farm",
+      "unit": "1 kg",
+      "category": "Fresh Produce",
+      "emoji": "🧅",
+      "file": "onions.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Whole, halved and sliced onion on a wooden board.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 166978,
+          "sha256": "d4f086179a60b58a6f3ccc79805fce8bb509a7de517b70f5768985c8d7f547f1"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Onion.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Onion.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Onion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Onion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "artist": "Donovan Govan.",
+        "credit": "Image taken by me using a Canon PowerShot G3 (reference 7908).",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Bulbes d'oignons"
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Donovan Govan. / Wikimedia Commons / CC BY-SA 3.0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "potatoes",
+      "productName": "Potatoes",
+      "brand": "Local farm",
+      "unit": "1 kg",
+      "category": "Fresh Produce",
+      "emoji": "🥔",
+      "file": "potatoes.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Pile of fresh potatoes. Generic loose produce, not a branded 1 kg bag.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 266612,
+          "sha256": "4431a7fd321ce81e56aa8799050a1e0490418f7757ed3acc2b3165ce05d649f3"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Patates.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Patates.jpg/1920px-Patates.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Scott Bauer, USDA ARS",
+        "credit": "This image was released by the Agricultural Research Service , the research agency of the United States Department of Agriculture , with the ID K9152-1 (next) .",
+        "licence": "Public domain",
+        "licenceUrl": "",
+        "description": "Different potato varieties. – The potato is the vegetable of choice in the United States. On average, Americans devour about 65 kg of them per year. New potato releases by ARS scientists give us even more choices of potatoes to eat."
+      },
+      "rights": {
+        "attributionRequired": false,
+        "shareAlike": false,
+        "commercialUse": "allowed"
+      },
+      "attribution": "Scott Bauer, USDA ARS / Wikimedia Commons / Public domain",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "bananas",
+      "productName": "Bananas",
+      "brand": "Local farm",
+      "unit": "1 dozen",
+      "category": "Fresh Produce",
+      "emoji": "🍌",
+      "file": "bananas.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Bunch of ripe bananas isolated on white.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 42002,
+          "sha256": "67161f867bbf6d5ff11491c670360d1a54cba7cd6ee78a930496ddbbaf2df4a4"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Bananas (white background).jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Bananas_(white_background).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Bananas_%28white_background%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Bananas_%28white_background%29.jpg/1920px-Bananas_%28white_background%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Justus Blümer from Deutschland",
+        "credit": "Bananen Uploaded by Common Good",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "description": "Bananen."
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": false,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Justus Blümer from Deutschland / Wikimedia Commons / CC BY 2.0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "milk",
+      "productName": "Milk",
+      "brand": "Aavin",
+      "unit": "1 L pouch",
+      "category": "Dairy & Eggs",
+      "emoji": "🥛",
+      "file": "milk.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Glass of fresh milk. No Aavin pouch shown.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 100792,
+          "sha256": "644bc195676dc1537420d3f921387f774707fd93058e2cb1b77b0e271ca5f584"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Glass of milk.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Glass_of_milk.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Glass_of_milk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Glass_of_milk.jpg/1920px-Glass_of_milk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Santeri Viinamäki",
+        "credit": "Own work",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Glass of milk on table."
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Santeri Viinamäki / Wikimedia Commons / CC BY-SA 4.0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "curd",
+      "productName": "Curd",
+      "brand": "Aavin",
+      "unit": "500 g tub",
+      "category": "Dairy & Eggs",
+      "emoji": "🥣",
+      "file": "curd.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Thick set curd in a white bowl on a white background.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 125868,
+          "sha256": "deedfa388df566d9bf09f837f1e1a34e2146782723788234563240a96b5d49d2"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Yoghurt in bowl.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Yoghurt_in_bowl.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/Yoghurt_in_bowl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Yoghurt_in_bowl.jpg/1920px-Yoghurt_in_bowl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Kris Miller from Issaquah",
+        "credit": "https://www.flickr.com/photos/61022450@N00/2441500",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "description": "Yoghurt: Draining the yogurt for the sauce. It looked so cool in the white on white shot."
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": false,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Kris Miller from Issaquah / Wikimedia Commons / CC BY 2.0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "paneer",
+      "productName": "Paneer",
+      "brand": "Amul",
+      "unit": "200 g pack",
+      "category": "Dairy & Eggs",
+      "emoji": "🧀",
+      "file": "paneer.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Fresh paneer block and cubes. Accurate product; checked cloth background.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 187586,
+          "sha256": "91ee96cb5444cdb4fd3059c23a8db35cdf85903f9bc1cefdbd58840c8dfc7453"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Panir Paneer Indian cheese fresh.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Panir_Paneer_Indian_cheese_fresh.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Panir_Paneer_Indian_cheese_fresh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Panir_Paneer_Indian_cheese_fresh.jpg/1920px-Panir_Paneer_Indian_cheese_fresh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Sonja Pauen - Stanhopea",
+        "credit": "Own work",
+        "licence": "CC BY 2.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0/de/deed.en",
+        "description": "Paneer - Indian cheese from cow’s milk, bought and produced in Germany"
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": false,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Sonja Pauen - Stanhopea / Wikimedia Commons / CC BY 2.0 de",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "eggs",
+      "productName": "Eggs",
+      "brand": "Farm fresh",
+      "unit": "30 pack",
+      "category": "Dairy & Eggs",
+      "emoji": "🥚",
+      "file": "eggs.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Six brown eggs on a wooden surface. Does not show the 30-egg pack.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 65298,
+          "sha256": "62731dd99b8feaa39812ae895220b6fe42009e636f94f2ca8f55241ec56fa833"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Six eggs views from the top on a white background.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Six_eggs_views_from_the_top_on_a_white_background.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Six_eggs_views_from_the_top_on_a_white_background.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Six_eggs_views_from_the_top_on_a_white_background.jpg/1920px-Six_eggs_views_from_the_top_on_a_white_background.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "TudorTulok",
+        "credit": "Own work",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "The picture was on an eggshell-white background, the eggs were from Sainsbury's"
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "TudorTulok / Wikimedia Commons / CC BY-SA 4.0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "biscuits-family-pack",
+      "productName": "Biscuits Family Pack",
+      "brand": "Britannia",
+      "unit": "800 g",
+      "category": "Snacks",
+      "emoji": "🍪",
+      "file": "biscuits-family-pack.webp",
+      "status": "ready",
+      "packaging": "genuine-brand",
+      "notes": "Genuine Britannia Vita Marie Gold biscuit pack. Same brand, different Britannia SKU from the 800 g assorted family pack.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 128730,
+          "sha256": "46c8bce46611f08a53b72ced4513491d82f8172b4d6777989b40394439570dbb"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Britannia industries ltd product.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Britannia_industries_ltd_product.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Britannia_industries_ltd_product.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Britannia_industries_ltd_product.jpg/1920px-Britannia_industries_ltd_product.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Sahana CP",
+        "credit": "Own work",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "britannia logo"
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Sahana CP / Wikimedia Commons / CC BY-SA 4.0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "mixture",
+      "productName": "Mixture",
+      "brand": "A2B",
+      "unit": "500 g",
+      "category": "Snacks",
+      "emoji": "🥨",
+      "file": "mixture.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Bowl of Indian namkeen mixture. Accurate product type; shallow depth of field and serving scene, not an A2B pack.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 209948,
+          "sha256": "9b62b7eab0943546e0b69e914cc21ef68d68543a666255af828a2ea62d3cbe81"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Indian Snack in a bowl (Namkeen).jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Indian_Snack_in_a_bowl_(Namkeen).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Indian_Snack_in_a_bowl_%28Namkeen%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Indian_Snack_in_a_bowl_%28Namkeen%29.jpg/1920px-Indian_Snack_in_a_bowl_%28Namkeen%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Prashant Sahu",
+        "credit": "Own work",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "A shop of Indian Namkeen."
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Prashant Sahu / Wikimedia Commons / CC BY-SA 4.0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "detergent-powder",
+      "productName": "Detergent Powder",
+      "brand": "Surf Excel",
+      "unit": "4 kg pack",
+      "category": "Household",
+      "emoji": "🧺",
+      "file": "detergent-powder.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Generic laundry detergent powder with a scoop on white. Not a Surf Excel pack. Source is 1010x755, modest resolution.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 18232,
+          "sha256": "8fa6040e0164fb8cb201d4216a3975e452794378ecb2b52595f41a7467a69579"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Plastic spoon n Laundry detergent n Washing powder in white.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Plastic_spoon_n_Laundry_detergent_n_Washing_powder_in_white.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Plastic_spoon_n_Laundry_detergent_n_Washing_powder_in_white.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Plastic_spoon_n_Laundry_detergent_n_Washing_powder_in_white.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "artist": "Lebacno",
+        "credit": "Own work",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "白色的 洗衣粉 和量 匙"
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Lebacno / Wikimedia Commons / CC BY-SA 3.0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "dishwash-liquid",
+      "productName": "Dishwash Liquid",
+      "brand": "Vim",
+      "unit": "1 L bottle",
+      "category": "Household",
+      "emoji": "🫧",
+      "file": "dishwash-liquid.webp",
+      "status": "ready",
+      "packaging": "different-brand",
+      "notes": "Washing-up liquid bottle. Different brand (Asda) from the Vim 1 L SKU.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 35024,
+          "sha256": "dfe9f7654ea1a1622edc1b1c8fbe27b5830c89ee242c4aff09d454b66cf911bf"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Asda Smartprice Washing up liquid.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Asda_Smartprice_Washing_up_liquid.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Asda_Smartprice_Washing_up_liquid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Asda_Smartprice_Washing_up_liquid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "artist": "Oxfordmale",
+        "credit": "Self-photographed",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "An image showing a bottle of Asda Smartprice washing up liquid."
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Oxfordmale / Wikimedia Commons / CC BY-SA 4.0",
+      "transformation": {
+        "fit": "contain",
+        "canvas": "sampled edge colour",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "floor-cleaner",
+      "productName": "Floor Cleaner",
+      "brand": "Lizol",
+      "unit": "2 L bottle",
+      "category": "Household",
+      "emoji": "🧹",
+      "file": null,
+      "status": "pending",
+      "packaging": "pending",
+      "notes": "No licensed bottle-only photograph of a floor-cleaner liquid was found. The existing Commons file is a floor-cleaning machine, so it was rejected. Pending a genuine Lizol packshot or studio photo."
+    },
+    {
+      "productId": "bath-soap",
+      "productName": "Bath Soap",
+      "brand": "Dove",
+      "unit": "6 pack",
+      "category": "Personal Care",
+      "emoji": "🧼",
+      "file": "bath-soap.webp",
+      "status": "ready",
+      "packaging": "genuine-brand",
+      "notes": "Genuine Dove beauty bar. Single bar, not the 6-pack.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 75266,
+          "sha256": "44249a4f4c3515cc2cbe62158432fe66731b668740896f133d2139d91b71bd18"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Sabonete Dove.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Sabonete_Dove.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Sabonete_Dove.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Sabonete_Dove.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "artist": "",
+        "credit": "",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "description": ""
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Unknown author / Wikimedia Commons / CC BY-SA 2.5",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "toothpaste",
+      "productName": "Toothpaste",
+      "brand": "Colgate",
+      "unit": "200 g tube",
+      "category": "Personal Care",
+      "emoji": "🪥",
+      "file": "toothpaste.webp",
+      "status": "ready",
+      "packaging": "genuine-brand",
+      "notes": "Genuine Colgate toothpaste pump dispenser. Same brand, different format from the 200 g tube.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 99150,
+          "sha256": "9879ce8c59fe36671967b1de2fc682a5bea18ef203bd124e3de3be143112e5f9"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Colgate Toothpaste Pump Dispenser.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Colgate_Toothpaste_Pump_Dispenser.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Colgate_Toothpaste_Pump_Dispenser.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Colgate_Toothpaste_Pump_Dispenser.jpg/1920px-Colgate_Toothpaste_Pump_Dispenser.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Editor182 ( talk )",
+        "credit": "I ( Editor182 ( talk )) created this work entirely by myself. Transferred from en.wikipedia",
+        "licence": "Public domain",
+        "licenceUrl": "",
+        "description": "Colgate Toothpaste Pump Dispenser"
+      },
+      "rights": {
+        "attributionRequired": false,
+        "shareAlike": false,
+        "commercialUse": "allowed"
+      },
+      "attribution": "Editor182 ( talk ) / Wikimedia Commons / Public domain",
+      "transformation": {
+        "fit": "contain",
+        "canvas": "sampled edge colour",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "basmati-rice",
+      "productName": "Basmati Rice",
+      "brand": "Daawat",
+      "unit": "5 kg bag",
+      "category": "Staples",
+      "emoji": "🍛",
+      "file": "basmati-rice.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Raw long-grain basmati rice in a bowl. Not a Daawat 5 kg bag.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 87422,
+          "sha256": "45cfbf5e38aad1f3b9d5c0f5b6e98b549cb5a84fd560307b5ea8de25c99c99e2"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Raw Basmati Rice.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Raw_Basmati_Rice.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Raw_Basmati_Rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Raw_Basmati_Rice.jpg/1920px-Raw_Basmati_Rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Gaurav Dhwaj Khadka",
+        "credit": "Own work",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Raw Basmati Rice."
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Gaurav Dhwaj Khadka / Wikimedia Commons / CC BY-SA 4.0",
+      "transformation": {
+        "fit": "contain",
+        "canvas": "sampled edge colour",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "chana-dal",
+      "productName": "Chana Dal",
+      "brand": "Tata Sampann",
+      "unit": "2 kg pack",
+      "category": "Staples",
+      "emoji": "🫛",
+      "file": "chana-dal.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Raw chana dal (split Bengal gram) in a bowl on a grey surface.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 192804,
+          "sha256": "4588dc427bbd6dcf57f6be928ea281f6781abfd1d5e67ffe4e94c2d50f4e211c"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Chana dal.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Chana_dal.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Chana_dal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Chana_dal.jpg/1920px-Chana_dal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Maheshshinde",
+        "credit": "Own work",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "chana dal"
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Maheshshinde / Wikimedia Commons / CC BY-SA 4.0",
+      "transformation": {
+        "fit": "contain",
+        "canvas": "sampled edge colour",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "maida",
+      "productName": "Maida",
+      "brand": "Pillsbury",
+      "unit": "2 kg pack",
+      "category": "Staples",
+      "emoji": "🥖",
+      "file": "maida.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Fine refined flour in a glass bowl on white. Generic maida, not a Pillsbury 2 kg pack.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 54390,
+          "sha256": "9a8b8756ea42ba0bf33bc833d9697ebb65d2c68b35201fa4e095bb0bb4b73e16"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:All-Purpose Flour (4107895947).jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:All-Purpose_Flour_(4107895947).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/All-Purpose_Flour_%284107895947%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/All-Purpose_Flour_%284107895947%29.jpg/1920px-All-Purpose_Flour_%284107895947%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Veganbaking.net from USA",
+        "credit": "All-Purpose Flour",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "description": "All-Purpose Flour"
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Veganbaking.net from USA / Wikimedia Commons / CC BY-SA 2.0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "carrots",
+      "productName": "Carrots",
+      "brand": "Local farm",
+      "unit": "1 kg",
+      "category": "Fresh Produce",
+      "emoji": "🥕",
+      "file": "carrots.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Bunch of fresh carrots on a pale background.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 100348,
+          "sha256": "ebabb8234ad442c0e4d93b5936c5f41365f0d0472293c86ffd2b68fb222ef88d"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Houston carrots (Unsplash).jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Houston_carrots_(Unsplash).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Houston_carrots_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Houston_carrots_%28Unsplash%29.jpg/1920px-Houston_carrots_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Gabriel Gurrola gabrielgurrola",
+        "credit": "https://unsplash.com/photos/ZiEzxxXDH5s Image at the Wayback Machine Gallery at the Wayback Machine",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "description": "Houston, United States"
+      },
+      "rights": {
+        "attributionRequired": false,
+        "shareAlike": false,
+        "commercialUse": "allowed"
+      },
+      "attribution": "Gabriel Gurrola gabrielgurrola / Wikimedia Commons / CC0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "green-chillies",
+      "productName": "Green Chillies",
+      "brand": "Local farm",
+      "unit": "250 g",
+      "category": "Fresh Produce",
+      "emoji": "🌶️",
+      "file": "green-chillies.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Fresh green chillies in a jute sack.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 418964,
+          "sha256": "31f90e433ffc9da81303f51f8015c7cd23e8033fa8e9fbe64b35c3eaa01706a2"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Green chillies.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Green_chillies.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Green_chillies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Green_chillies.jpg/1920px-Green_chillies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Rajesh Dangi",
+        "credit": "own work by the original uploader",
+        "licence": "CC BY 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+        "description": "Green Chillies sold in HAL market in Bangalore, Bangalore, June 2007"
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": false,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Rajesh Dangi / Wikimedia Commons / CC BY 2.5",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "apples",
+      "productName": "Apples",
+      "brand": "Himachal farm",
+      "unit": "1 kg",
+      "category": "Fresh Produce",
+      "emoji": "🍎",
+      "file": "apples.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Single crisp red apple isolated on white.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 118218,
+          "sha256": "7d91155ab819e4d3ecbadfe778643d33546090867f5b29b4e9f1dbf43369813c"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Red Apple.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Red_Apple.jpg/1920px-Red_Apple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Abhijit Tembhekar from Mumbai, India",
+        "credit": "Nikon D80 Apple",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "description": "Red Apple. Used white paper behind apple and above apple and bounced SB-600 at 1/4th power."
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": false,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "butter",
+      "productName": "Butter",
+      "brand": "Amul",
+      "unit": "500 g",
+      "category": "Dairy & Eggs",
+      "emoji": "🧈",
+      "file": "butter.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Block of table butter on a white plate. Generic, not an Amul 500 g pack.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 42764,
+          "sha256": "cd93194ce871424bf8d47749daed5f30813a34438bcacd3eff54cedf27d1255a"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Block of butter 20200928 080201.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Block_of_butter_20200928_080201.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Block_of_butter_20200928_080201.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Block_of_butter_20200928_080201.jpg/1920px-Block_of_butter_20200928_080201.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Salicyna",
+        "credit": "Own work",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "A block of butter."
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Salicyna / Wikimedia Commons / CC BY-SA 4.0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "ghee",
+      "productName": "Ghee",
+      "brand": "Aavin",
+      "unit": "500 ml",
+      "category": "Dairy & Eggs",
+      "emoji": "🫙",
+      "file": "ghee.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Bowl of pure cow ghee. Generic, not an Aavin 500 ml jar.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 78730,
+          "sha256": "5541463b265667655fd27797e7bc10757ea7eec1c842b1f162a0ebe50632a15c"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Pure Ghee-Homemade-Maharashtra.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Pure_Ghee-Homemade-Maharashtra.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Pure_Ghee-Homemade-Maharashtra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Pure_Ghee-Homemade-Maharashtra.jpg/1920px-Pure_Ghee-Homemade-Maharashtra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Phadke09",
+        "credit": "Own work",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Pure Ghee"
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Phadke09 / Wikimedia Commons / CC BY-SA 4.0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "instant-noodles",
+      "productName": "Instant Noodles",
+      "brand": "Maggi",
+      "unit": "12 pack",
+      "category": "Snacks",
+      "emoji": "🍜",
+      "file": "instant-noodles.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Dry instant-noodle block on a plain grey background. Not a Maggi 12-pack.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 163728,
+          "sha256": "e1d6ccb3bf97ab73c000f554111bea2f04398e6343bb5b191274c51023afeedf"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Typical instant noodles (1).jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Typical_instant_noodles_(1).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Typical_instant_noodles_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Typical_instant_noodles_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "artist": "Ninosan",
+        "credit": "File:Typical_instant_noodles.jpg",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "description": "Makaron błyskawiczny"
+      },
+      "rights": {
+        "attributionRequired": false,
+        "shareAlike": false,
+        "commercialUse": "allowed"
+      },
+      "attribution": "Ninosan / Wikimedia Commons / CC0",
+      "transformation": {
+        "fit": "cover",
+        "canvas": "centre square crop",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "toilet-cleaner",
+      "productName": "Toilet Cleaner",
+      "brand": "Harpic",
+      "unit": "1 L",
+      "category": "Household",
+      "emoji": "🚽",
+      "file": null,
+      "status": "pending",
+      "packaging": "pending",
+      "notes": "No licensed bottle-only photograph of a toilet cleaner was found. Existing options show a hand spraying into a toilet bowl, which is unsuitable for a product card. Pending a genuine Harpic packshot or studio photo."
+    },
+    {
+      "productId": "shampoo",
+      "productName": "Shampoo",
+      "brand": "Clinic Plus",
+      "unit": "650 ml",
+      "category": "Personal Care",
+      "emoji": "🧴",
+      "file": "shampoo.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Plain white shampoo bottle with a red cap. Brand-free, not a Clinic Plus 650 ml pack.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 9578,
+          "sha256": "b5d6680b81fce6c0ce814024bb182e35d7e90bad4a299bfb9b2459a7c4540cc5"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Shampoo Bottle made of PLA-Blend Bio-Flex.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Shampoo_Bottle_made_of_PLA-Blend_Bio-Flex.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Shampoo_Bottle_made_of_PLA-Blend_Bio-Flex.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Shampoo_Bottle_made_of_PLA-Blend_Bio-Flex.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "artist": "F. Kesselring, FKuR Willich",
+        "credit": "F. Kesselring, FKuR Willich",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "description": "Shampoo_Bottle_made_of_PLA-Blend_Bio-Flex"
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "F. Kesselring, FKuR Willich / Wikimedia Commons / CC BY-SA 3.0 de",
+      "transformation": {
+        "fit": "contain",
+        "canvas": "sampled edge colour",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    },
+    {
+      "productId": "handwash",
+      "productName": "Handwash",
+      "brand": "Dettol",
+      "unit": "750 ml",
+      "category": "Personal Care",
+      "emoji": "🧴",
+      "file": "handwash.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Plain pump bottle of blue liquid hand soap. Brand-free, not a Dettol 750 ml refill.",
+      "verification": {
+        "subject": "verified against product name and unit",
+        "licence": "verified via Wikimedia Commons imageinfo API",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/jpeg"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 33484,
+          "sha256": "428af59f40bec259a3f31bcb014bd2e27d48bbc27847c51630c143fdd29e5a1d"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Wikimedia Commons",
+        "fileTitle": "File:Hand sanitizer bottle.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Hand_sanitizer_bottle.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Hand_sanitizer_bottle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Hand_sanitizer_bottle.jpg/1920px-Hand_sanitizer_bottle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "artist": "Wikibantu",
+        "credit": "Own work",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "hand sanitizer bottle"
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution"
+      },
+      "attribution": "Wikibantu / Wikimedia Commons / CC BY-SA 4.0",
+      "transformation": {
+        "fit": "contain",
+        "canvas": "sampled edge colour",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86
+      }
+    }
+  ]
+}

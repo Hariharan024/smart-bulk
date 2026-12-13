@@ -1,15 +1,41 @@
 import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { Button } from '@/components/ui/button';
 import { Colors, Fonts, Layout, Radius } from '@/constants/theme';
+import { productImageSource } from '@/lib/product-images';
 
 const HERO_ITEMS = [
-  { emoji: '🍚', name: 'Sona Masoori', price: '₹1,120', tint: '#fef3c7' },
-  { emoji: '🌻', name: 'Sunflower oil', price: '₹655', tint: '#fef9c3' },
-  { emoji: '🥛', name: 'Toned milk', price: '₹52', tint: '#e0f2fe' },
-  { emoji: '🥚', name: 'Farm eggs', price: '₹195', tint: '#ffedd5' },
+  {
+    emoji: '🍚',
+    name: 'Sona Masoori',
+    productName: 'Sona Masoori Rice',
+    price: '₹1,120',
+    tint: '#fef3c7',
+  },
+  {
+    emoji: '🌻',
+    name: 'Sunflower oil',
+    productName: 'Sunflower Oil',
+    price: '₹655',
+    tint: '#fef9c3',
+  },
+  {
+    emoji: '🥛',
+    name: 'Toned milk',
+    productName: 'Milk',
+    price: '₹52',
+    tint: '#e0f2fe',
+  },
+  {
+    emoji: '🥚',
+    name: 'Farm eggs',
+    productName: 'Eggs',
+    price: '₹195',
+    tint: '#ffedd5',
+  },
 ];
 
 export function Hero({ onJump }: { onJump: (section: string) => void }) {
@@ -67,17 +93,30 @@ export function Hero({ onJump }: { onJump: (section: string) => void }) {
           </View>
 
           <View style={styles.tileGrid}>
-            {HERO_ITEMS.map((item) => (
-              <View key={item.name} style={styles.tile}>
-                <View style={[styles.tileImage, { backgroundColor: item.tint }]}>
-                  <Text style={styles.tileEmoji}>{item.emoji}</Text>
+            {HERO_ITEMS.map((item) => {
+              const imageSource = productImageSource({ name: item.productName });
+              return (
+                <View key={item.name} style={styles.tile}>
+                  <View style={[styles.tileImage, { backgroundColor: item.tint }]}>
+                    {imageSource ? (
+                      <Image
+                        source={imageSource}
+                        style={styles.tileImageFill}
+                        contentFit="cover"
+                        transition={150}
+                        accessibilityLabel={item.name}
+                      />
+                    ) : (
+                      <Text style={styles.tileEmoji}>{item.emoji}</Text>
+                    )}
+                  </View>
+                  <Text style={styles.tileName} numberOfLines={1}>
+                    {item.name}
+                  </Text>
+                  <Text style={styles.tilePrice}>{item.price}</Text>
                 </View>
-                <Text style={styles.tileName} numberOfLines={1}>
-                  {item.name}
-                </Text>
-                <Text style={styles.tilePrice}>{item.price}</Text>
-              </View>
-            ))}
+              );
+            })}
           </View>
 
           <View style={styles.cardFoot}>
@@ -278,6 +317,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 5,
+  },
+  tileImageFill: {
+    width: '100%',
+    height: '100%',
+    borderRadius: Radius.md,
   },
   tileEmoji: {
     fontSize: 28,

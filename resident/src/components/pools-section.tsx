@@ -16,6 +16,7 @@ import { QuantityStepper } from '@/components/ui/quantity-stepper';
 import { Colors, Fonts, Radius } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { fetchCampaigns, joinCampaign, leaveCampaign } from '@/lib/campaigns';
+import { productImageSource } from '@/lib/product-images';
 import { toProductView } from '@/lib/types';
 import type { ApiCampaign } from '@/lib/types';
 
@@ -146,6 +147,7 @@ export function PoolsSection({ limit }: { limit?: number }) {
       <View style={styles.grid}>
         {visible.map((campaign) => {
           const product = toProductView(campaign.product);
+          const imageSource = productImageSource(product);
           const pct = Math.round((campaign.progress || 0) * 100);
           const mrp = product.mrp > product.price ? product.mrp : null;
           return (
@@ -153,8 +155,8 @@ export function PoolsSection({ limit }: { limit?: number }) {
               <View style={styles.card}>
                 <View style={styles.head}>
                   <View style={[styles.thumb, { backgroundColor: product.tint }]}>
-                    {product.imageUrl ? (
-                      <Image source={{ uri: product.imageUrl }} style={styles.thumbImage} contentFit="cover" />
+                    {imageSource ? (
+                      <Image source={imageSource} style={styles.thumbImage} contentFit="cover" />
                     ) : (
                       <Text style={styles.thumbEmoji}>{product.emoji}</Text>
                     )}
