@@ -11,6 +11,8 @@ import { catalogRouter } from "./routes/catalog.js";
 import { cartRouter } from "./routes/cart.js";
 import { ordersRouter } from "./routes/orders.js";
 import { campaignsRouter } from "./routes/campaigns.js";
+import { addressesRouter } from "./routes/addresses.js";
+import { servicesRouter } from "./routes/services.js";
 import { adminRouter } from "./routes/admin.js";
 
 export const app = express();
@@ -48,6 +50,8 @@ app.use("/api", catalogRouter);
 app.use("/api/cart", cartRouter);
 app.use("/api/orders", ordersRouter);
 app.use("/api/campaigns", campaignsRouter);
+app.use("/api/addresses", addressesRouter);
+app.use("/api/services", servicesRouter);
 app.use("/api/admin", adminRouter);
 
 app.use(notFound);

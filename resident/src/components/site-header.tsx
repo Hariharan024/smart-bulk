@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Link, useRouter } from 'expo-router';
+import { Link, usePathname, useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
   Modal,
@@ -14,37 +14,39 @@ import {
 import { BrandMark } from '@/components/ui/brand-mark';
 import { Colors, Fonts, Layout, Radius } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
+import { useCart } from '@/lib/cart';
 
 type SiteHeaderProps = {
-  search: string;
-  onSearchChange: (value: string) => void;
-  onSearchSubmit: () => void;
-  onJump: (section: string) => void;
-  cartCount?: number;
+  search?: string;
+  onSearchChange?: (value: string) => void;
+  onSearchSubmit?: () => void;
   pinCode?: string;
 };
 
 const NAV = [
-  { label: 'Shop', section: 'popular' },
-  { label: 'Bulk deals', section: 'bulk' },
-  { label: 'How it works', section: 'how' },
-];
+  { label: 'Shop', href: '/' },
+  { label: 'Bulk deals', href: '/bulk' },
+  { label: 'Services', href: '/services' },
+  { label: 'How it works', href: '/how' },
+] as const;
 
 export function SiteHeader({
-  search,
+  search: searchProp,
   onSearchChange,
   onSearchSubmit,
-  onJump,
-  cartCount = 0,
   pinCode = '600001',
 }: SiteHeaderProps) {
   const { width } = useWindowDimensions();
   const { user, signOut } = useAuth();
+  const { totalItems } = useCart();
   const router = useRouter();
+  const pathname = usePathname();
   const [profileOpen, setProfileOpen] = useState(false);
+  const [localSearch, setLocalSearch] = useState('');
   const wide = width >= Layout.wideBreakpoint;
   const compact = width < Layout.tabletBreakpoint;
   const signedIn = Boolean(user);
+  const search = onSearchChange ? (searchProp ?? '') : localSearch;
   const initials = user
     ? user.name
         .split(' ')
@@ -54,6 +56,30 @@ export function SiteHeader({
         .join('')
         .toUpperCase()
     : '';
+
+  function updateSearch(value: string) {
+    if (onSearchChange) onSearchChange(value);
+    else setLocalSearch(value);
+  }
+
+  function submitSearch() {
+    if (onSearchSubmit) {
+      onSearchSubmit();
+      return;
+    }
+    const query = search.trim();
+    router.push(query ? { pathname: '/', params: { q: query } } : '/');
+  }
+
+  function isActive(href: string) {
+    if (href === '/') return pathname === '/';
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
+
+  function go(href: string) {
+    setProfileOpen(false);
+    router.push(href as never);
+  }
 
   return (
     <View>
@@ -69,9 +95,15 @@ export function SiteHeader({
           </View>
           {!compact ? (
             <View style={styles.announcementLinks}>
-              <Text style={styles.announcementLink}>Help</Text>
-              <Text style={styles.announcementLink}>Track order</Text>
-              <Text style={styles.announcementLink}>Offers</Text>
+              <Pressable onPress={() => go('/how')}>
+                <Text style={styles.announcementLink}>Help</Text>
+              </Pressable>
+              <Pressable onPress={() => go(user ? '/orders' : '/login')}>
+                <Text style={styles.announcementLink}>Track order</Text>
+              </Pressable>
+              <Pressable onPress={() => go('/bulk')}>
+                <Text style={styles.announcementLink}>Offers</Text>
+              </Pressable>
             </View>
           ) : null}
         </View>
@@ -88,16 +120,22 @@ export function SiteHeader({
 
           {wide ? (
             <View style={styles.nav}>
-              {NAV.map((item) => (
-                <Pressable
-                  key={item.label}
-                  accessibilityRole="link"
-                  onPress={() => onJump(item.section)}
-                  style={styles.navItem}
-                >
-                  <Text style={styles.navText}>{item.label}</Text>
-                </Pressable>
-              ))}
+              {NAV.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <Pressable
+                    key={item.label}
+                    accessibilityRole="link"
+                    accessibilityState={{ selected: active }}
+                    onPress={() => go(item.href)}
+                    style={[styles.navItem, active && styles.navItemActive]}
+                  >
+                    <Text style={[styles.navText, active && styles.navTextActive]}>
+                      {item.label}
+                    </Text>
+                  </Pressable>
+                );
+              })}
             </View>
           ) : null}
 
@@ -105,8 +143,8 @@ export function SiteHeader({
             <View style={styles.searchWrap}>
               <SearchBar
                 search={search}
-                onSearchChange={onSearchChange}
-                onSearchSubmit={onSearchSubmit}
+                onSearchChange={updateSearch}
+                onSearchSubmit={submitSearch}
                 pinCode={pinCode}
               />
             </View>
@@ -152,10 +190,14 @@ export function SiteHeader({
             )}
 
             <Link href="/cart" asChild>
-              <Pressable style={styles.cartLink} accessibilityRole="link" accessibilityLabel={`Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}>
+              <Pressable
+                style={styles.cartLink}
+                accessibilityRole="link"
+                accessibilityLabel={`Cart, ${totalItems} ${totalItems === 1 ? 'item' : 'items'}`}
+              >
                 <Ionicons name="cart-outline" size={25} color={Colors.navy} />
                 <View style={styles.cartBadge}>
-                  <Text style={styles.cartBadgeText}>{cartCount}</Text>
+                  <Text style={styles.cartBadgeText}>{totalItems}</Text>
                 </View>
               </Pressable>
             </Link>
@@ -166,19 +208,22 @@ export function SiteHeader({
           <View style={[styles.mobileSearch, styles.pageWidth]}>
             <SearchBar
               search={search}
-              onSearchChange={onSearchChange}
-              onSearchSubmit={onSearchSubmit}
+              onSearchChange={updateSearch}
+              onSearchSubmit={submitSearch}
               pinCode={pinCode}
             />
-            {!compact ? null : (
-              <View style={styles.mobileNav}>
-                {NAV.map((item) => (
-                  <Pressable key={item.label} onPress={() => onJump(item.section)}>
-                    <Text style={styles.mobileNavText}>{item.label}</Text>
+            <View style={styles.mobileNav}>
+              {NAV.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <Pressable key={item.label} onPress={() => go(item.href)}>
+                    <Text style={[styles.mobileNavText, active && styles.navTextActive]}>
+                      {item.label}
+                    </Text>
                   </Pressable>
-                ))}
-              </View>
-            )}
+                );
+              })}
+            </View>
           </View>
         ) : null}
       </View>
@@ -231,34 +276,15 @@ export function SiteHeader({
 
               <View style={styles.profileDivider} />
 
-              <Pressable
-                style={({ pressed }) => [styles.menuItem, pressed && styles.menuItemPressed]}
-                onPress={() => {
-                  setProfileOpen(false);
-                  router.push('/cart');
-                }}
-                accessibilityRole="button"
-                accessibilityLabel={`View cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
-              >
-                <Ionicons name="cart-outline" size={18} color={Colors.navy} />
-                <Text style={styles.menuItemText}>My cart</Text>
-                <View style={styles.menuCount}>
-                  <Text style={styles.menuCountText}>{cartCount}</Text>
-                </View>
-              </Pressable>
-
-              <Pressable
-                style={({ pressed }) => [styles.menuItem, pressed && styles.menuItemPressed]}
-                onPress={() => {
-                  setProfileOpen(false);
-                  router.push('/');
-                }}
-                accessibilityRole="button"
-                accessibilityLabel="Continue shopping"
-              >
-                <Ionicons name="storefront-outline" size={18} color={Colors.navy} />
-                <Text style={styles.menuItemText}>Continue shopping</Text>
-              </Pressable>
+              <MenuItem icon="receipt-outline" label="My orders" onPress={() => go('/orders')} />
+              <MenuItem icon="location-outline" label="Addresses" onPress={() => go('/addresses')} />
+              <MenuItem
+                icon="cart-outline"
+                label="My cart"
+                count={totalItems}
+                onPress={() => go('/cart')}
+              />
+              <MenuItem icon="storefront-outline" label="Continue shopping" onPress={() => go('/')} />
 
               <Pressable
                 style={({ pressed }) => [
@@ -281,6 +307,35 @@ export function SiteHeader({
         </Modal>
       ) : null}
     </View>
+  );
+}
+
+function MenuItem({
+  icon,
+  label,
+  count,
+  onPress,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  label: string;
+  count?: number;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      style={({ pressed }) => [styles.menuItem, pressed && styles.menuItemPressed]}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={count === undefined ? label : `${label}, ${count} items`}
+    >
+      <Ionicons name={icon} size={18} color={Colors.navy} />
+      <Text style={styles.menuItemText}>{label}</Text>
+      {count === undefined ? null : (
+        <View style={styles.menuCount}>
+          <Text style={styles.menuCountText}>{count}</Text>
+        </View>
+      )}
+    </Pressable>
   );
 }
 
@@ -318,7 +373,6 @@ function SearchBar({
       <View style={styles.pinChip}>
         <Ionicons name="location-outline" size={15} color={Colors.muted} />
         <Text style={styles.pinText}>PIN {pinCode}</Text>
-        <Ionicons name="chevron-down" size={13} color={Colors.muted} />
       </View>
     </View>
   );
@@ -394,10 +448,17 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: Radius.sm,
   },
+  navItemActive: {
+    backgroundColor: Colors.blueSoft,
+  },
   navText: {
     fontFamily: Fonts.medium,
     fontSize: 14,
     color: Colors.text,
+  },
+  navTextActive: {
+    color: Colors.blueDark,
+    fontFamily: Fonts.semibold,
   },
   searchWrap: {
     flex: 1,
@@ -512,6 +573,7 @@ const styles = StyleSheet.create({
   },
   mobileNav: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 18,
     paddingBottom: 2,
   },

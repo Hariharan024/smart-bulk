@@ -1,26 +1,19 @@
 import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-  useWindowDimensions,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
-import { PageHeader } from '@/components/page-header';
-import { ProductCard } from '@/components/product-card';
+import { ScreenShell } from '@/components/screen-shell';
 import { SectionHeading } from '@/components/section-heading';
-import { SiteFooter } from '@/components/site-footer';
+import { ProductCard } from '@/components/product-card';
 import { Button } from '@/components/ui/button';
 import { QuantityStepper } from '@/components/ui/quantity-stepper';
-import { Colors, Fonts, Layout, Radius } from '@/constants/theme';
+import { Colors, Fonts, Radius } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { useCart, type CartItem } from '@/lib/cart';
-import { SAMPLE_PRODUCTS } from '@/lib/sample-catalog';
+import { fetchProducts } from '@/lib/products';
+import type { ProductView } from '@/lib/types';
 
 function money(value: number) {
   return `₹${value.toLocaleString('en-IN')}`;
@@ -35,6 +28,9 @@ export default function CartScreen() {
     subtotal,
     mrpTotal,
     savings,
+    loading,
+    notice,
+    dismissNotice,
     quantityFor,
     addItem,
     increment,
@@ -42,199 +38,203 @@ export default function CartScreen() {
     removeItem,
   } = useCart();
   const { width } = useWindowDimensions();
-  const wide = width >= Layout.wideBreakpoint;
-  const tablet = width >= Layout.tabletBreakpoint;
-  const [notice, setNotice] = useState<string | null>(null);
+  const wide = width >= 980;
+  const tablet = width >= 720;
+  const [suggested, setSuggested] = useState<ProductView[]>([]);
 
   const pinCode = user?.community?.pinCode ?? '600001';
   const communityName = user?.community?.name ?? 'your community';
-  const suggested = SAMPLE_PRODUCTS.filter(
-    (product) => !items.some((item) => item.product.id === product.id)
-  ).slice(0, 3);
   const suggestionColumns = wide ? 3 : tablet ? 2 : 2;
 
+  useEffect(() => {
+    let active = true;
+    fetchProducts({ pageSize: 6 })
+      .then((page) => {
+        if (active) setSuggested(page.items);
+      })
+      .catch(() => {
+        /* Suggestions are optional. */
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const suggestions = suggested
+    .filter((product) => !items.some((item) => item.product.id === product.id))
+    .slice(0, 3);
+
+  function goToCheckout() {
+    if (!user) {
+      router.push('/login');
+      return;
+    }
+    router.push('/checkout');
+  }
+
   return (
-    <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        <PageHeader cartCount={totalItems} pinCode={pinCode} />
-
-        <View style={[styles.pageWidth, { paddingHorizontal: wide ? 24 : 16 }]}>
-          <View style={styles.titleRow}>
-            <View style={styles.titleCopy}>
-              <Text style={styles.eyebrow}>Your basket</Text>
-              <Text style={styles.title}>Your community cart</Text>
-              <Text style={styles.lede}>
-                {totalItems === 0
-                  ? 'Mix as many products as you need — one pooled delivery brings them all to your gate.'
-                  : `${totalItems} ${totalItems === 1 ? 'item' : 'items'} ready for your pooled delivery to ${communityName}.`}
-              </Text>
-            </View>
-
-            {items.length > 0 ? (
-              <View style={styles.deliveryPill}>
-                <Ionicons name="location-outline" size={14} color={Colors.blueDark} />
-                <Text style={styles.deliveryPillText}>PIN {pinCode}</Text>
-              </View>
-            ) : null}
-          </View>
-
-          {notice ? (
-            <View style={styles.notice} accessibilityLiveRegion="polite">
-              <Ionicons name="information-circle" size={18} color={Colors.blueDark} />
-              <Text style={styles.noticeText}>{notice}</Text>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Dismiss message"
-                onPress={() => setNotice(null)}
-                hitSlop={8}
-              >
-                <Ionicons name="close" size={16} color={Colors.blueDark} />
-              </Pressable>
-            </View>
-          ) : null}
-
-          {items.length === 0 ? (
-            <>
-              <View style={styles.emptyCard}>
-                <View style={styles.emptyIcon}>
-                  <Ionicons name="cart-outline" size={30} color={Colors.blue} />
-                </View>
-                <Text style={styles.emptyTitle}>Your cart is empty</Text>
-                <Text style={styles.emptyText}>
-                  Add staples, fresh produce, dairy and household essentials. You can put as many
-                  different products as you like into one community order.
-                </Text>
-                <Button label="Browse products" onPress={() => router.push('/')} />
-                <View style={styles.emptyNote}>
-                  <Ionicons name="people-outline" size={14} color={Colors.greenDark} />
-                  <Text style={styles.emptyNoteText}>
-                    Pooled with neighbours in {communityName} · free gate delivery
-                  </Text>
-                </View>
-              </View>
-
-              {suggested.length > 0 ? (
-                <View style={styles.suggested}>
-                  <SectionHeading
-                    eyebrow="Popular picks"
-                    title="Start with these"
-                    subtitle="Sample catalog items — add a few and build your community order."
-                  />
-                  <View style={styles.grid}>
-                    {suggested.map((product) => (
-                      <View
-                        key={product.id}
-                        style={[styles.cell, { width: `${100 / suggestionColumns}%` }]}
-                      >
-                        <ProductCard
-                          product={product}
-                          compact
-                          quantity={quantityFor(product.id)}
-                          onAdd={addItem}
-                          onIncrement={increment}
-                          onDecrement={decrement}
-                        />
-                      </View>
-                    ))}
-                  </View>
-                </View>
-              ) : null}
-            </>
-          ) : (
-            <View style={[styles.main, wide && styles.mainWide]}>
-              <View style={styles.lines}>
-                {items.map((item) => (
-                  <CartLine
-                    key={item.product.id}
-                    item={item}
-                    onIncrement={() => increment(item.product.id)}
-                    onDecrement={() => decrement(item.product.id)}
-                    onRemove={() => removeItem(item.product.id)}
-                  />
-                ))}
-
-                <View style={styles.deliveryNote}>
-                  <View style={styles.deliveryIcon}>
-                    <Ionicons name="cube-outline" size={19} color={Colors.greenDark} />
-                  </View>
-                  <View style={styles.deliveryCopy}>
-                    <Text style={styles.deliveryTitle}>One consolidated delivery</Text>
-                    <Text style={styles.deliveryText}>
-                      Your items travel together to {communityName} · PIN {pinCode}. Delivery is free
-                      on pooled community orders.
-                    </Text>
-                  </View>
-                </View>
-              </View>
-
-              <View style={[styles.summaryWrap, wide && styles.summaryWrapWide]}>
-                <View style={styles.summary}>
-                  <Text style={styles.summaryTitle}>Order summary</Text>
-
-                  <View style={styles.summaryRow}>
-                    <Text style={styles.summaryLabel}>Items ({totalItems})</Text>
-                    <Text style={styles.summaryValue}>{money(subtotal)}</Text>
-                  </View>
-                  <View style={styles.summaryRow}>
-                    <Text style={styles.summaryLabel}>MRP value</Text>
-                    <Text style={[styles.summaryValue, styles.summaryStrike]}>{money(mrpTotal)}</Text>
-                  </View>
-                  <View style={styles.summaryRow}>
-                    <Text style={styles.summaryLabel}>Community savings</Text>
-                    <Text style={[styles.summaryValue, styles.summarySavings]}>− {money(savings)}</Text>
-                  </View>
-                  <View style={styles.summaryRow}>
-                    <Text style={styles.summaryLabel}>Delivery</Text>
-                    <Text style={[styles.summaryValue, styles.summaryFree]}>Free</Text>
-                  </View>
-
-                  <View style={styles.divider} />
-
-                  <View style={styles.totalRow}>
-                    <Text style={styles.totalLabel}>Total</Text>
-                    <Text style={styles.totalValue}>{money(subtotal)}</Text>
-                  </View>
-
-                  {savings > 0 ? (
-                    <View style={styles.savingsChip}>
-                      <Ionicons name="pricetag" size={13} color={Colors.greenDark} />
-                      <Text style={styles.savingsChipText}>
-                        You save {money(savings)} vs MRP
-                      </Text>
-                    </View>
-                  ) : null}
-
-                  <Button
-                    label="Proceed to checkout"
-                    fullWidth
-                    onPress={() =>
-                      setNotice(
-                        'Checkout and simulated payment arrive in Module R3. Your cart is saved on this device.'
-                      )
-                    }
-                  />
-                  <Button
-                    label="Continue shopping"
-                    variant="secondary"
-                    fullWidth
-                    onPress={() => router.push('/')}
-                  />
-
-                  <View style={styles.secureRow}>
-                    <Ionicons name="shield-checkmark-outline" size={14} color={Colors.muted} />
-                    <Text style={styles.secureText}>
-                      Simulated payment · no card details stored
-                    </Text>
-                  </View>
-                </View>
-              </View>
-            </View>
-          )}
+    <ScreenShell>
+      <View style={styles.titleRow}>
+        <View style={styles.titleCopy}>
+          <Text style={styles.eyebrow}>Your basket</Text>
+          <Text style={styles.title}>Your community cart</Text>
+          <Text style={styles.lede}>
+            {totalItems === 0
+              ? 'Mix as many products as you need — one pooled delivery brings them all to your gate.'
+              : `${totalItems} ${totalItems === 1 ? 'item' : 'items'} ready for your pooled delivery to ${communityName}.`}
+          </Text>
         </View>
 
-        <SiteFooter />
-      </ScrollView>
-    </SafeAreaView>
+        {items.length > 0 ? (
+          <View style={styles.deliveryPill}>
+            <Ionicons name="location-outline" size={14} color={Colors.blueDark} />
+            <Text style={styles.deliveryPillText}>PIN {pinCode}</Text>
+          </View>
+        ) : null}
+      </View>
+
+      {notice ? (
+        <View style={styles.notice} accessibilityLiveRegion="polite">
+          <Ionicons name="alert-circle" size={16} color={Colors.danger} />
+          <Text style={styles.noticeText}>{notice}</Text>
+          <Pressable onPress={dismissNotice} hitSlop={8} accessibilityLabel="Dismiss">
+            <Ionicons name="close" size={15} color={Colors.danger} />
+          </Pressable>
+        </View>
+      ) : null}
+
+      {loading && items.length === 0 ? (
+        <Text style={styles.state}>Syncing your cart…</Text>
+      ) : items.length === 0 ? (
+        <>
+          <View style={styles.emptyCard}>
+            <View style={styles.emptyIcon}>
+              <Ionicons name="cart-outline" size={30} color={Colors.blue} />
+            </View>
+            <Text style={styles.emptyTitle}>Your cart is empty</Text>
+            <Text style={styles.emptyText}>
+              Add staples, fresh produce, dairy and household essentials. You can put as many
+              different products as you like into one community order.
+            </Text>
+            <Button label="Browse products" onPress={() => router.push('/')} />
+            <View style={styles.emptyNote}>
+              <Ionicons name="people-outline" size={14} color={Colors.greenDark} />
+              <Text style={styles.emptyNoteText}>
+                Pooled with neighbours in {communityName} · free gate delivery
+              </Text>
+            </View>
+          </View>
+
+          {suggestions.length > 0 ? (
+            <View style={styles.suggested}>
+              <SectionHeading
+                eyebrow="Popular picks"
+                title="Start with these"
+                subtitle="Fresh picks from the community catalogue."
+              />
+              <View style={styles.grid}>
+                {suggestions.map((product) => (
+                  <View
+                    key={product.id}
+                    style={[styles.cell, { width: `${100 / suggestionColumns}%` }]}
+                  >
+                    <ProductCard
+                      product={product}
+                      compact
+                      quantity={quantityFor(product.id)}
+                      onAdd={addItem}
+                      onIncrement={increment}
+                      onDecrement={decrement}
+                    />
+                  </View>
+                ))}
+              </View>
+            </View>
+          ) : null}
+        </>
+      ) : (
+        <View style={[styles.main, wide && styles.mainWide]}>
+          <View style={styles.lines}>
+            {items.map((item) => (
+              <CartLine
+                key={item.product.id}
+                item={item}
+                onIncrement={() => increment(item.product.id)}
+                onDecrement={() => decrement(item.product.id)}
+                onRemove={() => removeItem(item.product.id)}
+              />
+            ))}
+
+            <View style={styles.deliveryNote}>
+              <View style={styles.deliveryIcon}>
+                <Ionicons name="cube-outline" size={19} color={Colors.greenDark} />
+              </View>
+              <View style={styles.deliveryCopy}>
+                <Text style={styles.deliveryTitle}>One consolidated delivery</Text>
+                <Text style={styles.deliveryText}>
+                  Your items travel together to {communityName} · PIN {pinCode}. Delivery is free on
+                  pooled community orders.
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          <View style={[styles.summaryWrap, wide && styles.summaryWrapWide]}>
+            <View style={styles.summary}>
+              <Text style={styles.summaryTitle}>Order summary</Text>
+
+              <View style={styles.summaryRow}>
+                <Text style={styles.summaryLabel}>Items ({totalItems})</Text>
+                <Text style={styles.summaryValue}>{money(subtotal)}</Text>
+              </View>
+              <View style={styles.summaryRow}>
+                <Text style={styles.summaryLabel}>MRP value</Text>
+                <Text style={[styles.summaryValue, styles.summaryStrike]}>{money(mrpTotal)}</Text>
+              </View>
+              <View style={styles.summaryRow}>
+                <Text style={styles.summaryLabel}>Community savings</Text>
+                <Text style={[styles.summaryValue, styles.summarySavings]}>− {money(savings)}</Text>
+              </View>
+              <View style={styles.summaryRow}>
+                <Text style={styles.summaryLabel}>Delivery</Text>
+                <Text style={[styles.summaryValue, styles.summaryFree]}>Free</Text>
+              </View>
+
+              <View style={styles.divider} />
+
+              <View style={styles.totalRow}>
+                <Text style={styles.totalLabel}>Total</Text>
+                <Text style={styles.totalValue}>{money(subtotal)}</Text>
+              </View>
+
+              {savings > 0 ? (
+                <View style={styles.savingsChip}>
+                  <Ionicons name="pricetag" size={13} color={Colors.greenDark} />
+                  <Text style={styles.savingsChipText}>You save {money(savings)} vs MRP</Text>
+                </View>
+              ) : null}
+
+              <Button
+                label={user ? 'Proceed to checkout' : 'Sign in to checkout'}
+                fullWidth
+                onPress={goToCheckout}
+              />
+              <Button
+                label="Continue shopping"
+                variant="secondary"
+                fullWidth
+                onPress={() => router.push('/')}
+              />
+
+              <View style={styles.secureRow}>
+                <Ionicons name="shield-checkmark-outline" size={14} color={Colors.muted} />
+                <Text style={styles.secureText}>Simulated payment · no card details stored</Text>
+              </View>
+            </View>
+          </View>
+        </View>
+      )}
+    </ScreenShell>
   );
 }
 
@@ -250,13 +250,25 @@ function CartLine({
   onRemove: () => void;
 }) {
   const { product, quantity } = item;
+  const [imageFailed, setImageFailed] = useState(false);
   const lineTotal = product.price * quantity;
+  const showImage = Boolean(product.imageUrl) && !imageFailed;
 
   return (
     <View style={styles.line}>
       <View style={styles.lineTop}>
         <View style={[styles.lineImage, { backgroundColor: product.tint }]}>
-          <Text style={styles.lineEmoji}>{product.emoji}</Text>
+          {showImage && product.imageUrl ? (
+            <Image
+              source={{ uri: product.imageUrl }}
+              style={styles.lineImageFill}
+              contentFit="cover"
+              transition={150}
+              onError={() => setImageFailed(true)}
+            />
+          ) : (
+            <Text style={styles.lineEmoji}>{product.emoji}</Text>
+          )}
         </View>
 
         <View style={styles.lineBody}>
@@ -264,18 +276,15 @@ function CartLine({
             {product.name}
           </Text>
           <Text style={styles.lineMeta}>
-            {product.brand} · {product.unit}
+            {product.brand ? `${product.brand} · ` : ''}
+            {product.unit}
           </Text>
-          <View style={styles.lineSellerRow}>
-            <Ionicons name="location-outline" size={11} color={Colors.muted} />
-            <Text style={styles.lineSeller} numberOfLines={1}>
-              {product.seller} · {product.distance}
-            </Text>
-          </View>
           <View style={styles.lineUnitPriceRow}>
             <Text style={styles.lineUnitPrice}>{money(product.price)}</Text>
             <Text style={styles.lineUnitLabel}>each</Text>
-            <Text style={styles.lineMrp}>{money(product.mrp)}</Text>
+            {product.mrp > product.price ? (
+              <Text style={styles.lineMrp}>{money(product.mrp)}</Text>
+            ) : null}
           </View>
         </View>
 
@@ -308,26 +317,12 @@ function CartLine({
 }
 
 const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-    backgroundColor: Colors.canvas,
-  },
-  scroll: {
-    flexGrow: 1,
-    backgroundColor: Colors.canvas,
-  },
-  pageWidth: {
-    width: '100%',
-    maxWidth: 1180,
-    alignSelf: 'center',
-  },
   titleRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'flex-end',
     justifyContent: 'space-between',
     gap: 18,
-    marginTop: 30,
     marginBottom: 20,
   },
   titleCopy: {
@@ -375,21 +370,27 @@ const styles = StyleSheet.create({
   notice: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 9,
-    backgroundColor: Colors.blueSoft,
-    borderWidth: 1,
-    borderColor: '#bfdbfe',
+    gap: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     borderRadius: Radius.md,
-    paddingVertical: 11,
-    paddingHorizontal: 13,
-    marginBottom: 18,
+    backgroundColor: Colors.dangerSoft,
+    borderWidth: 1,
+    borderColor: Colors.dangerLine,
+    marginBottom: 14,
   },
   noticeText: {
     flex: 1,
+    fontFamily: Fonts.medium,
+    fontSize: 12,
+    lineHeight: 17,
+    color: Colors.danger,
+  },
+  state: {
     fontFamily: Fonts.regular,
-    fontSize: 12.5,
-    lineHeight: 18,
-    color: Colors.blueDark,
+    fontSize: 13,
+    color: Colors.muted,
+    paddingVertical: 24,
   },
   emptyCard: {
     alignItems: 'center',
@@ -479,6 +480,14 @@ const styles = StyleSheet.create({
     borderRadius: Radius.md,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  lineImageFill: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
   },
   lineEmoji: {
     fontSize: 38,
@@ -497,18 +506,6 @@ const styles = StyleSheet.create({
   lineMeta: {
     fontFamily: Fonts.regular,
     fontSize: 11.5,
-    color: Colors.muted,
-  },
-  lineSellerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 3,
-    marginTop: 2,
-  },
-  lineSeller: {
-    flex: 1,
-    fontFamily: Fonts.regular,
-    fontSize: 10.5,
     color: Colors.muted,
   },
   lineUnitPriceRow: {

@@ -1,19 +1,23 @@
 import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { QuantityStepper } from '@/components/ui/quantity-stepper';
 import { Colors, Fonts, Radius } from '@/constants/theme';
-import type { SampleProduct } from '@/lib/sample-catalog';
+import type { ProductView } from '@/lib/types';
 
 type ProductCardProps = {
-  product: SampleProduct;
+  product: ProductView;
   favorite?: boolean;
   onToggleFavorite?: (id: string) => void;
   compact?: boolean;
   quantity?: number;
-  onAdd?: (product: SampleProduct) => void;
+  onAdd?: (product: ProductView) => void;
   onIncrement?: (id: string) => void;
   onDecrement?: (id: string) => void;
+  onBuy?: (product: ProductView) => void;
+  onOpen?: (product: ProductView) => void;
 };
 
 export function ProductCard({
@@ -25,44 +29,76 @@ export function ProductCard({
   onAdd,
   onIncrement,
   onDecrement,
+  onBuy,
+  onOpen,
 }: ProductCardProps) {
+  const [imageFailed, setImageFailed] = useState(false);
   const inCart = quantity > 0;
+  const showImage = Boolean(product.imageUrl) && !imageFailed;
 
   return (
     <View style={[styles.card, compact && styles.cardCompact]}>
-      <View
+      <Pressable
+        accessibilityRole={onOpen ? 'button' : undefined}
+        accessibilityLabel={onOpen ? `View ${product.name}` : undefined}
+        onPress={onOpen ? () => onOpen(product) : undefined}
         style={[
           styles.imageBox,
           compact ? styles.imageBoxCompact : styles.imageBoxWide,
           { backgroundColor: product.tint },
         ]}
       >
-        <Text style={[styles.emoji, compact && styles.emojiCompact]}>{product.emoji}</Text>
-      </View>
+        {showImage && product.imageUrl ? (
+          <Image
+            source={{ uri: product.imageUrl }}
+            style={styles.image}
+            contentFit="cover"
+            transition={200}
+            accessibilityLabel={product.name}
+            onError={() => setImageFailed(true)}
+          />
+        ) : (
+          <Text style={[styles.emoji, compact && styles.emojiCompact]}>{product.emoji}</Text>
+        )}
+      </Pressable>
 
       <View style={[styles.body, compact && styles.bodyCompact]}>
-        <Text style={styles.name} numberOfLines={2}>
-          {product.name}
-        </Text>
+        <Pressable
+          accessibilityRole={onOpen ? 'button' : undefined}
+          onPress={onOpen ? () => onOpen(product) : undefined}
+        >
+          <Text style={styles.name} numberOfLines={2}>
+            {product.name}
+          </Text>
+        </Pressable>
         <Text style={styles.unit}>{product.unit}</Text>
 
         <View style={styles.priceRow}>
           <Text style={styles.price}>₹{product.price.toLocaleString('en-IN')}</Text>
-          <Text style={styles.mrp}>₹{product.mrp.toLocaleString('en-IN')}</Text>
+          {product.mrp > product.price ? (
+            <Text style={styles.mrp}>₹{product.mrp.toLocaleString('en-IN')}</Text>
+          ) : null}
         </View>
 
-        <View style={styles.metaRow}>
-          <Ionicons name="star" size={11} color="#f59e0b" />
-          <Text style={styles.rating}>{product.rating.toFixed(1)}</Text>
-          <Text style={styles.reviews}>({product.reviews})</Text>
-        </View>
+        {typeof product.rating === 'number' ? (
+          <View style={styles.metaRow}>
+            <Ionicons name="star" size={11} color="#f59e0b" />
+            <Text style={styles.rating}>{product.rating.toFixed(1)}</Text>
+            {typeof product.reviews === 'number' ? (
+              <Text style={styles.reviews}>({product.reviews})</Text>
+            ) : null}
+          </View>
+        ) : null}
 
-        <View style={styles.sellerRow}>
-          <Ionicons name="location-outline" size={11} color={Colors.muted} />
-          <Text style={styles.seller} numberOfLines={1}>
-            {product.seller} · {product.distance}
-          </Text>
-        </View>
+        {product.seller ? (
+          <View style={styles.sellerRow}>
+            <Ionicons name="location-outline" size={11} color={Colors.muted} />
+            <Text style={styles.seller} numberOfLines={1}>
+              {product.seller}
+              {product.distance ? ` · ${product.distance}` : ''}
+            </Text>
+          </View>
+        ) : null}
 
         {onAdd && onIncrement && onDecrement ? (
           inCart ? (
@@ -89,6 +125,18 @@ export function ProductCard({
               <Text style={styles.addText}>Add to cart</Text>
             </Pressable>
           )
+        ) : null}
+
+        {onBuy ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Buy ${product.name} now`}
+            onPress={() => onBuy(product)}
+            style={({ pressed }) => [styles.buyButton, pressed && styles.buyPressed]}
+          >
+            <Ionicons name="flash-outline" size={14} color={Colors.white} />
+            <Text style={styles.buyText}>Buy now</Text>
+          </Pressable>
         ) : null}
       </View>
 
@@ -134,6 +182,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: Radius.md,
+    overflow: 'hidden',
   },
   imageBoxWide: {
     width: 104,
@@ -142,6 +191,13 @@ const styles = StyleSheet.create({
   imageBoxCompact: {
     height: 128,
     width: '100%',
+  },
+  image: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
   },
   emoji: {
     fontSize: 44,
@@ -252,6 +308,24 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.medium,
     fontSize: 11,
     color: Colors.greenDark,
+  },
+  buyButton: {
+    marginTop: 6,
+    minHeight: 32,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+    borderRadius: Radius.sm,
+    backgroundColor: Colors.navy,
+  },
+  buyPressed: {
+    opacity: 0.85,
+  },
+  buyText: {
+    fontFamily: Fonts.semibold,
+    fontSize: 12.5,
+    color: Colors.white,
   },
   heart: {
     position: 'absolute',

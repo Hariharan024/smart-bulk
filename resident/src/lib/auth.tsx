@@ -80,6 +80,7 @@ type StoredSession = { token: string; user: SessionUser };
 
 type AuthContextValue = {
   user: SessionUser | null;
+  token: string | null;
   signIn: (identifier: string, password: string) => Promise<SessionUser>;
   signUp: (input: SignUpInput) => Promise<SessionUser>;
   signInAdmin: (email: string, password: string) => Promise<AdminSession>;
@@ -234,7 +235,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user: session?.user ?? null, signIn, signUp, signInAdmin, signOut }),
+    () => ({
+      user: session?.user ?? null,
+      token: session?.token ?? null,
+      signIn,
+      signUp,
+      signInAdmin,
+      signOut,
+    }),
     [session, signIn, signUp, signInAdmin, signOut]
   );
 

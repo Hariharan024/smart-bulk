@@ -1,6 +1,9 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
+import { PRODUCT_IMAGES } from "./product-images.js";
+import { SERVICE_IMAGES } from "./service-images.js";
+
 const prisma = new PrismaClient();
 
 const days = (count) => new Date(Date.now() + count * 24 * 60 * 60 * 1000);
@@ -16,6 +19,9 @@ async function main() {
   await prisma.campaignParticipant.deleteMany();
   await prisma.campaign.deleteMany();
   await prisma.cartItem.deleteMany();
+  await prisma.serviceEnquiry.deleteMany();
+  await prisma.address.deleteMany();
+  await prisma.serviceProvider.deleteMany();
   await prisma.product.deleteMany();
   await prisma.category.deleteMany();
   await prisma.supplier.deleteMany();
@@ -150,14 +156,134 @@ async function main() {
     ["Floor Cleaner", "Lizol", "2 L bottle", 250, 285, "🧹", household.id, "Disinfectant floor cleaner."],
     ["Bath Soap", "Dove", "6 pack", 240, 270, "🧼", personal.id, "Moisturising cream bathing bars."],
     ["Toothpaste", "Colgate", "200 g tube", 120, 135, "🪥", personal.id, "Strong teeth, fresh breath."],
+    ["Basmati Rice", "Daawat", "5 kg bag", 780, 900, "🍛", staples.id, "Long-grain aged basmati for biryani and pulao."],
+    ["Chana Dal", "Tata Sampann", "2 kg pack", 260, 300, "🫛", staples.id, "Unpolished Bengal gram split."],
+    ["Maida", "Pillsbury", "2 kg pack", 120, 140, "🥖", staples.id, "Fine refined wheat flour for baking."],
+    ["Carrots", "Local farm", "1 kg", 45, 55, "🥕", fresh.id, "Sweet Ooty carrots, washed and graded."],
+    ["Green Chillies", "Local farm", "250 g", 22, 30, "🌶️", fresh.id, "Fresh medium-hot green chillies."],
+    ["Apples", "Himachal farm", "1 kg", 180, 210, "🍎", fresh.id, "Crisp Shimla apples, hand-picked."],
+    ["Butter", "Amul", "500 g", 290, 320, "🧈", dairy.id, "Salted table butter, chilled delivery."],
+    ["Ghee", "Aavin", "500 ml", 340, 380, "🫙", dairy.id, "Pure cow ghee in a sealed jar."],
+    ["Instant Noodles", "Maggi", "12 pack", 168, 192, "🍜", snacks.id, "Masala instant noodles family pack."],
+    ["Toilet Cleaner", "Harpic", "1 L", 195, 220, "🚽", household.id, "Thick disinfectant toilet cleaner."],
+    ["Shampoo", "Clinic Plus", "650 ml", 285, 320, "🧴", personal.id, "Strong and long health shampoo."],
+    ["Handwash", "Dettol", "750 ml", 210, 240, "🧴", personal.id, "pH-balanced liquid handwash refill."],
   ];
 
   const products = {};
   for (const [name, brand, unit, price, mrp, imageEmoji, categoryId, description] of productData) {
     products[name] = await prisma.product.create({
-      data: { name, brand, unit, price, mrp, imageEmoji, categoryId, description },
+      data: {
+        name,
+        brand,
+        unit,
+        price,
+        mrp,
+        imageEmoji,
+        categoryId,
+        description,
+        imageUrl: PRODUCT_IMAGES[name] ?? null,
+      },
     });
   }
+
+  console.log("[seed] services");
+  await prisma.serviceProvider.createMany({
+    data: [
+      {
+        name: "SparkleHome Deep Cleaning",
+        category: "Cleaning",
+        description: "Two-person crew, eco-friendly supplies, 4-hour deep clean.",
+        basePrice: 1499,
+        unit: "per visit",
+        rating: 4.8,
+        imageUrl: SERVICE_IMAGES["SparkleHome Deep Cleaning"],
+      },
+      {
+        name: "CoolCare AC Service",
+        category: "Appliance",
+        description: "Jet wash, gas check and filter replacement for split units.",
+        basePrice: 599,
+        unit: "per unit",
+        rating: 4.7,
+        imageUrl: SERVICE_IMAGES["CoolCare AC Service"],
+      },
+      {
+        name: "FixIt Local Plumbing",
+        category: "Repairs",
+        description: "Leak fixes, tap and bathroom fittings, same-day slots.",
+        basePrice: 299,
+        unit: "per visit",
+        rating: 4.6,
+        imageUrl: SERVICE_IMAGES["FixIt Local Plumbing"],
+      },
+      {
+        name: "GreenThumb Garden Care",
+        category: "Garden",
+        description: "Lawn trim, hedge shaping and seasonal planting.",
+        basePrice: 799,
+        unit: "per visit",
+        rating: 4.5,
+        imageUrl: SERVICE_IMAGES["GreenThumb Garden Care"],
+      },
+      {
+        name: "BrightSpark Electricals",
+        category: "Repairs",
+        description: "Wiring checks, fan and light installation, safety audit.",
+        basePrice: 349,
+        unit: "per visit",
+        rating: 4.4,
+        imageUrl: SERVICE_IMAGES["BrightSpark Electricals"],
+      },
+      {
+        name: "FreshFold Laundry",
+        category: "Cleaning",
+        description: "Wash, dry and iron with free pickup inside your community.",
+        basePrice: 249,
+        unit: "per 5 kg",
+        rating: 4.6,
+        imageUrl: SERVICE_IMAGES["FreshFold Laundry"],
+      },
+    ],
+  });
+
+  console.log("[seed] addresses");
+  await prisma.address.createMany({
+    data: [
+      {
+        userId: priya.id,
+        label: "Home",
+        line1: "Flat 4B, Green Meadows",
+        line2: "Anna Nagar West",
+        city: "Chennai",
+        state: "Tamil Nadu",
+        pincode: "600001",
+        phone: "9876500002",
+        isDefault: true,
+      },
+      {
+        userId: priya.id,
+        label: "Office",
+        line1: "2nd Floor, Tidel Park",
+        line2: "Taramani",
+        city: "Chennai",
+        state: "Tamil Nadu",
+        pincode: "600113",
+        phone: "9876500002",
+      },
+      {
+        userId: arjun.id,
+        label: "Home",
+        line1: "Tower 1, Lakeview Residency",
+        line2: "Adyar",
+        city: "Chennai",
+        state: "Tamil Nadu",
+        pincode: "600042",
+        phone: "9876500005",
+        isDefault: true,
+      },
+    ],
+  });
 
   console.log("[seed] suppliers");
   const balaji = await prisma.supplier.create({

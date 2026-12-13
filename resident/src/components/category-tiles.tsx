@@ -1,20 +1,26 @@
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { Colors, Fonts, Layout, Radius } from '@/constants/theme';
-import { SAMPLE_CATEGORIES } from '@/lib/sample-catalog';
+
+export type CategoryTile = {
+  slug: string;
+  name: string;
+  icon?: string | null;
+};
 
 type CategoryTilesProps = {
+  categories: CategoryTile[];
   active: string | null;
   onSelect: (slug: string | null) => void;
 };
 
-export function CategoryTiles({ active, onSelect }: CategoryTilesProps) {
+export function CategoryTiles({ categories, active, onSelect }: CategoryTilesProps) {
   const { width } = useWindowDimensions();
   const columns = width >= Layout.wideBreakpoint ? 6 : width >= Layout.tabletBreakpoint ? 3 : 2;
 
   return (
     <View style={styles.grid}>
-      {SAMPLE_CATEGORIES.map((category) => {
+      {categories.map((category) => {
         const selected = active === category.slug;
         return (
           <View key={category.slug} style={{ width: `${100 / columns}%` }}>
@@ -25,8 +31,8 @@ export function CategoryTiles({ active, onSelect }: CategoryTilesProps) {
               onPress={() => onSelect(selected ? null : category.slug)}
               style={[styles.tile, selected && styles.tileActive]}
             >
-              <View style={[styles.emojiBox, { backgroundColor: category.tint }]}>
-                <Text style={styles.emoji}>{category.emoji}</Text>
+              <View style={styles.emojiBox}>
+                <Text style={styles.emoji}>{category.icon || '🛒'}</Text>
               </View>
               <Text style={[styles.label, selected && styles.labelActive]} numberOfLines={1}>
                 {category.name}
@@ -69,6 +75,7 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: Radius.sm,
+    backgroundColor: Colors.surfaceAlt,
     alignItems: 'center',
     justifyContent: 'center',
   },

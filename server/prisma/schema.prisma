@@ -92,7 +92,9 @@ model User {
   updatedAt    DateTime @updatedAt
 
   community    Community? @relation(fields: [communityId], references: [id], onDelete: SetNull)
+  addresses    Address[]
   cartItems    CartItem[]
+  serviceEnquiries ServiceEnquiry[]
   orders       Order[]
   participations CampaignParticipant[]
   campaignsCreated Campaign[] @relation("CampaignCreator")
@@ -119,6 +121,7 @@ model Product {
   price       Decimal  @db.Decimal(10, 2)
   mrp         Decimal? @db.Decimal(10, 2)
   imageEmoji  String   @default("📦")
+  imageUrl    String?
   active      Boolean  @default(true)
   categoryId  String
   createdAt   DateTime @default(now())
@@ -285,4 +288,68 @@ model Quotation {
 
   @@unique([campaignId, supplierId])
   @@index([campaignId])
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  SCHEDULED
+  CLOSED
+  CANCELLED
+}
+
+model Address {
+  id        String   @id @default(cuid())
+  userId    String
+  label     String   @default("Home")
+  line1     String
+  line2     String?
+  city      String   @default("Chennai")
+  state     String   @default("Tamil Nadu")
+  pincode   String
+  phone     String?
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model ServiceProvider {
+  id          String   @id @default(cuid())
+  name        String
+  category    String
+  description String?
+  basePrice   Decimal  @db.Decimal(10, 2)
+  unit        String   @default("per visit")
+  imageUrl    String?
+  rating      Decimal? @db.Decimal(2, 1)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  enquiries ServiceEnquiry[]
+
+  @@index([category])
+}
+
+model ServiceEnquiry {
+  id            String        @id @default(cuid())
+  userId        String
+  serviceId     String
+  contactPhone  String
+  addressText   String?
+  preferredDate DateTime?
+  notes         String?
+  status        EnquiryStatus @default(NEW)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  user    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  service ServiceProvider @relation(fields: [serviceId], references: [id])
+
+  @@index([userId])
+  @@index([serviceId])
 }

@@ -1,74 +1,24 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Link, useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useMemo, useState } from 'react';
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-  useWindowDimensions,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Link, useLocalSearchParams, useRouter } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { BulkBanner } from '@/components/bulk-banner';
-import { CategoryTiles } from '@/components/category-tiles';
+import { CategoryTiles, type CategoryTile } from '@/components/category-tiles';
+import { EMPTY_FILTERS, FilterBar, type FilterState } from '@/components/filter-bar';
 import { Hero } from '@/components/hero';
+import { PoolsSection } from '@/components/pools-section';
 import { ProductCard } from '@/components/product-card';
+import { ScreenShell } from '@/components/screen-shell';
 import { SectionHeading } from '@/components/section-heading';
-import { SAMPLE_SERVICES, ServiceCard, type SampleService } from '@/components/service-card';
-import { SiteFooter } from '@/components/site-footer';
-import { SiteHeader } from '@/components/site-header';
+import { ServicesSection } from '@/components/services-section';
 import { Button } from '@/components/ui/button';
-import { Colors, Fonts, Layout, Radius } from '@/constants/theme';
+import { Colors, Fonts, Radius } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { useCart } from '@/lib/cart';
-import { formatCommunityPlace } from '@/lib/communities';
-import { SAMPLE_PRODUCTS, filterProducts } from '@/lib/sample-catalog';
-
-type Pool = {
-  id: string;
-  name: string;
-  unit: string;
-  emoji: string;
-  community: string;
-  pin: string;
-  joined: number;
-  target: number;
-  price: number;
-  mrp: number;
-  closes: string;
-};
-
-const SAMPLE_POOLS: Pool[] = [
-  {
-    id: 'rice-pool',
-    name: 'Sona Masoori Rice',
-    unit: '25 kg bag',
-    emoji: '🍚',
-    community: 'Green Meadows',
-    pin: '600001',
-    joined: 32,
-    target: 40,
-    price: 1120,
-    mrp: 1450,
-    closes: '2 days',
-  },
-  {
-    id: 'oil-pool',
-    name: 'Sunflower Oil',
-    unit: '5 L can',
-    emoji: '🌻',
-    community: 'Lakeview Residency',
-    pin: '600042',
-    joined: 18,
-    target: 25,
-    price: 655,
-    mrp: 720,
-    closes: '4 days',
-  },
-];
+import { fetchBrands, fetchCategories, fetchProducts } from '@/lib/products';
+import type { ProductView } from '@/lib/types';
 
 const HOW_IT_WORKS = [
   {
@@ -88,26 +38,92 @@ const HOW_IT_WORKS = [
   },
 ];
 
+const PAGE_SIZE = 24;
+
 export default function IndexScreen() {
   const { user, signOut } = useAuth();
   const { totalItems, quantityFor, addItem, increment, decrement } = useCart();
   const router = useRouter();
+  const params = useLocalSearchParams<{ q?: string }>();
   const { width } = useWindowDimensions();
-  const wide = width >= Layout.wideBreakpoint;
-  const tablet = width >= Layout.tabletBreakpoint;
+  const wide = width >= 980;
+  const tablet = width >= 720;
+  const columns = wide ? 3 : 2;
 
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(params.q ?? '');
   const [category, setCategory] = useState<string | null>(null);
-  const [favorites, setFavorites] = useState<Record<string, boolean>>({
-    rice: true,
-    milk: true,
-  });
-  const [notice, setNotice] = useState<string | null>(null);
+  const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
+  const [products, setProducts] = useState<ProductView[]>([]);
+  const [total, setTotal] = useState(0);
+  const [categories, setCategories] = useState<CategoryTile[]>([]);
+  const [brands, setBrands] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [favorites, setFavorites] = useState<Record<string, boolean>>({});
 
-  const results = useMemo(() => filterProducts(search, category), [search, category]);
-  const columns = wide ? 3 : tablet ? 2 : 2;
-  const serviceColumns = wide ? 3 : tablet ? 2 : 1;
   const pinCode = user?.community?.pinCode ?? '600001';
+  const filtersActive =
+    Boolean(search.trim()) ||
+    Boolean(category) ||
+    filters.brand !== null ||
+    filters.minPrice !== null ||
+    filters.maxPrice !== null ||
+    filters.sort !== 'relevance';
+
+  useEffect(() => {
+    setSearch(params.q ?? '');
+  }, [params.q]);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([fetchCategories(), fetchBrands()])
+      .then(([categoryList, brandList]) => {
+        if (!active) return;
+        setCategories(
+          categoryList.map((row) => ({ slug: row.slug, name: row.name, icon: row.icon }))
+        );
+        setBrands(brandList);
+      })
+      .catch(() => {
+        // Categories are decorative; the product list still loads without them.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    const handle = setTimeout(() => {
+      setLoading(true);
+      setError(null);
+      fetchProducts({
+        search,
+        category,
+        brand: filters.brand,
+        minPrice: filters.minPrice,
+        maxPrice: filters.maxPrice,
+        sort: filters.sort,
+        pageSize: PAGE_SIZE,
+      })
+        .then((data) => {
+          if (!active) return;
+          setProducts(data.items);
+          setTotal(data.total);
+        })
+        .catch((err) => {
+          if (active) setError(err instanceof Error ? err.message : 'Could not load products.');
+        })
+        .finally(() => {
+          if (active) setLoading(false);
+        });
+    }, 220);
+
+    return () => {
+      active = false;
+      clearTimeout(handle);
+    };
+  }, [search, category, filters]);
 
   function jump(section: string) {
     const doc = (
@@ -122,309 +138,218 @@ export default function IndexScreen() {
     doc?.getElementById(section)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
   }
 
+  function clearFilters() {
+    setSearch('');
+    setCategory(null);
+    setFilters(EMPTY_FILTERS);
+  }
+
   function toggleFavorite(id: string) {
     setFavorites((current) => ({ ...current, [id]: !current[id] }));
   }
 
-  function clearFilters() {
-    setSearch('');
-    setCategory(null);
+  function openProduct(product: ProductView) {
+    router.push({ pathname: '/product/[id]', params: { id: product.id } });
   }
 
-  function joinPool(pool: Pool) {
-    if (!user) {
-      router.push('/login');
-      return;
-    }
-    setNotice(
-      `Sample pool: ${pool.name} is ${pool.joined} of ${pool.target} joined. Live joining and payments arrive in Module R4.`
-    );
-  }
-
-  function bookService(service: SampleService) {
-    setNotice(
-      `Sample listing: ${service.name} by ${service.provider}. Booking opens in a later module.`
-    );
+  async function buyNow(product: ProductView) {
+    await addItem(product, 1);
+    router.push('/checkout');
   }
 
   return (
-    <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        <SiteHeader
-          search={search}
-          onSearchChange={setSearch}
-          onSearchSubmit={() => jump('popular')}
-          onJump={jump}
-          cartCount={totalItems}
-          pinCode={pinCode}
+    <ScreenShell
+      search={search}
+      onSearchChange={setSearch}
+      onSearchSubmit={() => jump('popular')}
+    >
+      <Hero onJump={jump} />
+
+      {user ? (
+        <View style={styles.accountBar}>
+          <View style={styles.accountAvatar}>
+            <Text style={styles.accountInitials}>
+              {user.name
+                .split(' ')
+                .filter(Boolean)
+                .map((part) => part[0])
+                .slice(0, 2)
+                .join('')
+                .toUpperCase()}
+            </Text>
+          </View>
+          <View style={styles.accountCopy}>
+            <Text style={styles.accountTitle}>Hi {user.name.split(' ')[0]}, welcome back</Text>
+            <Text style={styles.accountMeta}>
+              {user.community
+                ? `${user.community.name} · PIN ${user.community.pinCode}`
+                : 'Administrator account'}
+            </Text>
+          </View>
+          <Button label="My orders" variant="secondary" size="sm" onPress={() => router.push('/orders')} />
+          <Button label="Sign out" variant="ghost" size="sm" onPress={signOut} />
+        </View>
+      ) : null}
+
+      <View nativeID="categories" style={styles.section}>
+        <SectionHeading
+          eyebrow="Browse the marketplace"
+          title="Shop by category"
+          subtitle="Staples, fresh produce and daily essentials from sellers around your community."
+          action={category ? 'Clear' : undefined}
+          onAction={category ? () => setCategory(null) : undefined}
+        />
+        <CategoryTiles categories={categories} active={category} onSelect={setCategory} />
+      </View>
+
+      <View nativeID="popular" style={styles.section}>
+        <SectionHeading
+          eyebrow="Popular near you"
+          title={search.trim() ? `Results for “${search.trim()}”` : 'Popular near you'}
+          subtitle={
+            loading
+              ? 'Loading the community catalogue…'
+              : `${total} of ${total} essentials${filtersActive ? ' match your filters' : ' from sellers around you'}.`
+          }
+          action={filtersActive ? 'Clear filters' : undefined}
+          onAction={filtersActive ? clearFilters : undefined}
         />
 
-        <View style={[styles.pageWidth, { paddingHorizontal: wide ? 24 : 16 }]}>
-          {user ? (
-            <View style={styles.accountBar}>
-              <View style={styles.accountAvatar}>
-                <Text style={styles.accountInitials}>
-                  {user.name
-                    .split(' ')
-                    .map((part) => part[0])
-                    .slice(0, 2)
-                    .join('')}
-                </Text>
-              </View>
-              <View style={styles.accountCopy}>
-                <Text style={styles.accountTitle}>Hi {user.name.split(' ')[0]}, welcome back</Text>
-                <Text style={styles.accountMeta}>
-                  {user.community
-                    ? `${user.community.name} · PIN ${user.community.pinCode} · ${formatCommunityPlace(user.community)}`
-                    : 'Administrator account'}
-                </Text>
-              </View>
-              <Button label="Sign out" variant="secondary" size="sm" onPress={signOut} />
-            </View>
-          ) : null}
+        <FilterBar
+          value={filters}
+          brands={brands}
+          onChange={setFilters}
+          onClear={() => setFilters(EMPTY_FILTERS)}
+        />
 
-          {notice ? (
-            <View style={styles.notice} accessibilityLiveRegion="polite">
-              <Ionicons name="information-circle" size={18} color={Colors.blueDark} />
-              <Text style={styles.noticeText}>{notice}</Text>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Dismiss message"
-                onPress={() => setNotice(null)}
-                hitSlop={8}
-              >
-                <Ionicons name="close" size={16} color={Colors.blueDark} />
-              </Pressable>
-            </View>
-          ) : null}
-
-          <Hero onJump={jump} />
-
-          <View nativeID="categories" style={styles.section}>
-            <SectionHeading
-              eyebrow="Browse the marketplace"
-              title="Shop by category"
-              subtitle="Staples, fresh produce and daily essentials from sellers around your community."
-            />
-            <CategoryTiles active={category} onSelect={setCategory} />
+        {error ? (
+          <View style={styles.empty}>
+            <Ionicons name="cloud-offline-outline" size={26} color={Colors.danger} />
+            <Text style={styles.emptyTitle}>Could not load products</Text>
+            <Text style={styles.emptyText}>{error}</Text>
+            <Button label="Retry" variant="secondary" size="sm" onPress={() => setFilters({ ...filters })} />
           </View>
-
-          <View nativeID="popular" style={styles.section}>
-            <SectionHeading
-              eyebrow="Popular near you"
-              title={search.trim() ? `Results for “${search.trim()}”` : 'Popular near you'}
-              subtitle={`${results.length} of ${SAMPLE_PRODUCTS.length} essentials from sellers around you.`}
-              action={search || category ? 'Clear filters' : undefined}
-              onAction={search || category ? clearFilters : undefined}
-            />
-
-            {results.length === 0 ? (
-              <View style={styles.empty}>
-                <Ionicons name="search-outline" size={26} color={Colors.faint} />
-                <Text style={styles.emptyTitle}>Nothing matched that search</Text>
-                <Text style={styles.emptyText}>
-                  Try a different product or clear the category filter.
-                </Text>
-                <Button label="Clear filters" variant="secondary" size="sm" onPress={clearFilters} />
+        ) : loading && products.length === 0 ? (
+          <Text style={styles.state}>Loading products…</Text>
+        ) : products.length === 0 ? (
+          <View style={styles.empty}>
+            <Ionicons name="search-outline" size={26} color={Colors.faint} />
+            <Text style={styles.emptyTitle}>Nothing matched that search</Text>
+            <Text style={styles.emptyText}>Try a different product or clear the filters.</Text>
+            <Button label="Clear filters" variant="secondary" size="sm" onPress={clearFilters} />
+          </View>
+        ) : (
+          <View style={styles.grid}>
+            {products.map((product) => (
+              <View key={product.id} style={[styles.cell, { width: `${100 / columns}%` }]}>
+                <ProductCard
+                  product={product}
+                  compact
+                  favorite={Boolean(favorites[product.id])}
+                  onToggleFavorite={toggleFavorite}
+                  quantity={quantityFor(product.id)}
+                  onAdd={addItem}
+                  onIncrement={increment}
+                  onDecrement={decrement}
+                  onBuy={buyNow}
+                  onOpen={openProduct}
+                />
               </View>
+            ))}
+          </View>
+        )}
+
+        {totalItems > 0 ? (
+          <View style={styles.cartHint}>
+            <Ionicons name="cart-outline" size={16} color={Colors.blueDark} />
+            <Text style={styles.cartHintText}>
+              {totalItems} {totalItems === 1 ? 'item' : 'items'} in your community cart
+            </Text>
+            <Button label="View cart" variant="ghost" size="sm" onPress={() => router.push('/cart')} />
+          </View>
+        ) : null}
+      </View>
+
+      <View nativeID="bulk" style={styles.section}>
+        <BulkBanner onPress={() => router.push('/bulk')} />
+
+        <View nativeID="pools" style={styles.pools}>
+          <SectionHeading
+            eyebrow="Open bulk deals"
+            title="Pools filling up near you"
+            subtitle="Join neighbours already pooling this month's staples."
+            action="All pools"
+            onAction={() => router.push('/bulk')}
+          />
+          <PoolsSection limit={2} />
+        </View>
+      </View>
+
+      <View nativeID="services" style={styles.section}>
+        <ServicesSection limit={3} />
+      </View>
+
+      <View nativeID="how" style={styles.section}>
+        <View style={styles.howCard}>
+          <SectionHeading
+            eyebrow="How Smart Bulk works"
+            title="One community. One pooled order."
+            subtitle="A PIN turns neighbours into a buying group, and the group buys at wholesale."
+            action="Learn more"
+            onAction={() => router.push('/how')}
+          />
+          <View style={styles.howGrid}>
+            {HOW_IT_WORKS.map((step, index) => (
+              <View key={step.title} style={[styles.howStep, { width: `${100 / (wide ? 3 : 1)}%` }]}>
+                <View style={styles.howIcon}>
+                  <Ionicons name={step.icon} size={20} color={Colors.blue} />
+                </View>
+                <Text style={styles.howIndex}>Step {index + 1}</Text>
+                <Text style={styles.howTitle}>{step.title}</Text>
+                <Text style={styles.howDetail}>{step.detail}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+      </View>
+
+      <View style={styles.joinCard}>
+        <LinearGradient
+          colors={['#1e40af', '#2563eb']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[styles.joinGradient, !wide && styles.joinGradientCompact]}
+        >
+          <View style={styles.joinCopy}>
+            <Text style={styles.joinTitle}>Start saving with your neighbours.</Text>
+            <Text style={styles.joinText}>
+              Create an account with your community PIN and see the pools filling up around you.
+            </Text>
+          </View>
+          <View style={[styles.joinActions, !wide && styles.joinActionsCompact]}>
+            {user ? (
+              <Button label="Browse the marketplace" variant="light" onPress={() => jump('popular')} />
             ) : (
-              <View style={styles.grid}>
-                {results.map((product) => (
-                  <View
-                    key={product.id}
-                    style={[styles.cell, { width: `${100 / columns}%` }]}
-                  >
-                    <ProductCard
-                      product={product}
-                      compact
-                      favorite={Boolean(favorites[product.id])}
-                      onToggleFavorite={toggleFavorite}
-                      quantity={quantityFor(product.id)}
-                      onAdd={addItem}
-                      onIncrement={increment}
-                      onDecrement={decrement}
-                    />
-                  </View>
-                ))}
-              </View>
+              <>
+                <Link href="/register" asChild>
+                  <Button label="Create an account" variant="light" />
+                </Link>
+                <Link href="/login" asChild>
+                  <Pressable style={styles.joinLink} accessibilityRole="link">
+                    <Text style={styles.joinLinkText}>I already have one</Text>
+                    <Ionicons name="arrow-forward" size={14} color={Colors.white} />
+                  </Pressable>
+                </Link>
+              </>
             )}
           </View>
-
-          <View nativeID="bulk" style={styles.section}>
-            <BulkBanner onPress={() => jump('pools')} />
-
-            <View nativeID="pools" style={styles.pools}>
-              <SectionHeading
-                eyebrow="Open bulk deals"
-                title="Pools filling up near you"
-                subtitle="Join neighbours already pooling this month's staples."
-              />
-
-              <View style={styles.poolGrid}>
-                {SAMPLE_POOLS.map((pool) => (
-                  <View
-                    key={pool.id}
-                    style={[styles.cell, { width: `${wide ? 50 : 100}%` }]}
-                  >
-                    <PoolCard pool={pool} onJoin={() => joinPool(pool)} />
-                  </View>
-                ))}
-              </View>
-            </View>
-          </View>
-
-          <View nativeID="services" style={styles.section}>
-            <SectionHeading
-              eyebrow="Home help"
-              title="Find trusted services"
-              subtitle="Vetted local providers for the jobs around your home."
-              action="View all"
-              onAction={() => setNotice('The full services directory arrives in a later module.')}
-            />
-
-            <View style={styles.grid}>
-              {SAMPLE_SERVICES.map((service) => (
-                <View
-                  key={service.id}
-                  style={[styles.cell, { width: `${100 / serviceColumns}%` }]}
-                >
-                  <ServiceCard service={service} onBook={bookService} />
-                </View>
-              ))}
-            </View>
-          </View>
-
-          <View nativeID="how" style={styles.section}>
-            <View style={styles.howCard}>
-              <SectionHeading
-                eyebrow="How Smart Bulk works"
-                title="One community. One pooled order."
-                subtitle="A PIN turns neighbours into a buying group, and the group buys at wholesale."
-              />
-              <View style={styles.howGrid}>
-                {HOW_IT_WORKS.map((step, index) => (
-                  <View key={step.title} style={[styles.howStep, { width: `${100 / (wide ? 3 : 1)}%` }]}>
-                    <View style={styles.howIcon}>
-                      <Ionicons name={step.icon} size={20} color={Colors.blue} />
-                    </View>
-                    <Text style={styles.howIndex}>Step {index + 1}</Text>
-                    <Text style={styles.howTitle}>{step.title}</Text>
-                    <Text style={styles.howDetail}>{step.detail}</Text>
-                  </View>
-                ))}
-              </View>
-            </View>
-          </View>
-
-          <View style={styles.joinCard}>
-            <LinearGradient
-              colors={['#1e40af', '#2563eb']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={[styles.joinGradient, !wide && styles.joinGradientCompact]}
-            >
-              <View style={styles.joinCopy}>
-                <Text style={styles.joinTitle}>Start saving with your neighbours.</Text>
-                <Text style={styles.joinText}>
-                  Create an account with your community PIN and see the pools filling up around you.
-                </Text>
-              </View>
-              <View style={[styles.joinActions, !wide && styles.joinActionsCompact]}>
-                {user ? (
-                  <Button
-                    label="Browse the marketplace"
-                    variant="light"
-                    onPress={() => jump('popular')}
-                  />
-                ) : (
-                  <>
-                    <Link href="/register" asChild>
-                      <Button label="Create an account" variant="light" />
-                    </Link>
-                    <Link href="/login" asChild>
-                      <Pressable style={styles.joinLink} accessibilityRole="link">
-                        <Text style={styles.joinLinkText}>I already have one</Text>
-                        <Ionicons name="arrow-forward" size={14} color={Colors.white} />
-                      </Pressable>
-                    </Link>
-                  </>
-                )}
-              </View>
-            </LinearGradient>
-          </View>
-        </View>
-
-        <SiteFooter />
-      </ScrollView>
-    </SafeAreaView>
-  );
-}
-
-function PoolCard({ pool, onJoin }: { pool: Pool; onJoin: () => void }) {
-  const pct = Math.round((pool.joined / pool.target) * 100);
-  const remaining = pool.target - pool.joined;
-
-  return (
-    <View style={styles.poolCard}>
-      <View style={styles.poolHead}>
-        <View style={styles.poolEmojiBox}>
-          <Text style={styles.poolEmoji}>{pool.emoji}</Text>
-        </View>
-        <View style={styles.poolCopy}>
-          <Text style={styles.poolName}>{pool.name}</Text>
-          <Text style={styles.poolMeta}>
-            {pool.unit} · {pool.community} · {pool.pin}
-          </Text>
-        </View>
-        <View style={styles.savingChip}>
-          <Text style={styles.savingText}>
-            {Math.round(((pool.mrp - pool.price) / pool.mrp) * 100)}% off
-          </Text>
-        </View>
+        </LinearGradient>
       </View>
-
-      <View style={styles.poolPriceRow}>
-        <Text style={styles.poolPrice}>₹{pool.price.toLocaleString('en-IN')}</Text>
-        <Text style={styles.poolMrp}>₹{pool.mrp.toLocaleString('en-IN')}</Text>
-        <Text style={styles.poolUnit}>/ {pool.unit}</Text>
-      </View>
-
-      <View style={styles.progressHead}>
-        <Text style={styles.progressText}>
-          <Text style={styles.progressStrong}>{pool.joined} joined</Text> · {remaining} more needed
-        </Text>
-        <Text style={styles.progressPct}>{pct}%</Text>
-      </View>
-      <View style={styles.track}>
-        <View style={[styles.fill, { width: `${pct}%` }]} />
-      </View>
-
-      <View style={styles.poolFooter}>
-        <View style={styles.closesRow}>
-          <Ionicons name="time-outline" size={13} color={Colors.muted} />
-          <Text style={styles.closesText}>Closes in {pool.closes}</Text>
-        </View>
-        <Button label="Join pool" variant="success" size="sm" onPress={onJoin} />
-      </View>
-    </View>
+    </ScreenShell>
   );
 }
 
 const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-    backgroundColor: Colors.canvas,
-  },
-  scroll: {
-    flexGrow: 1,
-    backgroundColor: Colors.canvas,
-  },
-  pageWidth: {
-    width: '100%',
-    maxWidth: Layout.contentMaxWidth,
-    alignSelf: 'center',
-    paddingBottom: 8,
-  },
   accountBar: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -465,25 +390,6 @@ const styles = StyleSheet.create({
     fontSize: 11.5,
     color: Colors.muted,
   },
-  notice: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 9,
-    backgroundColor: Colors.blueSoft,
-    borderWidth: 1,
-    borderColor: '#bfdbfe',
-    borderRadius: Radius.md,
-    paddingVertical: 11,
-    paddingHorizontal: 13,
-    marginTop: 12,
-  },
-  noticeText: {
-    flex: 1,
-    fontFamily: Fonts.regular,
-    fontSize: 12.5,
-    lineHeight: 18,
-    color: Colors.blueDark,
-  },
   section: {
     marginTop: 40,
   },
@@ -492,6 +398,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     marginHorizontal: -8,
     marginBottom: -16,
+    marginTop: 16,
   },
   cell: {
     paddingHorizontal: 8,
@@ -506,6 +413,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.lg,
     paddingVertical: 40,
     paddingHorizontal: 20,
+    marginTop: 16,
   },
   emptyTitle: {
     fontFamily: Fonts.semibold,
@@ -518,134 +426,30 @@ const styles = StyleSheet.create({
     color: Colors.muted,
     textAlign: 'center',
   },
+  state: {
+    fontFamily: Fonts.regular,
+    fontSize: 13,
+    color: Colors.muted,
+    paddingVertical: 24,
+  },
+  cartHint: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    alignSelf: 'flex-start',
+    marginTop: 18,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: Radius.pill,
+    backgroundColor: Colors.blueSoft,
+  },
+  cartHintText: {
+    fontFamily: Fonts.medium,
+    fontSize: 12,
+    color: Colors.blueDark,
+  },
   pools: {
     marginTop: 26,
-  },
-  poolGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    marginHorizontal: -8,
-    marginBottom: -16,
-  },
-  poolCard: {
-    backgroundColor: Colors.white,
-    borderWidth: 1,
-    borderColor: '#bbf7d0',
-    borderRadius: Radius.lg,
-    padding: 16,
-    gap: 10,
-  },
-  poolHead: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 11,
-  },
-  poolEmojiBox: {
-    width: 44,
-    height: 44,
-    borderRadius: Radius.md,
-    backgroundColor: Colors.surfaceAlt,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  poolEmoji: {
-    fontSize: 22,
-  },
-  poolCopy: {
-    flex: 1,
-    gap: 2,
-  },
-  poolName: {
-    fontFamily: Fonts.semibold,
-    fontSize: 14.5,
-    color: Colors.ink,
-  },
-  poolMeta: {
-    fontFamily: Fonts.regular,
-    fontSize: 11,
-    color: Colors.muted,
-  },
-  savingChip: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: Radius.pill,
-    backgroundColor: Colors.greenSoft,
-  },
-  savingText: {
-    fontFamily: Fonts.semibold,
-    fontSize: 10.5,
-    color: Colors.greenDark,
-  },
-  poolPriceRow: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    gap: 7,
-  },
-  poolPrice: {
-    fontFamily: Fonts.bold,
-    fontSize: 20,
-    letterSpacing: -0.5,
-    color: Colors.navy,
-  },
-  poolMrp: {
-    fontFamily: Fonts.regular,
-    fontSize: 12,
-    color: Colors.faint,
-    textDecorationLine: 'line-through',
-  },
-  poolUnit: {
-    fontFamily: Fonts.regular,
-    fontSize: 11.5,
-    color: Colors.muted,
-  },
-  progressHead: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 10,
-    marginTop: 2,
-  },
-  progressText: {
-    fontFamily: Fonts.regular,
-    fontSize: 11.5,
-    color: Colors.text,
-  },
-  progressStrong: {
-    fontFamily: Fonts.semibold,
-    color: Colors.greenDark,
-  },
-  progressPct: {
-    fontFamily: Fonts.semibold,
-    fontSize: 11,
-    color: Colors.greenDark,
-  },
-  track: {
-    height: 8,
-    borderRadius: Radius.pill,
-    backgroundColor: Colors.surfaceAlt,
-    overflow: 'hidden',
-  },
-  fill: {
-    height: '100%',
-    borderRadius: Radius.pill,
-    backgroundColor: Colors.green,
-  },
-  poolFooter: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 12,
-    marginTop: 4,
-  },
-  closesRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-  },
-  closesText: {
-    fontFamily: Fonts.regular,
-    fontSize: 11,
-    color: Colors.muted,
   },
   howCard: {
     backgroundColor: Colors.white,

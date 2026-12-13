@@ -69,9 +69,23 @@ ordersRouter.post(
     }
 
     const community = req.user.community;
-    const fallbackAddress = [req.user.address, community?.name, community?.area, community?.city]
-      .filter(Boolean)
-      .join(", ");
+    const defaultAddress = await prisma.address.findFirst({
+      where: { userId: req.user.id, isDefault: true },
+      orderBy: { createdAt: "asc" },
+    });
+    const fallbackAddress = defaultAddress
+      ? [
+          defaultAddress.line1,
+          defaultAddress.line2,
+          defaultAddress.city,
+          defaultAddress.state,
+          defaultAddress.pincode,
+        ]
+          .filter(Boolean)
+          .join(", ")
+      : [req.user.address, community?.name, community?.area, community?.city]
+          .filter(Boolean)
+          .join(", ");
     const deliveryAddress = req.body.deliveryAddress || fallbackAddress;
 
     const totalAmount = cart.items.reduce(

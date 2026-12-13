@@ -9,6 +9,10 @@ export const catalogRouter = Router();
 const listQuery = z.object({
   category: z.string().trim().max(60).optional(),
   search: z.string().trim().max(80).optional(),
+  brand: z.string().trim().max(80).optional(),
+  minPrice: z.coerce.number().min(0).max(1000000).optional(),
+  maxPrice: z.coerce.number().min(0).max(1000000).optional(),
+  sort: z.enum(["relevance", "price_asc", "price_desc", "name", "newest"]).default("relevance"),
   page: z.coerce.number().int().min(1).max(1000).default(1),
   pageSize: z.coerce.number().int().min(1).max(60).default(30),
 });
@@ -28,11 +32,20 @@ catalogRouter.get(
   "/products",
   validate({ query: listQuery }),
   asyncHandler(async (req, res) => {
-    const { category, search, page, pageSize } = req.query;
+    const { category, search, brand, minPrice, maxPrice, sort, page, pageSize } = req.query;
 
     const where = {
       active: true,
       ...(category ? { category: { slug: category } } : {}),
+      ...(brand ? { brand: { contains: brand, mode: "insensitive" } } : {}),
+      ...(minPrice !== undefined || maxPrice !== undefined
+        ? {
+            price: {
+              ...(minPrice !== undefined ? { gte: minPrice } : {}),
+              ...(maxPrice !== undefined ? { lte: maxPrice } : {}),
+            },
+          }
+        : {}),
       ...(search
         ? {
             OR: [
@@ -44,13 +57,24 @@ catalogRouter.get(
         : {}),
     };
 
+    const orderBy =
+      sort === "price_asc"
+        ? [{ price: "asc" }, { name: "asc" }]
+        : sort === "price_desc"
+          ? [{ price: "desc" }, { name: "asc" }]
+          : sort === "name"
+            ? [{ name: "asc" }]
+            : sort === "newest"
+              ? [{ createdAt: "desc" }]
+              : [{ category: { name: "asc" } }, { name: "asc" }];
+
     const [items, total] = await Promise.all([
       prisma.product.findMany({
         where,
         include: {
           category: { select: { id: true, name: true, slug: true, icon: true } },
         },
-        orderBy: [{ category: { name: "asc" } }, { name: "asc" }],
+        orderBy,
         skip: (page - 1) * pageSize,
         take: pageSize,
       }),

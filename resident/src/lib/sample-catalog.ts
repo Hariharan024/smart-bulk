@@ -4,6 +4,8 @@
  * with GET /api/categories and GET /api/products.
  */
 
+import type { ProductView } from '@/lib/types';
+
 export type SampleCategory = {
   slug: string;
   name: string;
@@ -11,21 +13,7 @@ export type SampleCategory = {
   tint: string;
 };
 
-export type SampleProduct = {
-  id: string;
-  name: string;
-  brand: string;
-  unit: string;
-  price: number;
-  mrp: number;
-  emoji: string;
-  categorySlug: string;
-  rating: number;
-  reviews: number;
-  seller: string;
-  distance: string;
-  tint: string;
-};
+export type SampleProduct = ProductView;
 
 export const SAMPLE_CATEGORIES: SampleCategory[] = [
   { slug: 'staples', name: 'Staples', emoji: '🌾', tint: '#fef3c7' },

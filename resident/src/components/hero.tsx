@@ -220,6 +220,8 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 440,
     alignSelf: 'center',
+    // Leaves room for the floating price badge, which sits 28px above the card.
+    marginTop: 22,
   },
   card: {
     width: '100%',

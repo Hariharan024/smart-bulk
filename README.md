@@ -121,6 +121,21 @@ npm run db:reset    # force reset + reseed
 npm run db:studio   # Prisma Studio
 ```
 
+## Testing
+
+```bash
+cd server
+npm test            # creates/reseeds smartbulk_test, then runs the API suite
+npm run test:api    # rerun the suite without reseeding
+```
+
+The suite uses a separate `smartbulk_test` database, so demo data and orders are
+never touched. It covers auth, catalogue filters, cart, checkout/payment, order
+cancel/COD, campaigns, addresses and service enquiries.
+
+CI (`.github/workflows/ci.yml`) runs the API tests, the admin production build
+and the resident TypeScript check on every push and pull request.
+
 ## Documentation
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — containers, request flows, data model, API surface

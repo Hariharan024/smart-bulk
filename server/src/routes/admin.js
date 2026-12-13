@@ -455,6 +455,7 @@ const productBody = z.object({
   price: money,
   mrp: money.optional().nullable(),
   imageEmoji: text(8).optional(),
+  imageUrl: optionalText(500),
   categoryId: z.string().min(1),
   active: z.boolean().optional(),
 });
