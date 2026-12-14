@@ -27,15 +27,29 @@ export function shapeCampaign(campaign, userId) {
     ? Math.min(1, totalQuantity / campaign.targetQuantity)
     : 0;
 
-  const { quotations, ...rest } = campaign;
+  // Return a deliberate allow-list. Residents only need aggregate demand plus
+  // their own quantity; participant user IDs and creator IDs stay private.
   return {
-    ...rest,
+    id: campaign.id,
+    code: campaign.code,
+    title: campaign.title,
+    description: campaign.description,
+    productId: campaign.productId,
+    communityId: campaign.communityId,
+    targetQuantity: campaign.targetQuantity,
+    unitPrice: campaign.unitPrice,
+    status: campaign.status,
+    deadline: campaign.deadline,
+    createdAt: campaign.createdAt,
+    updatedAt: campaign.updatedAt,
+    product: campaign.product,
+    community: campaign.community,
     participantCount: campaign.participants.length,
     totalQuantity,
     progress,
     joinedQuantity: mine ? mine.quantity : 0,
     isJoined: Boolean(mine),
-    selectedQuotation: quotations?.[0] || null,
+    selectedQuotation: campaign.quotations?.[0] || null,
     shortfall: Math.max(0, campaign.targetQuantity - totalQuantity),
   };
 }
@@ -52,20 +66,32 @@ function assertCanParticipate(campaign) {
   }
 }
 
-async function refreshQuorum(campaignId) {
-  const campaign = await prisma.campaign.findUnique({
-    where: { id: campaignId },
-    include: { participants: { select: { quantity: true } } },
-  });
-  if (!campaign) throw new AppError(404, "Campaign not found.");
+/**
+ * Serialize campaign mutations that depend on pooled demand. PostgreSQL row
+ * locks are held until the surrounding transaction commits, so concurrent
+ * joins/leaves cannot each compute quorum from a stale participant set.
+ */
+async function lockCampaign(tx, campaignId) {
+  await tx.$queryRaw`SELECT id FROM "Campaign" WHERE id = ${campaignId} FOR UPDATE`;
+}
 
-  const total = campaign.participants.reduce((sum, entry) => sum + entry.quantity, 0);
+/**
+ * Recompute OPEN <-> QUORUM_REACHED inside the caller's transaction. The
+ * campaign row must already be locked by `lockCampaign`.
+ */
+async function refreshQuorum(tx, campaign) {
+  const aggregate = await tx.campaignParticipant.aggregate({
+    where: { campaignId: campaign.id },
+    _sum: { quantity: true },
+  });
+  const total = aggregate._sum.quantity ?? 0;
+
   let nextStatus = campaign.status;
   if (total >= campaign.targetQuantity && campaign.status === "OPEN") nextStatus = "QUORUM_REACHED";
   if (total < campaign.targetQuantity && campaign.status === "QUORUM_REACHED") nextStatus = "OPEN";
 
   if (nextStatus !== campaign.status) {
-    await prisma.campaign.update({
+    await tx.campaign.update({
       where: { id: campaign.id },
       data: { status: nextStatus },
     });
@@ -159,39 +185,43 @@ campaignsRouter.post(
     body: z.object({ quantity: z.coerce.number().int().min(1).max(100) }),
   }),
   asyncHandler(async (req, res) => {
-    const campaign = await prisma.campaign.findUnique({
-      where: { id: req.params.id },
-      include: { community: true },
+    const updated = await prisma.$transaction(async (tx) => {
+      await lockCampaign(tx, req.params.id);
+      const campaign = await tx.campaign.findUnique({
+        where: { id: req.params.id },
+        include: { community: true },
+      });
+      if (!campaign) throw new AppError(404, "Campaign not found.");
+
+      if (req.user.role === "ADMIN" || !req.user.communityId) {
+        throw new AppError(403, "Only residents can join a bulk campaign.");
+      }
+      if (campaign.communityId !== req.user.communityId) {
+        throw new AppError(403, "This campaign is only open to residents of its community.");
+      }
+
+      assertCanParticipate(campaign);
+
+      await tx.campaignParticipant.upsert({
+        where: {
+          campaignId_userId: { campaignId: campaign.id, userId: req.user.id },
+        },
+        update: { quantity: req.body.quantity },
+        create: {
+          campaignId: campaign.id,
+          userId: req.user.id,
+          quantity: req.body.quantity,
+        },
+      });
+
+      await refreshQuorum(tx, campaign);
+
+      return tx.campaign.findUnique({
+        where: { id: campaign.id },
+        include: campaignInclude,
+      });
     });
-    if (!campaign) throw new AppError(404, "Campaign not found.");
 
-    if (req.user.role === "ADMIN" || !req.user.communityId) {
-      throw new AppError(403, "Only residents can join a bulk campaign.");
-    }
-    if (campaign.communityId !== req.user.communityId) {
-      throw new AppError(403, "This campaign is only open to residents of its community.");
-    }
-
-    assertCanParticipate(campaign);
-
-    await prisma.campaignParticipant.upsert({
-      where: {
-        campaignId_userId: { campaignId: campaign.id, userId: req.user.id },
-      },
-      update: { quantity: req.body.quantity },
-      create: {
-        campaignId: campaign.id,
-        userId: req.user.id,
-        quantity: req.body.quantity,
-      },
-    });
-
-    await refreshQuorum(campaign.id);
-
-    const updated = await prisma.campaign.findUnique({
-      where: { id: campaign.id },
-      include: campaignInclude,
-    });
     res.json({ campaign: shapeCampaign(updated, req.user.id) });
   })
 );
@@ -200,23 +230,27 @@ campaignsRouter.delete(
   "/:id/join",
   validate({ params: z.object({ id: z.string().min(1) }) }),
   asyncHandler(async (req, res) => {
-    const campaign = await prisma.campaign.findUnique({ where: { id: req.params.id } });
-    if (!campaign) throw new AppError(404, "Campaign not found.");
-    if (campaign.status === "ORDERED" || campaign.status === "CLOSED") {
-      throw new AppError(400, "You cannot leave a campaign that has already been ordered.");
-    }
+    const updated = await prisma.$transaction(async (tx) => {
+      await lockCampaign(tx, req.params.id);
+      const campaign = await tx.campaign.findUnique({ where: { id: req.params.id } });
+      if (!campaign) throw new AppError(404, "Campaign not found.");
+      if (campaign.status === "ORDERED" || campaign.status === "CLOSED") {
+        throw new AppError(400, "You cannot leave a campaign that has already been ordered.");
+      }
 
-    const removed = await prisma.campaignParticipant.deleteMany({
-      where: { campaignId: campaign.id, userId: req.user.id },
+      const removed = await tx.campaignParticipant.deleteMany({
+        where: { campaignId: campaign.id, userId: req.user.id },
+      });
+      if (removed.count === 0) throw new AppError(404, "You have not joined this campaign.");
+
+      await refreshQuorum(tx, campaign);
+
+      return tx.campaign.findUnique({
+        where: { id: campaign.id },
+        include: campaignInclude,
+      });
     });
-    if (removed.count === 0) throw new AppError(404, "You have not joined this campaign.");
 
-    await refreshQuorum(campaign.id);
-
-    const updated = await prisma.campaign.findUnique({
-      where: { id: campaign.id },
-      include: campaignInclude,
-    });
     res.json({ campaign: shapeCampaign(updated, req.user.id) });
   })
 );

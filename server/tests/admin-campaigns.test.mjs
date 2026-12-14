@@ -8,16 +8,20 @@ import { prisma } from "../src/lib/prisma.js";
 let server;
 let adminToken;
 let residentToken;
+let secondResidentToken;
 let community;
 let otherCommunity;
 let product;
 let creator;
 let supplier;
+let secondSupplier;
+let residentUser;
 let extraProduct;
 let createdCategoryId;
 
 const createdCampaignIds = [];
 const createdProductIds = [];
+const createdSupplierIds = [];
 
 const future = () => new Date(Date.now() + 7 * 864e5);
 const past = () => new Date(Date.now() - 7 * 864e5);
@@ -56,25 +60,86 @@ function patchCampaign(id, body, token = adminToken) {
   });
 }
 
+function selectQuotation(id, token = adminToken) {
+  return request(server.base, `/api/admin/quotations/${id}/select`, {
+    method: "POST",
+    token,
+  });
+}
+
+async function createQuotation(campaignId, supplierId, unitPrice = 100) {
+  const response = await request(server.base, `/api/admin/campaigns/${campaignId}/quotations`, {
+    method: "POST",
+    token: adminToken,
+    body: { supplierId, unitPrice, leadTimeDays: 2 },
+  });
+  assert.equal(response.status, 201);
+  return response.body.quotation;
+}
+
+async function createCampaignOrder(campaign, user, quantity = 1) {
+  const product = await prisma.product.findUnique({ where: { id: campaign.productId } });
+  const unitPrice = Number(campaign.unitPrice);
+  const lineTotal = Math.round(unitPrice * quantity * 100) / 100;
+
+  return prisma.order.create({
+    data: {
+      code: code("ORD"),
+      userId: user.id,
+      communityId: campaign.communityId,
+      type: "BULK",
+      status: "PENDING",
+      paymentStatus: "UNPAID",
+      totalAmount: lineTotal,
+      deliveryAddress: user.address || "Test delivery address",
+      campaignId: campaign.id,
+      items: {
+        create: {
+          productId: campaign.productId,
+          name: product?.name || "Test product",
+          unit: product?.unit || "unit",
+          unitPrice,
+          quantity,
+          lineTotal,
+        },
+      },
+      delivery: { create: { status: "PENDING" } },
+    },
+  });
+}
+
 before(async () => {
   server = await startServer();
-  [adminToken, residentToken] = await Promise.all([
+  [adminToken, residentToken, secondResidentToken] = await Promise.all([
     login(server.base, DEMO.admin.identifier, DEMO.admin.password),
     login(server.base, DEMO.resident.identifier, DEMO.resident.password),
+    login(server.base, DEMO.secondResident.identifier, DEMO.secondResident.password),
   ]);
 
-  [community, otherCommunity, product, creator, supplier] = await Promise.all([
+  [community, otherCommunity, product, creator, supplier, residentUser] = await Promise.all([
     prisma.community.findFirst(),
     prisma.community.findFirst({ orderBy: { createdAt: "desc" } }),
     prisma.product.findFirst({ where: { active: true } }),
     prisma.user.findFirst({ where: { role: "ADMIN" } }),
     prisma.supplier.findFirst({ where: { active: true } }),
+    prisma.user.findUnique({ where: { username: DEMO.resident.identifier } }),
   ]);
   assert.ok(community, "seeded community required");
   assert.ok(otherCommunity, "a second seeded community is required");
   assert.ok(product, "seeded active product required");
   assert.ok(creator, "seeded admin user required");
   assert.ok(supplier, "seeded supplier required");
+  assert.ok(residentUser, "seeded resident required");
+
+  secondSupplier = await prisma.supplier.findFirst({
+    where: { active: true, id: { not: supplier.id } },
+  });
+  if (!secondSupplier) {
+    secondSupplier = await prisma.supplier.create({
+      data: { name: code("Supplier"), active: true },
+    });
+    createdSupplierIds.push(secondSupplier.id);
+  }
 
   let category = await prisma.category.findFirst();
   if (!category) {
@@ -103,6 +168,9 @@ after(async () => {
   }
   if (createdCategoryId) {
     await prisma.category.deleteMany({ where: { id: createdCategoryId } });
+  }
+  if (createdSupplierIds.length > 0) {
+    await prisma.supplier.deleteMany({ where: { id: { in: createdSupplierIds } } });
   }
   if (server) await server.close();
 });
@@ -199,6 +267,37 @@ test("invalid status transitions are rejected by the API", async () => {
   }
 });
 
+test("quotation selection is rejected for a draft campaign", async () => {
+  const draft = await createCampaign({ status: "DRAFT" });
+  const quotation = await createQuotation(draft.id, supplier.id, 90);
+
+  const response = await selectQuotation(quotation.id);
+  assert.equal(response.status, 400);
+  assert.match(response.body.error.message, /draft/i);
+
+  const stored = await prisma.campaign.findUnique({ where: { id: draft.id } });
+  assert.equal(stored.status, "DRAFT");
+  assert.equal(await prisma.order.count({ where: { campaignId: draft.id } }), 0);
+
+  const storedQuotation = await prisma.quotation.findUnique({ where: { id: quotation.id } });
+  assert.equal(storedQuotation.status, "SUBMITTED");
+});
+
+test("a closed campaign with existing orders cannot be reopened", async () => {
+  const closed = await createCampaign({ status: "CLOSED", deadline: future() });
+  await createCampaignOrder(closed, residentUser, 2);
+
+  const response = await patchCampaign(closed.id, {
+    status: "OPEN",
+    deadline: future().toISOString(),
+  });
+  assert.equal(response.status, 409);
+  assert.match(response.body.error.message, /orders/i);
+
+  const stored = await prisma.campaign.findUnique({ where: { id: closed.id } });
+  assert.equal(stored.status, "CLOSED");
+});
+
 test("valid administrative transitions are accepted", async () => {
   const open = await createCampaign({ status: "OPEN" });
   const closed = await createCampaign({ status: "CLOSED", deadline: future() });
@@ -281,6 +380,45 @@ test("product and community are immutable once residents have joined", async () 
   }
 });
 
+test("two simultaneous quotation selections create only one set of bulk orders", async () => {
+  const campaign = await createCampaign({ status: "OPEN", targetQuantity: 10 });
+  const residents = await prisma.user.findMany({ where: { role: "RESIDENT" }, take: 2 });
+  assert.equal(residents.length, 2, "two seeded residents required");
+
+  await prisma.campaignParticipant.createMany({
+    data: [
+      { campaignId: campaign.id, userId: residents[0].id, quantity: 2 },
+      { campaignId: campaign.id, userId: residents[1].id, quantity: 3 },
+    ],
+  });
+
+  const firstQuote = await createQuotation(campaign.id, supplier.id, 90);
+  const secondQuote = await createQuotation(campaign.id, secondSupplier.id, 85);
+
+  const responses = await Promise.all([
+    selectQuotation(firstQuote.id),
+    selectQuotation(secondQuote.id),
+  ]);
+  const statuses = responses.map((response) => response.status).sort((a, b) => a - b);
+  assert.deepEqual(statuses, [200, 400], "one selection must win and one must be rejected");
+
+  const orders = await prisma.order.count({ where: { campaignId: campaign.id } });
+  assert.equal(orders, 2, "one bulk order per participant, not one per selection");
+
+  const deliveries = await prisma.delivery.count({
+    where: { order: { is: { campaignId: campaign.id } } },
+  });
+  assert.equal(deliveries, orders, "each bulk order must keep its delivery row");
+
+  const selected = await prisma.quotation.count({
+    where: { campaignId: campaign.id, status: "SELECTED" },
+  });
+  assert.equal(selected, 1);
+
+  const stored = await prisma.campaign.findUnique({ where: { id: campaign.id } });
+  assert.equal(stored.status, "ORDERED");
+});
+
 test("quotation selection still sets ORDERED and creates one order per participant", async () => {
   const campaign = await createCampaign({ status: "OPEN" });
   const residents = await prisma.user.findMany({ where: { role: "RESIDENT" }, take: 2 });
@@ -292,6 +430,10 @@ test("quotation selection still sets ORDERED and creates one order per participa
       { campaignId: campaign.id, userId: residents[1].id, quantity: 3 },
     ],
   });
+
+  // Below-target selection is an existing, tested business rule. This test
+  // deliberately keeps 5 pooled units against a target of 10.
+  assert.ok(5 < campaign.targetQuantity, "successful selection should remain below target");
 
   const quoteResponse = await request(server.base, `/api/admin/campaigns/${campaign.id}/quotations`, {
     method: "POST",
@@ -321,6 +463,10 @@ test("quotation selection still sets ORDERED and creates one order per participa
 
   const orders = await prisma.order.count({ where: { campaignId: campaign.id } });
   assert.equal(orders, 2);
+  const deliveries = await prisma.delivery.count({
+    where: { order: { is: { campaignId: campaign.id } } },
+  });
+  assert.equal(deliveries, 2);
 
   const reselect = await patchCampaign(campaign.id, { status: "OPEN" });
   assert.equal(reselect.status, 400);

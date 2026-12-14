@@ -596,6 +596,14 @@ async function assertCommunityExists(communityId) {
 }
 
 /**
+ * Serialize quotation selection and campaign status changes against the same
+ * campaign row. The lock is held until the surrounding transaction commits.
+ */
+async function lockCampaign(tx, campaignId) {
+  await tx.$queryRaw`SELECT id FROM "Campaign" WHERE id = ${campaignId} FOR UPDATE`;
+}
+
+/**
  * Everything a campaign needs before it can accept resident joins. Called when
  * publishing a draft or reopening a closed campaign, and evaluated against the
  * values that will exist after the PATCH is applied.
@@ -691,7 +699,7 @@ adminRouter.patch(
   asyncHandler(async (req, res) => {
     const existing = await prisma.campaign.findUnique({
       where: { id: req.params.id },
-      include: { _count: { select: { participants: true } } },
+      include: { _count: { select: { participants: true, orders: true } } },
     });
     if (!existing) throw new AppError(404, "Campaign not found.");
     if (
@@ -725,6 +733,9 @@ adminRouter.patch(
     if (req.body.status !== undefined && req.body.status !== existing.status) {
       if (!canTransitionCampaign(existing.status, req.body.status)) {
         throw new AppError(400, campaignTransitionMessage(existing.status, req.body.status));
+      }
+      if (req.body.status === "OPEN" && existing._count.orders > 0) {
+        throw new AppError(409, "A campaign with existing orders cannot be reopened.");
       }
       if (req.body.status === "OPEN") {
         await assertCampaignCanOpen(
@@ -837,6 +848,11 @@ adminRouter.post(
       });
       if (!quotation) throw new AppError(404, "Quotation not found.");
 
+      // Serialize every selection for this campaign. Without the row lock two
+      // concurrent requests can both observe SUBMITTED and create duplicate
+      // bulk orders; the loser re-reads ORDERED after the winner commits.
+      await lockCampaign(tx, quotation.campaignId);
+
       const campaign = await tx.campaign.findUnique({
         where: { id: quotation.campaignId },
         include: {
@@ -846,6 +862,9 @@ adminRouter.post(
         },
       });
       if (!campaign) throw new AppError(404, "Campaign not found.");
+      if (campaign.status === "DRAFT") {
+        throw new AppError(400, "Draft campaigns cannot select a quotation.");
+      }
       if (["ORDERED", "CLOSED", "CANCELLED"].includes(campaign.status)) {
         throw new AppError(400, "This campaign is already closed.");
       }
