@@ -11,11 +11,13 @@ import {
   useWindowDimensions,
 } from 'react-native';
 
+import { StatusBadge } from '@/components/status-badge';
 import { Button } from '@/components/ui/button';
 import { QuantityStepper } from '@/components/ui/quantity-stepper';
 import { Colors, Fonts, Radius } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { fetchCampaigns, joinCampaign, leaveCampaign } from '@/lib/campaigns';
+import { isCampaignJoinable, isCampaignLeaveable, isDeadlinePassed } from '@/lib/campaign-rules';
 import { productImageSource } from '@/lib/product-images';
 import { toProductView } from '@/lib/types';
 import type { ApiCampaign } from '@/lib/types';
@@ -26,9 +28,34 @@ function money(value: number | string) {
 
 function daysLeft(deadline: string) {
   const diff = new Date(deadline).getTime() - Date.now();
-  if (diff <= 0) return 'Closed';
+  if (diff <= 0) return 'Deadline passed';
   const days = Math.ceil(diff / 86400000);
   return days === 1 ? '1 day left' : `${days} days left`;
+}
+
+function errorMessage(err: unknown, fallback: string) {
+  return err instanceof Error ? err.message : fallback;
+}
+
+function campaignStatusNote(campaign: ApiCampaign) {
+  if (
+    (campaign.status === 'OPEN' || campaign.status === 'QUORUM_REACHED') &&
+    isDeadlinePassed(campaign.deadline)
+  ) {
+    return 'Deadline passed — joining is closed.';
+  }
+  switch (campaign.status) {
+    case 'ORDERED':
+      return 'Order placed — changes are closed.';
+    case 'CLOSED':
+      return 'Closed by your admin.';
+    case 'CANCELLED':
+      return 'Campaign cancelled.';
+    case 'DRAFT':
+      return 'Not published yet.';
+    default:
+      return 'Joining closed.';
+  }
 }
 
 export function PoolsSection({ limit }: { limit?: number }) {
@@ -42,8 +69,13 @@ export function PoolsSection({ limit }: { limit?: number }) {
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<ApiCampaign | null>(null);
   const [quantity, setQuantity] = useState(1);
-  const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState<{ id: string; action: 'join' | 'leave' } | null>(null);
   const [modalError, setModalError] = useState<string | null>(null);
+  const [cardErrors, setCardErrors] = useState<Record<string, string>>({});
+  const [leaveTarget, setLeaveTarget] = useState<ApiCampaign | null>(null);
+  const [leaveError, setLeaveError] = useState<string | null>(null);
+
+  const busy = pending !== null;
 
   const load = useCallback(async () => {
     if (!token) return;
@@ -63,42 +95,75 @@ export function PoolsSection({ limit }: { limit?: number }) {
     void load();
   }, [load]);
 
+  function clearCardError(campaignId: string) {
+    setCardErrors((current) => {
+      if (!(campaignId in current)) return current;
+      const next = { ...current };
+      delete next[campaignId];
+      return next;
+    });
+  }
+
   function openJoin(campaign: ApiCampaign) {
+    if (pending || !isCampaignJoinable(campaign)) return;
     setSelected(campaign);
     setQuantity(campaign.joinedQuantity > 0 ? campaign.joinedQuantity : 1);
     setModalError(null);
+    clearCardError(campaign.id);
   }
 
   async function submitJoin() {
-    if (!token || !selected) return;
-    setBusy(true);
+    if (!token || !selected || pending) return;
+    if (!isCampaignJoinable(selected)) {
+      setModalError('This pool is no longer taking joins.');
+      return;
+    }
+    const target = selected;
+    setPending({ id: target.id, action: 'join' });
     setModalError(null);
     try {
-      const updated = await joinCampaign(token, selected.id, quantity);
+      const updated = await joinCampaign(token, target.id, quantity);
       setCampaigns((current) => current.map((row) => (row.id === updated.id ? updated : row)));
+      clearCardError(target.id);
       setSelected(null);
     } catch (err) {
-      setModalError(err instanceof Error ? err.message : 'Could not join this pool.');
+      const message = errorMessage(err, 'Could not join this pool.');
+      setModalError(message);
+      setCardErrors((current) => ({ ...current, [target.id]: message }));
     } finally {
-      setBusy(false);
+      setPending(null);
     }
   }
 
-  async function leave(campaign: ApiCampaign) {
-    if (!token) return;
-    setBusy(true);
-    setError(null);
+  function askLeave(campaign: ApiCampaign) {
+    if (pending || !isCampaignLeaveable(campaign)) return;
+    setLeaveTarget(campaign);
+    setLeaveError(null);
+    clearCardError(campaign.id);
+  }
+
+  function closeLeave() {
+    if (pending) return;
+    setLeaveTarget(null);
+    setLeaveError(null);
+  }
+
+  async function confirmLeave() {
+    if (!token || !leaveTarget || pending) return;
+    const target = leaveTarget;
+    setPending({ id: target.id, action: 'leave' });
+    setLeaveError(null);
     try {
-      const updated = await leaveCampaign(token, campaign.id);
-      setCampaigns((current) =>
-        current
-          .map((row) => (row.id === updated.id ? updated : row))
-          .filter((row) => row.status === 'OPEN' || row.status === 'QUORUM_REACHED')
-      );
+      const updated = await leaveCampaign(token, target.id);
+      setCampaigns((current) => current.map((row) => (row.id === updated.id ? updated : row)));
+      clearCardError(target.id);
+      setLeaveTarget(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not leave this pool.');
+      const message = errorMessage(err, 'Could not leave this pool.');
+      setLeaveError(message);
+      setCardErrors((current) => ({ ...current, [target.id]: message }));
     } finally {
-      setBusy(false);
+      setPending(null);
     }
   }
 
@@ -128,9 +193,12 @@ export function PoolsSection({ limit }: { limit?: number }) {
     );
   }
 
-  const visible = limit ? campaigns.slice(0, limit) : campaigns;
+  const joinable = campaigns.filter((campaign) => isCampaignJoinable(campaign));
+  const past = campaigns.filter((campaign) => !isCampaignJoinable(campaign));
+  const visibleJoinable = limit ? joinable.slice(0, limit) : joinable;
+  const visiblePast = limit ? [] : past;
 
-  if (visible.length === 0) {
+  if (visibleJoinable.length === 0 && visiblePast.length === 0) {
     return (
       <View style={styles.signInCard}>
         <Ionicons name="cube-outline" size={26} color={Colors.faint} />
@@ -142,102 +210,148 @@ export function PoolsSection({ limit }: { limit?: number }) {
     );
   }
 
+  function renderCard(campaign: ApiCampaign) {
+    const product = toProductView(campaign.product);
+    const imageSource = productImageSource(product);
+    const pct = Math.round((campaign.progress || 0) * 100);
+    const mrp = product.mrp > product.price ? product.mrp : null;
+    const canJoin = isCampaignJoinable(campaign);
+    const canLeave = isCampaignLeaveable(campaign);
+    const cardError = cardErrors[campaign.id];
+    const isPending = pending?.id === campaign.id;
+    return (
+      <View key={campaign.id} style={[styles.cell, { width: wide ? '50%' : '100%' }]}>
+        <View style={styles.card}>
+          <View style={styles.head}>
+            <View style={[styles.thumb, { backgroundColor: product.tint }]}>
+              {imageSource ? (
+                <Image source={imageSource} style={styles.thumbImage} contentFit="cover" />
+              ) : (
+                <Text style={styles.thumbEmoji}>{product.emoji}</Text>
+              )}
+            </View>
+            <View style={styles.headCopy}>
+              <Text style={styles.title} numberOfLines={1}>
+                {campaign.title}
+              </Text>
+              <Text style={styles.meta}>
+                {product.unit} · {campaign.community.name} · {campaign.community.pinCode}
+              </Text>
+            </View>
+            {!canJoin ? (
+              <StatusBadge status={campaign.status} />
+            ) : campaign.isJoined ? (
+              <View style={styles.joinedChip}>
+                <Ionicons name="checkmark" size={12} color={Colors.greenDark} />
+                <Text style={styles.joinedText}>Joined</Text>
+              </View>
+            ) : (
+              <View style={styles.savingChip}>
+                <Text style={styles.savingText}>
+                  {mrp ? `${Math.round(((mrp - product.price) / mrp) * 100)}% off` : 'Pool'}
+                </Text>
+              </View>
+            )}
+          </View>
+
+          <View style={styles.priceRow}>
+            <Text style={styles.price}>{money(campaign.unitPrice)}</Text>
+            {mrp ? <Text style={styles.mrp}>{money(mrp)}</Text> : null}
+            <Text style={styles.unit}>/ {product.unit}</Text>
+          </View>
+
+          <View style={styles.progressHead}>
+            <Text style={styles.progressText}>
+              <Text style={styles.progressStrong}>{campaign.totalQuantity}</Text> of{' '}
+              {campaign.targetQuantity} units · {campaign.participantCount} neighbours
+            </Text>
+            <Text style={styles.progressPct}>{pct}%</Text>
+          </View>
+          <View style={styles.track}>
+            <View style={[styles.fill, { width: `${pct}%` }]} />
+          </View>
+
+          <View style={styles.footer}>
+            <View style={styles.closesRow}>
+              <Ionicons name="time-outline" size={13} color={Colors.muted} />
+              <Text style={styles.closesText}>{daysLeft(campaign.deadline)}</Text>
+            </View>
+            {campaign.isJoined ? (
+              <View style={styles.joinedActions}>
+                <Text style={styles.joinedQty}>You: {campaign.joinedQuantity}</Text>
+                {canJoin ? (
+                  <Button
+                    label="Update"
+                    variant="secondary"
+                    size="sm"
+                    disabled={busy}
+                    loading={isPending && pending?.action === 'join'}
+                    onPress={() => openJoin(campaign)}
+                  />
+                ) : null}
+                {canLeave ? (
+                  <Button
+                    label="Leave"
+                    variant="danger"
+                    size="sm"
+                    disabled={busy}
+                    loading={isPending && pending?.action === 'leave'}
+                    onPress={() => askLeave(campaign)}
+                  />
+                ) : null}
+              </View>
+            ) : canJoin ? (
+              <Button
+                label="Join pool"
+                variant="success"
+                size="sm"
+                disabled={busy}
+                loading={isPending && pending?.action === 'join'}
+                onPress={() => openJoin(campaign)}
+              />
+            ) : null}
+          </View>
+
+          {!canJoin ? <Text style={styles.cardNote}>{campaignStatusNote(campaign)}</Text> : null}
+          {cardError ? <Text style={styles.cardError}>{cardError}</Text> : null}
+        </View>
+      </View>
+    );
+  }
+
   return (
     <View>
-      <View style={styles.grid}>
-        {visible.map((campaign) => {
-          const product = toProductView(campaign.product);
-          const imageSource = productImageSource(product);
-          const pct = Math.round((campaign.progress || 0) * 100);
-          const mrp = product.mrp > product.price ? product.mrp : null;
-          return (
-            <View key={campaign.id} style={[styles.cell, { width: wide ? '50%' : '100%' }]}>
-              <View style={styles.card}>
-                <View style={styles.head}>
-                  <View style={[styles.thumb, { backgroundColor: product.tint }]}>
-                    {imageSource ? (
-                      <Image source={imageSource} style={styles.thumbImage} contentFit="cover" />
-                    ) : (
-                      <Text style={styles.thumbEmoji}>{product.emoji}</Text>
-                    )}
-                  </View>
-                  <View style={styles.headCopy}>
-                    <Text style={styles.title} numberOfLines={1}>
-                      {campaign.title}
-                    </Text>
-                    <Text style={styles.meta}>
-                      {product.unit} · {campaign.community.name} · {campaign.community.pinCode}
-                    </Text>
-                  </View>
-                  {campaign.isJoined ? (
-                    <View style={styles.joinedChip}>
-                      <Ionicons name="checkmark" size={12} color={Colors.greenDark} />
-                      <Text style={styles.joinedText}>Joined</Text>
-                    </View>
-                  ) : (
-                    <View style={styles.savingChip}>
-                      <Text style={styles.savingText}>
-                        {mrp ? `${Math.round(((mrp - product.price) / mrp) * 100)}% off` : 'Pool'}
-                      </Text>
-                    </View>
-                  )}
-                </View>
+      {visibleJoinable.length > 0 ? (
+        <View style={styles.grid}>{visibleJoinable.map(renderCard)}</View>
+      ) : (
+        <Text style={styles.noOpenText}>No open pools right now.</Text>
+      )}
 
-                <View style={styles.priceRow}>
-                  <Text style={styles.price}>{money(campaign.unitPrice)}</Text>
-                  {mrp ? <Text style={styles.mrp}>{money(mrp)}</Text> : null}
-                  <Text style={styles.unit}>/ {product.unit}</Text>
-                </View>
+      {visiblePast.length > 0 ? (
+        <View style={styles.pastBlock}>
+          <Text style={styles.pastTitle}>Past pools</Text>
+          <Text style={styles.pastText}>
+            Ordered, closed or past-deadline pools. Joining and updates are closed — you can still
+            leave a pool that has not been ordered.
+          </Text>
+          <View style={styles.grid}>{visiblePast.map(renderCard)}</View>
+        </View>
+      ) : null}
 
-                <View style={styles.progressHead}>
-                  <Text style={styles.progressText}>
-                    <Text style={styles.progressStrong}>{campaign.totalQuantity}</Text> of{' '}
-                    {campaign.targetQuantity} units · {campaign.participantCount} neighbours
-                  </Text>
-                  <Text style={styles.progressPct}>{pct}%</Text>
-                </View>
-                <View style={styles.track}>
-                  <View style={[styles.fill, { width: `${pct}%` }]} />
-                </View>
-
-                <View style={styles.footer}>
-                  <View style={styles.closesRow}>
-                    <Ionicons name="time-outline" size={13} color={Colors.muted} />
-                    <Text style={styles.closesText}>{daysLeft(campaign.deadline)}</Text>
-                  </View>
-                  {campaign.isJoined ? (
-                    <View style={styles.joinedActions}>
-                      <Text style={styles.joinedQty}>You: {campaign.joinedQuantity}</Text>
-                      <Button
-                        label="Update"
-                        variant="secondary"
-                        size="sm"
-                        onPress={() => openJoin(campaign)}
-                      />
-                      <Button
-                        label="Leave"
-                        variant="danger"
-                        size="sm"
-                        onPress={() => void leave(campaign)}
-                      />
-                    </View>
-                  ) : (
-                    <Button
-                      label="Join pool"
-                      variant="success"
-                      size="sm"
-                      onPress={() => openJoin(campaign)}
-                    />
-                  )}
-                </View>
-              </View>
-            </View>
-          );
-        })}
-      </View>
-
-      <Modal visible={Boolean(selected)} transparent animationType="fade" onRequestClose={() => setSelected(null)}>
-        <Pressable style={styles.backdrop} onPress={() => setSelected(null)}>
+      <Modal
+        visible={Boolean(selected)}
+        transparent
+        animationType="fade"
+        onRequestClose={() => {
+          if (!busy) setSelected(null);
+        }}
+      >
+        <Pressable
+          style={styles.backdrop}
+          onPress={() => {
+            if (!busy) setSelected(null);
+          }}
+        >
           <Pressable style={styles.modalCard} onPress={() => {}}>
             <Text style={styles.modalTitle}>{selected?.title}</Text>
             <Text style={styles.modalText}>
@@ -265,8 +379,56 @@ export function PoolsSection({ limit }: { limit?: number }) {
 
             {modalError ? <Text style={styles.errorText}>{modalError}</Text> : null}
 
-            <Button label="Confirm join" loading={busy} fullWidth onPress={() => void submitJoin()} />
-            <Button label="Cancel" variant="ghost" fullWidth onPress={() => setSelected(null)} />
+            <Button
+              label="Confirm join"
+              loading={pending?.action === 'join'}
+              disabled={busy}
+              fullWidth
+              onPress={() => void submitJoin()}
+            />
+            <Button
+              label="Cancel"
+              variant="ghost"
+              fullWidth
+              disabled={busy}
+              onPress={() => setSelected(null)}
+            />
+          </Pressable>
+        </Pressable>
+      </Modal>
+
+      <Modal
+        visible={Boolean(leaveTarget)}
+        transparent
+        animationType="fade"
+        onRequestClose={closeLeave}
+      >
+        <Pressable style={styles.backdrop} onPress={closeLeave}>
+          <Pressable style={styles.modalCard} onPress={() => {}}>
+            <Text style={styles.modalTitle}>Leave this pool?</Text>
+            <Text style={styles.modalText}>
+              {`Leaving removes your ${leaveTarget?.joinedQuantity ?? 0} unit(s) from "${
+                leaveTarget?.title ?? 'this pool'
+              }". You can rejoin while the pool is still open.`}
+            </Text>
+
+            {leaveError ? <Text style={styles.errorText}>{leaveError}</Text> : null}
+
+            <Button
+              label="Leave pool"
+              variant="danger"
+              fullWidth
+              loading={pending?.action === 'leave'}
+              disabled={busy}
+              onPress={() => void confirmLeave()}
+            />
+            <Button
+              label="Keep my spot"
+              variant="ghost"
+              fullWidth
+              disabled={busy}
+              onPress={closeLeave}
+            />
           </Pressable>
         </Pressable>
       </Modal>
@@ -479,6 +641,42 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     color: Colors.danger,
     textAlign: 'center',
+  },
+  cardNote: {
+    fontFamily: Fonts.medium,
+    fontSize: 11.5,
+    lineHeight: 16,
+    color: Colors.muted,
+  },
+  cardError: {
+    fontFamily: Fonts.medium,
+    fontSize: 11.5,
+    lineHeight: 16,
+    color: Colors.danger,
+  },
+  noOpenText: {
+    fontFamily: Fonts.medium,
+    fontSize: 12.5,
+    color: Colors.muted,
+    paddingVertical: 12,
+  },
+  pastBlock: {
+    marginTop: 26,
+    gap: 6,
+  },
+  pastTitle: {
+    fontFamily: Fonts.bold,
+    fontSize: 18,
+    letterSpacing: -0.3,
+    color: Colors.ink,
+  },
+  pastText: {
+    fontFamily: Fonts.regular,
+    fontSize: 12,
+    lineHeight: 17,
+    color: Colors.muted,
+    marginBottom: 10,
+    maxWidth: 620,
   },
   backdrop: {
     flex: 1,
