@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, daysLeft, formatDate, inr, isoDateInput, num } from "../api.js";
 import {
@@ -33,6 +33,10 @@ export default function CampaignDetail() {
   const [editing, setEditing] = useState(false);
   const [editForm, setEditForm] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [working, setWorking] = useState(false);
+  // Synchronous guard so a fast double-click cannot fire two requests before
+  // the disabled state has rendered.
+  const actionLock = useRef(false);
 
   const load = useCallback(async () => {
     setError(null);
@@ -68,6 +72,8 @@ export default function CampaignDetail() {
 
   async function addQuote(event) {
     event.preventDefault();
+    if (actionLock.current) return;
+    actionLock.current = true;
     setBusy(true);
     setQuoteError(null);
     try {
@@ -84,55 +90,86 @@ export default function CampaignDetail() {
     } catch (problem) {
       setQuoteError(problem);
     } finally {
+      actionLock.current = false;
       setBusy(false);
     }
   }
 
   async function selectQuote(quotation) {
+    if (actionLock.current) return;
     const confirmed = window.confirm(
       `Select ${quotation.supplier.name} at ${inr(quotation.unitPrice)} per unit?\n\n` +
         `This locks the campaign, rejects other quotations and creates ${campaign.participantCount} bulk order(s).`
     );
     if (!confirmed) return;
+    actionLock.current = true;
+    setWorking(true);
     try {
       const result = await api.post(`/admin/quotations/${quotation.id}/select`);
       notify(result.message);
       await load();
     } catch (problem) {
       notify(problem.message, "error");
+    } finally {
+      actionLock.current = false;
+      setWorking(false);
     }
   }
 
   async function removeQuote(quotation) {
+    if (actionLock.current) return;
     if (!window.confirm(`Remove the quotation from ${quotation.supplier.name}?`)) return;
+    actionLock.current = true;
+    setWorking(true);
     try {
       await api.del(`/admin/quotations/${quotation.id}`);
       notify("Quotation removed.");
       await load();
     } catch (problem) {
       notify(problem.message, "error");
+    } finally {
+      actionLock.current = false;
+      setWorking(false);
     }
   }
 
-  async function changeStatus(status, label) {
+  async function changeStatus(status, label, successMessage) {
+    if (actionLock.current) return;
     if (!window.confirm(`${label}?`)) return;
+    actionLock.current = true;
+    setWorking(true);
     try {
       await api.patch(`/admin/campaigns/${id}`, { status });
-      notify(`Campaign ${status.toLowerCase().replaceAll("_", " ")}.`);
+      notify(successMessage);
       await load();
     } catch (problem) {
       notify(problem.message, "error");
+    } finally {
+      actionLock.current = false;
+      setWorking(false);
     }
   }
 
   async function removeCampaign() {
-    if (!window.confirm("Delete this campaign and its quotations? This cannot be undone.")) return;
+    if (actionLock.current) return;
+    if (
+      !window.confirm(
+        "Delete this campaign, its quotations and its participant records? This cannot be undone."
+      )
+    ) {
+      return;
+    }
+    actionLock.current = true;
+    setWorking(true);
     try {
       await api.del(`/admin/campaigns/${id}`);
       notify("Campaign deleted.");
       navigate("/campaigns", { replace: true });
     } catch (problem) {
       notify(problem.message, "error");
+    } finally {
+      actionLock.current = false;
+      setWorking(false);
     }
   }
 
@@ -149,13 +186,24 @@ export default function CampaignDetail() {
 
   async function saveEdit(event) {
     event.preventDefault();
+    if (actionLock.current) return;
+    actionLock.current = true;
     setBusy(true);
     try {
       const payload = {
         title: editForm.title,
         description: editForm.description || null,
-        deadline: new Date(editForm.deadline).toISOString(),
       };
+      // Only send the deadline when the admin actually changed it. Datetime
+      // inputs have minute precision, so string comparison keeps an unchanged
+      // (possibly already expired) deadline out of the PATCH payload.
+      if (editForm.deadline !== isoDateInput(campaign.deadline)) {
+        const nextDeadline = new Date(editForm.deadline);
+        if (Number.isNaN(nextDeadline.getTime())) {
+          throw new Error("Enter a valid deadline.");
+        }
+        payload.deadline = nextDeadline.toISOString();
+      }
       if (!["ORDERED", "CLOSED"].includes(campaign.status)) {
         payload.targetQuantity = Number(editForm.targetQuantity);
         payload.unitPrice = Number(editForm.unitPrice);
@@ -167,6 +215,7 @@ export default function CampaignDetail() {
     } catch (problem) {
       notify(problem.message, "error");
     } finally {
+      actionLock.current = false;
       setBusy(false);
     }
   }
@@ -180,6 +229,12 @@ export default function CampaignDetail() {
   const remaining = daysLeft(campaign.deadline);
   const locked = ["ORDERED", "CLOSED", "CANCELLED"].includes(campaign.status);
   const canCreateOrders = ["OPEN", "QUORUM_REACHED"].includes(campaign.status);
+  const deadlinePassed = new Date(campaign.deadline).getTime() <= Date.now();
+  const canPublish = campaign.status === "DRAFT";
+  const canClose = ["OPEN", "QUORUM_REACHED"].includes(campaign.status);
+  const canReopen = campaign.status === "CLOSED";
+  const canCancel = ["DRAFT", "OPEN", "QUORUM_REACHED", "CLOSED"].includes(campaign.status);
+  const actionsDisabled = working || busy;
 
   return (
     <div className="page">
@@ -193,36 +248,98 @@ export default function CampaignDetail() {
         description={campaign.description || "No description provided."}
         actions={
           <>
-            <button type="button" className="btn btn-ghost" onClick={openEdit}>
+            <button type="button" className="btn btn-ghost" onClick={openEdit} disabled={actionsDisabled}>
               Edit details
             </button>
-            {canCreateOrders ? (
-              <button type="button" className="btn btn-ghost" onClick={() => changeStatus("CLOSED", "Close this campaign to new joins")}>
+            {canPublish ? (
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() =>
+                  changeStatus(
+                    "OPEN",
+                    "Publish this campaign and open it for joining",
+                    "Campaign published and open for joining."
+                  )
+                }
+                disabled={actionsDisabled || deadlinePassed}
+                title={deadlinePassed ? "Extend the deadline before publishing." : undefined}
+              >
+                Publish campaign
+              </button>
+            ) : null}
+            {canClose ? (
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={() =>
+                  changeStatus("CLOSED", "Close this campaign to new joins", "Campaign closed to new joins.")
+                }
+                disabled={actionsDisabled}
+              >
                 Close campaign
               </button>
             ) : null}
-            {campaign.status === "CLOSED" ? (
-              <button type="button" className="btn btn-ghost" onClick={() => changeStatus("OPEN", "Reopen this campaign")}>
+            {canReopen ? (
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => changeStatus("OPEN", "Reopen this campaign for joins", "Campaign reopened.")}
+                disabled={actionsDisabled || deadlinePassed}
+                title={deadlinePassed ? "Extend the deadline before reopening." : undefined}
+              >
                 Reopen
               </button>
             ) : null}
-            {!locked ? (
+            {canCancel ? (
               <button
                 type="button"
                 className="btn btn-danger"
-                onClick={() => changeStatus("CANCELLED", "Cancel this campaign")}
+                onClick={() => changeStatus("CANCELLED", "Cancel this campaign", "Campaign cancelled.")}
+                disabled={actionsDisabled}
               >
                 Cancel
               </button>
             ) : null}
             {campaign._count.orders === 0 ? (
-              <button type="button" className="btn btn-danger" onClick={removeCampaign}>
+              <button type="button" className="btn btn-danger" onClick={removeCampaign} disabled={actionsDisabled}>
                 Delete
               </button>
             ) : null}
           </>
         }
       />
+
+      {campaign.status === "DRAFT" ? (
+        <p className="notice notice-info">
+          {deadlinePassed
+            ? "This draft's deadline has passed. Extend the deadline before publishing it."
+            : "This campaign is a draft and is hidden from residents. Publish it to start accepting joins."}
+        </p>
+      ) : null}
+      {canCreateOrders && deadlinePassed ? (
+        <p className="notice notice-info">
+          The deadline has passed, so residents can no longer join. Extend the deadline or close the
+          campaign.
+        </p>
+      ) : null}
+      {canReopen ? (
+        <p className="notice notice-info">
+          Closed to new joins. Reopen it with a future deadline to accept more residents.
+        </p>
+      ) : null}
+      {campaign.status === "CANCELLED" ? (
+        <p className="notice notice-info">
+          This campaign was cancelled and cannot be reopened. It can still be deleted when it has no
+          orders.
+        </p>
+      ) : null}
+      {campaign.status === "ORDERED" ? (
+        <p className="notice notice-info">
+          This campaign is final. Bulk orders were created when the quotation was selected, so status
+          changes are disabled.
+        </p>
+      ) : null}
 
       <div className="detail-meta">
         <Badge value={campaign.status} />
@@ -306,7 +423,12 @@ export default function CampaignDetail() {
           </div>
           <div className="panel-actions">
             {!locked ? (
-              <button type="button" className="btn btn-primary btn-sm" onClick={openQuote}>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={openQuote}
+                disabled={actionsDisabled}
+              >
                 Add quotation
               </button>
             ) : null}
@@ -359,12 +481,22 @@ export default function CampaignDetail() {
                       <td>
                         <div className="row-actions">
                           {canCreateOrders && quotation.status !== "SELECTED" ? (
-                            <button type="button" className="btn btn-primary btn-sm" onClick={() => selectQuote(quotation)}>
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-sm"
+                              onClick={() => selectQuote(quotation)}
+                              disabled={actionsDisabled}
+                            >
                               Select
                             </button>
                           ) : null}
                           {quotation.status !== "SELECTED" && quotation.status !== "REJECTED" ? (
-                            <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeQuote(quotation)}>
+                            <button
+                              type="button"
+                              className="btn btn-ghost btn-sm"
+                              onClick={() => removeQuote(quotation)}
+                              disabled={actionsDisabled}
+                            >
                               Remove
                             </button>
                           ) : null}

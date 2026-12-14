@@ -2,6 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { AppError, asyncHandler, randomCode } from "../lib/http.js";
+import { campaignTransitionMessage, canTransitionCampaign } from "../lib/campaign-status.js";
 import { requireAuth, requireAdmin } from "../middleware/auth.js";
 import { validate } from "../middleware/validate.js";
 
@@ -573,6 +574,56 @@ adminRouter.delete(
 /* Campaigns                                                           */
 /* ------------------------------------------------------------------ */
 
+async function assertProductAvailable(productId) {
+  const product = await prisma.product.findUnique({
+    where: { id: productId },
+    select: { id: true, active: true },
+  });
+  if (!product) throw new AppError(422, "Choose a valid product for this campaign.");
+  if (!product.active) {
+    throw new AppError(422, "This product is archived. Choose an active product.");
+  }
+  return product;
+}
+
+async function assertCommunityExists(communityId) {
+  const community = await prisma.community.findUnique({
+    where: { id: communityId },
+    select: { id: true },
+  });
+  if (!community) throw new AppError(422, "Choose a valid community for this campaign.");
+  return community;
+}
+
+/**
+ * Everything a campaign needs before it can accept resident joins. Called when
+ * publishing a draft or reopening a closed campaign, and evaluated against the
+ * values that will exist after the PATCH is applied.
+ */
+async function assertCampaignCanOpen(campaign, deadline) {
+  if (!campaign.title || campaign.title.trim().length < 4) {
+    throw new AppError(422, "Add a campaign title of at least 4 characters before opening it.");
+  }
+  if (!campaign.productId || !campaign.communityId) {
+    throw new AppError(422, "Choose a product and community before opening this campaign.");
+  }
+  if (!Number.isInteger(campaign.targetQuantity) || campaign.targetQuantity < 1) {
+    throw new AppError(422, "Set a target quantity of at least 1 before opening this campaign.");
+  }
+  if (campaign.unitPrice == null || Number(campaign.unitPrice) < 0) {
+    throw new AppError(422, "Set a valid unit price before opening this campaign.");
+  }
+  if (
+    !(deadline instanceof Date) ||
+    Number.isNaN(deadline.getTime()) ||
+    deadline.getTime() <= Date.now()
+  ) {
+    throw new AppError(422, "Set a future deadline before opening this campaign.");
+  }
+  await assertProductAvailable(campaign.productId);
+  await assertCommunityExists(campaign.communityId);
+}
+
 adminRouter.get(
   "/campaigns",
   asyncHandler(async (req, res) => {
@@ -615,6 +666,8 @@ adminRouter.post(
     if (req.body.deadline.getTime() <= Date.now()) {
       throw new AppError(422, "The campaign deadline must be in the future.");
     }
+    await assertProductAvailable(req.body.productId);
+    await assertCommunityExists(req.body.communityId);
     const campaign = await prisma.campaign.create({
       data: {
         ...req.body,
@@ -636,17 +689,51 @@ adminRouter.patch(
     }),
   }),
   asyncHandler(async (req, res) => {
-    const existing = await prisma.campaign.findUnique({ where: { id: req.params.id } });
+    const existing = await prisma.campaign.findUnique({
+      where: { id: req.params.id },
+      include: { _count: { select: { participants: true } } },
+    });
     if (!existing) throw new AppError(404, "Campaign not found.");
     if (
       ["ORDERED", "CLOSED"].includes(existing.status) &&
       (req.body.targetQuantity !== undefined || req.body.unitPrice !== undefined)
     ) {
-      throw new AppError(400, "An ordered campaign's quantity and price are locked.");
+      throw new AppError(400, "An ordered or closed campaign's quantity and price are locked.");
     }
-    if (req.body.deadline && req.body.deadline.getTime() <= Date.now()) {
-      throw new AppError(422, "The campaign deadline must be in the future.");
+
+    const changingProduct = req.body.productId !== undefined && req.body.productId !== existing.productId;
+    const changingCommunity =
+      req.body.communityId !== undefined && req.body.communityId !== existing.communityId;
+    if ((changingProduct || changingCommunity) && existing._count.participants > 0) {
+      throw new AppError(
+        400,
+        "The product and community cannot change after residents have joined this campaign."
+      );
     }
+    if (changingProduct) await assertProductAvailable(req.body.productId);
+    if (changingCommunity) await assertCommunityExists(req.body.communityId);
+
+    if (req.body.deadline) {
+      const unchanged = req.body.deadline.getTime() === existing.deadline.getTime();
+      // Editing other fields on an expired campaign must stay possible, so an
+      // unchanged past deadline is accepted. A new deadline must be in the future.
+      if (!unchanged && req.body.deadline.getTime() <= Date.now()) {
+        throw new AppError(422, "The campaign deadline must be in the future.");
+      }
+    }
+
+    if (req.body.status !== undefined && req.body.status !== existing.status) {
+      if (!canTransitionCampaign(existing.status, req.body.status)) {
+        throw new AppError(400, campaignTransitionMessage(existing.status, req.body.status));
+      }
+      if (req.body.status === "OPEN") {
+        await assertCampaignCanOpen(
+          { ...existing, ...req.body },
+          req.body.deadline ?? existing.deadline
+        );
+      }
+    }
+
     const campaign = await prisma.campaign.update({
       where: { id: req.params.id },
       data: req.body,
