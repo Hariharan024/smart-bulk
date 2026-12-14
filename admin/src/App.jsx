@@ -11,6 +11,7 @@ import CampaignDetail from "./pages/CampaignDetail.jsx";
 import Suppliers from "./pages/Suppliers.jsx";
 import Orders from "./pages/Orders.jsx";
 import Deliveries from "./pages/Deliveries.jsx";
+import ServiceEnquiries from "./pages/ServiceEnquiries.jsx";
 
 export default function App() {
   return (
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="/suppliers" element={<Suppliers />} />
         <Route path="/orders" element={<Orders />} />
         <Route path="/deliveries" element={<Deliveries />} />
+        <Route path="/service-enquiries" element={<ServiceEnquiries />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

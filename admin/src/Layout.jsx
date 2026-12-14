@@ -11,6 +11,7 @@ const NAV = [
   { to: "/suppliers", label: "Suppliers" },
   { to: "/orders", label: "Orders" },
   { to: "/deliveries", label: "Deliveries" },
+  { to: "/service-enquiries", label: "Service enquiries" },
 ];
 
 const TITLES = {
@@ -22,6 +23,7 @@ const TITLES = {
   "/suppliers": "Suppliers",
   "/orders": "Orders",
   "/deliveries": "Deliveries",
+  "/service-enquiries": "Service enquiries",
 };
 
 export default function Layout() {

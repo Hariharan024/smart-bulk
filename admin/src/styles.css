@@ -613,6 +613,39 @@ textarea {
   background: #eef5e6;
 }
 
+.table tbody tr.row-new {
+  background: #f0f7f1;
+  animation: new-order-highlight 1.1s ease-out;
+}
+
+.table tbody tr.row-new:hover {
+  background: #e8f2eb;
+}
+
+.table tbody tr.row-new td:first-child {
+  box-shadow: inset 3px 0 0 var(--brand-2);
+}
+
+.new-order-tag {
+  margin-left: 8px;
+  vertical-align: 1px;
+}
+
+@keyframes new-order-highlight {
+  from {
+    background-color: #e1f0e5;
+  }
+  to {
+    background-color: #f0f7f1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table tbody tr.row-new {
+    animation: none;
+  }
+}
+
 .best-tag {
   display: inline-block;
   margin-left: 8px;

@@ -14,6 +14,16 @@ const STATUSES = [
 
 const PAYMENTS = ["UNPAID", "PAID", "REFUNDED"];
 
+const NEW_ORDER_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+/** Orders placed within the last 24 hours; missing or invalid timestamps are never "new". */
+function isRecentOrder(placedAt) {
+  const created = new Date(placedAt).getTime();
+  if (!Number.isFinite(created)) return false;
+  const age = Date.now() - created;
+  return age >= 0 && age < NEW_ORDER_WINDOW_MS;
+}
+
 export default function Orders() {
   const notify = useToast();
   const [rows, setRows] = useState([]);
@@ -132,33 +142,43 @@ export default function Orders() {
                     </td>
                   </tr>
                 ) : null}
-                {rows.map((order) => (
-                  <tr key={order.id}>
-                    <td className="mono">{order.code}</td>
-                    <td>
-                      <strong>{order.user?.name}</strong>
-                      <span className="sub">{order.user?.email}</span>
-                    </td>
-                    <td>{order.community?.name || "—"}</td>
-                    <td>
-                      <Badge value={order.type} />
-                    </td>
-                    <td className="mono">{order.items.length}</td>
-                    <td className="mono">{inr(order.totalAmount)}</td>
-                    <td>
-                      <Badge value={order.paymentStatus} />
-                    </td>
-                    <td>
-                      <Badge value={order.status} />
-                    </td>
-                    <td>{formatDate(order.placedAt)}</td>
-                    <td>
-                      <button type="button" className="btn btn-ghost btn-sm" onClick={() => openOrder(order)}>
-                        Manage
-                      </button>
-                    </td>
-                  </tr>
-                ))}
+                {rows.map((order) => {
+                  const isNew = isRecentOrder(order.placedAt);
+                  return (
+                    <tr key={order.id} className={isNew ? "row-new" : undefined}>
+                      <td className="mono">
+                        {order.code}
+                        {isNew ? (
+                          <span className="badge new-order-tag" data-tone="green">
+                            New
+                          </span>
+                        ) : null}
+                      </td>
+                      <td>
+                        <strong>{order.user?.name}</strong>
+                        <span className="sub">{order.user?.email}</span>
+                      </td>
+                      <td>{order.community?.name || "—"}</td>
+                      <td>
+                        <Badge value={order.type} />
+                      </td>
+                      <td className="mono">{order.items.length}</td>
+                      <td className="mono">{inr(order.totalAmount)}</td>
+                      <td>
+                        <Badge value={order.paymentStatus} />
+                      </td>
+                      <td>
+                        <Badge value={order.status} />
+                      </td>
+                      <td>{formatDate(order.placedAt)}</td>
+                      <td>
+                        <button type="button" className="btn btn-ghost btn-sm" onClick={() => openOrder(order)}>
+                          Manage
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
