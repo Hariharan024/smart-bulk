@@ -276,6 +276,7 @@ export function SiteHeader({
 
               <View style={styles.profileDivider} />
 
+              <MenuItem icon="person-circle-outline" label="My profile" onPress={() => go('/profile')} />
               <MenuItem icon="receipt-outline" label="My orders" onPress={() => go('/orders')} />
               <MenuItem icon="location-outline" label="Addresses" onPress={() => go('/addresses')} />
               <MenuItem

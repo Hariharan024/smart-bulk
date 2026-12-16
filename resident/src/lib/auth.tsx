@@ -61,7 +61,7 @@ type ApiCommunity = {
   state?: string | null;
 };
 
-type ApiUser = {
+export type ApiUser = {
   id: string;
   name: string;
   username?: string;
@@ -85,6 +85,8 @@ type AuthContextValue = {
   signUp: (input: SignUpInput) => Promise<SessionUser>;
   signInAdmin: (email: string, password: string) => Promise<AdminSession>;
   signOut: () => void;
+  /** Persist a user returned by a profile/community update without changing the token. */
+  applyUser: (user: ApiUser) => void;
 };
 
 const SESSION_KEY = 'smartbulk.resident.session';
@@ -234,6 +236,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setSession(null);
   }, []);
 
+  const applyUser = useCallback((nextUser: ApiUser) => {
+    setSession((current) => {
+      if (!current) return current;
+      const next = { token: current.token, user: normalizeUser(nextUser) };
+      writeStoredSession(next);
+      return next;
+    });
+  }, []);
+
   const value = useMemo(
     () => ({
       user: session?.user ?? null,
@@ -242,8 +253,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signUp,
       signInAdmin,
       signOut,
+      applyUser,
     }),
-    [session, signIn, signUp, signInAdmin, signOut]
+    [session, signIn, signUp, signInAdmin, signOut, applyUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
