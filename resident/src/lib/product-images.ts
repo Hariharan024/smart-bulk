@@ -2,10 +2,9 @@
  * Local product imagery.
  *
  * Every image is required with a literal path so Metro can resolve and bundle
- * it at build time (works on native and React Native Web). Products without a
- * verified local asset keep the remote `imageUrl` fallback from the API; the
- * two pending products deliberately fall through to their emoji so the old,
- * unsuitable remote photos are not shown.
+ * it at build time (works on native and React Native Web). All 32 catalogue
+ * products now have a local asset; the remote `imageUrl` fallback from the API
+ * is preserved for any future product that does not.
  */
 
 export type ProductImageSource = number | { uri: string };
@@ -29,6 +28,7 @@ const LOCAL_PRODUCT_IMAGES: Record<string, number> = {
   Mixture: require('../../assets/products/mixture.webp'),
   'Detergent Powder': require('../../assets/products/detergent-powder.webp'),
   'Dishwash Liquid': require('../../assets/products/dishwash-liquid.webp'),
+  'Floor Cleaner': require('../../assets/products/floor-cleaner.webp'),
   'Bath Soap': require('../../assets/products/bath-soap.webp'),
   Toothpaste: require('../../assets/products/toothpaste.webp'),
   'Basmati Rice': require('../../assets/products/basmati-rice.webp'),
@@ -40,19 +40,15 @@ const LOCAL_PRODUCT_IMAGES: Record<string, number> = {
   Butter: require('../../assets/products/butter.webp'),
   Ghee: require('../../assets/products/ghee.webp'),
   'Instant Noodles': require('../../assets/products/instant-noodles.webp'),
+  'Toilet Cleaner': require('../../assets/products/toilet-cleaner.webp'),
   Shampoo: require('../../assets/products/shampoo.webp'),
   Handwash: require('../../assets/products/handwash.webp'),
 };
-
-/** Products whose local asset is still pending: show the existing emoji. */
-const EMOJI_ONLY_PRODUCTS = new Set(['Floor Cleaner', 'Toilet Cleaner']);
 
 export function productImageSource(product: {
   name: string;
   imageUrl?: string | null;
 }): ProductImageSource | null {
-  if (EMOJI_ONLY_PRODUCTS.has(product.name)) return null;
-
   const local = LOCAL_PRODUCT_IMAGES[product.name];
   if (local) return local;
 

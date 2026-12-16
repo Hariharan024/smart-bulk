@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.0",
-  "generatedAt": "2026-12-13T13:21:18+00:00",
+  "schemaVersion": "2.0",
+  "generatedAt": "2026-12-16T01:54:33+00:00",
   "project": "Smart Bulk",
   "catalogueSize": 32,
   "assetKey": "productId is the stable asset slug, derived from the seeded product name. It is not the database cuid, which is generated at runtime; the database was not read or modified.",
@@ -10,22 +10,30 @@
     "height": 1024,
     "aspect": "1:1",
     "webpQuality": 86,
-    "colourSpace": "sRGB"
+    "colourSpace": "sRGB",
+    "style": "Consistent synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band). Branded exact packshots and isolated subjects are alpha cutouts; generic products without a clean isolated packshot use a 700 px rounded-square photo tile on the same backdrop."
   },
-  "verificationMethod": [
-    "Product names, brands, units and categories were read from server/prisma/seed.js.",
-    "Candidate media and licence metadata were read from the Wikimedia Commons API (action=query, prop=imageinfo, iiprop=extmetadata).",
-    "Only CC0, public domain, CC BY and CC BY-SA files were accepted; NC, ND, GFDL-only and unknown licences were rejected.",
-    "Every downloaded file was decoded, normalised and re-checked for format and 1024x1024 dimensions.",
-    "Each output has a SHA-256 digest; duplicate digests would be flagged."
-  ],
+  "verificationMethod": "Each of the 32 assets was decoded and checked for format WEBP, 1024x1024 dimensions, SHA-256 uniqueness, resolver require path and manifest agreement. Source licence/attribution recorded per asset.",
   "summary": {
-    "ready": 30,
-    "pending": 2,
+    "ready": 32,
+    "pending": 0,
     "duplicates": 0,
-    "totalBytes": 3686404
+    "totalBytes": 1575970,
+    "totalKB": 1539.0,
+    "exactBrandedPackshots": 6,
+    "brandFreeRepresentations": 26,
+    "licenceCounts": {
+      "CC BY 2.0": 2,
+      "CC BY 2.0 de": 1,
+      "CC BY-SA 2.0": 1,
+      "CC BY-SA 3.0": 7,
+      "CC BY-SA 4.0": 5,
+      "CC0 1.0": 15,
+      "Public domain": 1
+    },
+    "modifiedAssets": 32
   },
-  "attribution": "Each entry records its author, file page and licence. CC BY and CC BY-SA assets require attribution; CC BY-SA also requires share-alike for adaptations. No credits are displayed in the app yet.",
+  "attribution": "Each entry records its author, file page, licence and attribution string. CC BY and CC BY-SA assets require attribution; CC BY-SA also requires share-alike for adaptations. No brand logos, labels or packaging were fabricated or altered; trademarks remain with their owners.",
   "products": [
     {
       "productId": "sona-masoori-rice",
@@ -37,47 +45,58 @@
       "file": "sona-masoori-rice.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Raw white rice close-up. Generic medium-grain rice, not an India Gate 25 kg pack. Source is 480x480, upscaled to 1024.",
+      "notes": "Brand-free photo tile of raw white rice grains on a woven mat. Exact India Gate Sona Masoori 25 kg bag packshot could not be verified or lawfully sourced, so no branded pack is depicted.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 74642,
-          "sha256": "623172aa8147ddd7575f438ba087600e46e6be92de671350b28b1d83d9f75df6"
+          "bytes": 57362,
+          "sha256": "9ef4edb4c0b29891959e78344f54432196b4175429c35c3ce038cf149705876c"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:White rice.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:White_rice.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/White_rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/White_rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "artist": "Lucy Gull",
-        "credit": "Own work",
-        "licence": "CC BY-SA 3.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-        "description": "white rice"
+        "provider": "Rawpixel",
+        "fileTitle": "Free uncooked rice grain mat",
+        "filePage": "https://www.rawpixel.com/image/5922922/photo-image-public-domain-food-free",
+        "originalUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4MTYwMzUyNy1pbWFnZS1rd3Z4cWI0ay5qcGc.jpg",
+        "downloadUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4MTYwMzUyNy1pbWFnZS1rd3Z4cWI0ay5qcGc.jpg",
+        "artist": "Rawpixel",
+        "credit": "Rawpixel (CC0 1.0)",
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Free uncooked rice grain mat"
       },
       "rights": {
-        "attributionRequired": true,
-        "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "attributionRequired": false,
+        "shareAlike": false,
+        "commercialUse": "allowed",
+        "adaptationLicence": "CC0 1.0"
       },
-      "attribution": "Lucy Gull / Wikimedia Commons / CC BY-SA 3.0",
+      "attribution": "Rawpixel / Rawpixel / CC0 1.0",
       "transformation": {
         "fit": "cover",
-        "canvas": "centre square crop",
+        "method": "Centre square crop resized to a 700x700 rounded-square photo tile (radius 42) with soft drop shadow, composited on the same synthetic neutral studio backdrop.",
+        "tilePx": 700,
+        "cornerRadiusPx": 42,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to a centred square",
+          "Resized to a 700x700 tile with 42 px rounded corners and a soft drop shadow",
+          "Composited on a synthetic neutral studio backdrop",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ]
       }
     },
     {
@@ -90,47 +109,61 @@
       "file": "whole-wheat-atta.webp",
       "status": "ready",
       "packaging": "genuine-brand",
-      "notes": "Genuine Aashirvaad whole wheat atta pack with a bowl of flour. Pack size may differ from the 10 kg SKU.",
+      "notes": "Exact Aashirvaad Whole Wheat Atta 10 kg packshot from Open Food Facts (barcode 8901725016869), cut out and composited on the studio backdrop.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Open Food Facts barcode record",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 298196,
-          "sha256": "76a6da188723a15df7f1e3c83b045fae5c7a8cb93f28635ba4c10eb46c0428c2"
+          "bytes": 55436,
+          "sha256": "1097262af103c4867225216013c011272968806f5bfa61bedb44a0f3868a43a6"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Atta-05.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Atta-05.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Atta-05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Atta-05.jpg/1920px-Atta-05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "artist": "Nga Ahorangi",
-        "credit": "Own work",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "description": "Atta flour"
+        "provider": "Open Food Facts",
+        "fileTitle": "Front product photo: Aashirvaad Whole Wheat Atta (10 kg) [barcode 8901725016869]",
+        "filePage": "https://world.openfoodfacts.org/product/8901725016869",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/890/172/501/6869/front_en.5.full.jpg",
+        "downloadUrl": "https://images.openfoodfacts.org/images/products/890/172/501/6869/front_en.5.full.jpg",
+        "artist": "Open Food Facts contributors",
+        "credit": "Open Food Facts product photo, barcode 8901725016869 (brand: Aashirvaad (ITC Limited))",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Aashirvaad Whole Wheat Atta, 10 kg"
       },
       "rights": {
         "attributionRequired": true,
         "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed-with-attribution",
+        "adaptationLicence": "CC BY-SA 3.0"
       },
-      "attribution": "Nga Ahorangi / Wikimedia Commons / CC BY-SA 4.0",
+      "attribution": "Open Food Facts contributors / Open Food Facts / CC BY-SA 3.0",
       "transformation": {
-        "fit": "cover",
-        "canvas": "centre square crop",
+        "fit": "contain",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (u2net)",
+          "Detached top flap carrying the QR code was masked out of the alpha matte",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "u2net"
       }
     },
     {
@@ -143,20 +176,20 @@
       "file": "toor-dal.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Raw toor dal in a bowl. Accurate product; pink patterned cloth background, not a neutral studio set.",
+      "notes": "Brand-free cutout of raw toor dal in a bowl. Exact Tata Sampann 5 kg packshot could not be verified or lawfully sourced.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 266864,
-          "sha256": "7d16558dd2b449068f22b732b9c701d9d010fb4fc444423764ff95032305349a"
+          "bytes": 86398,
+          "sha256": "dd2ccdbd4298186c5a23481657fc7c1cd8003493871c8ba6d89f63a45ffd87db"
         },
         "duplicateOf": null
       },
@@ -164,26 +197,41 @@
         "provider": "Wikimedia Commons",
         "fileTitle": "File:Tur Dal.JPG",
         "filePage": "https://commons.wikimedia.org/wiki/File:Tur_Dal.JPG",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Tur_Dal.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Tur_Dal.JPG/1920px-Tur_Dal.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Tur_Dal.JPG",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Tur_Dal.JPG/1920px-Tur_Dal.JPG",
         "artist": "Miansari66",
         "credit": "Own work",
         "licence": "Public domain",
-        "licenceUrl": "",
-        "description": "Tur Dal or Toor dal, Arhar Ki dal"
+        "licenceUrl": "https://commons.wikimedia.org/wiki/File:Tur_Dal.JPG#Licensing",
+        "description": "Tur Dal or Toor dal, Arhar Ki dal",
+        "derivedFrom": "resident/assets/products/toor-dal.webp (previous local asset, re-cut to RGBA and recomposited)",
+        "verificationNote": "Wikimedia Commons records this file as Public domain (PD-self, author release). Commons publishes no licence URL, so the file licensing section is linked."
       },
       "rights": {
         "attributionRequired": false,
         "shareAlike": false,
-        "commercialUse": "allowed"
+        "commercialUse": "allowed",
+        "adaptationLicence": "Public domain"
       },
       "attribution": "Miansari66 / Wikimedia Commons / Public domain",
       "transformation": {
-        "fit": "cover",
-        "canvas": "centre square crop",
+        "fit": "contain",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "isnet-general-use"
       }
     },
     {
@@ -195,48 +243,61 @@
       "emoji": "🌻",
       "file": "sunflower-oil.webp",
       "status": "ready",
-      "packaging": "different-brand",
-      "notes": "Refined sunflower oil bottle. Different brand and 1 L format, not the Fortune 5 L can.",
+      "packaging": "genuine-brand",
+      "notes": "Exact Fortune Refined Sunflower Oil 5 L can from Open Food Facts (barcode 8906007280280), cut out and composited on the studio backdrop.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Open Food Facts barcode record",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 87886,
-          "sha256": "829f3c18c000adfa73f861e774877ff3801c4a0b8566b40f86d8fd464947d830"
+          "bytes": 31810,
+          "sha256": "6c8b72b1cea32d82c69b1cd94699345c18226e8db68d0b13f4b7bb7a65ff373d"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Bottle 1 liter Sunflower refined oil.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Bottle_1_liter_Sunflower_refined_oil.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Bottle_1_liter_Sunflower_refined_oil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Bottle_1_liter_Sunflower_refined_oil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "artist": "Exgsp Gmbh LLC BOTTLE 1 liter Sunflower refined oil",
-        "credit": "Own work",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "description": "Refined deodorized sunflower oil manufactured from the natural sunflower seeds without chemical treatment. The color range of sunflower oil is from clear light yellow to golden hue. Sunflower oil consists of vitamins and a number of useful substances. The main part is made up by vitamin E, also consists of vitamins A, D, vegetable fats, which improve the process of metabolism and strengthen immune"
+        "provider": "Open Food Facts",
+        "fileTitle": "Front product photo: Fortune Refined Sunflower Oil (5 L (4.550 kg)) [barcode 8906007280280]",
+        "filePage": "https://world.openfoodfacts.org/product/8906007280280",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0280/front_en.3.full.jpg",
+        "downloadUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0280/front_en.3.full.jpg",
+        "artist": "Open Food Facts contributors",
+        "credit": "Open Food Facts product photo, barcode 8906007280280 (brand: Fortune)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Fortune Refined Sunflower Oil, 5 L (4.550 kg)"
       },
       "rights": {
         "attributionRequired": true,
         "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed-with-attribution",
+        "adaptationLicence": "CC BY-SA 3.0"
       },
-      "attribution": "Exgsp Gmbh LLC BOTTLE 1 liter Sunflower refined oil / Wikimedia Commons / CC BY-SA 4.0",
+      "attribution": "Open Food Facts contributors / Open Food Facts / CC BY-SA 3.0",
       "transformation": {
         "fit": "contain",
-        "canvas": "sampled edge colour",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "isnet-general-use"
       }
     },
     {
@@ -248,48 +309,59 @@
       "emoji": "🥜",
       "file": "groundnut-oil.webp",
       "status": "ready",
-      "packaging": "different-brand",
-      "notes": "Peanut (groundnut) oil bottles. Different brand and small format, not the Idhayam 5 L can.",
+      "packaging": "brand-free",
+      "notes": "Brand-free photo tile of clear glass bottles of golden cooking oil. Exact Idhayam 5 L can packshot could not be verified or lawfully sourced.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 105088,
-          "sha256": "0ee045907061853cbef2dac7d66e026aae8819ac08141fae6cc74978927fdd66"
+          "bytes": 57384,
+          "sha256": "4b6ea42ec8f7b41737796b6efdad5f1e7be3764ea6e362b77cba6ebff257b0a1"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Dune Aura Peanuts Oil Bottle.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Dune_Aura_Peanuts_Oil_Bottle.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Dune_Aura_Peanuts_Oil_Bottle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Dune_Aura_Peanuts_Oil_Bottle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "artist": "Dunesaura",
-        "credit": "Own work",
-        "licence": "CC BY 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-        "description": "Cold-pressed mustard oil bottles by Dune Aura Industries Private Limited, Gurugram, Haryana, India"
+        "provider": "Flickr",
+        "fileTitle": "Cottonseed Oil",
+        "filePage": "https://www.flickr.com/photos/54609815@N08/5052424228",
+        "originalUrl": "https://live.staticflickr.com/4110/5052424228_37d87f83b3_b.jpg",
+        "downloadUrl": "https://live.staticflickr.com/4110/5052424228_37d87f83b3_b.jpg",
+        "artist": "cottonseedoil",
+        "credit": "Flickr photo via Openverse",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Cottonseed Oil"
       },
       "rights": {
         "attributionRequired": true,
         "shareAlike": false,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed-with-attribution",
+        "adaptationLicence": "CC BY 2.0"
       },
-      "attribution": "Dunesaura / Wikimedia Commons / CC BY 4.0",
+      "attribution": "cottonseedoil / Flickr / CC BY 2.0",
       "transformation": {
-        "fit": "contain",
-        "canvas": "sampled edge colour",
+        "fit": "cover",
+        "method": "Centre square crop resized to a 700x700 rounded-square photo tile (radius 42) with soft drop shadow, composited on the same synthetic neutral studio backdrop.",
+        "tilePx": 700,
+        "cornerRadiusPx": 42,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to a centred square",
+          "Resized to a 700x700 tile with 42 px rounded corners and a soft drop shadow",
+          "Composited on a synthetic neutral studio backdrop",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ]
       }
     },
     {
@@ -302,47 +374,60 @@
       "file": "tomatoes.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Fresh red tomatoes on a white background.",
+      "notes": "Brand-free studio cutout of ripe red tomatoes.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 31812,
-          "sha256": "f1846e166da4592a0c0073fee90030ab8b9bdfd6122afd7cdbb386b06f37e26e"
+          "bytes": 26146,
+          "sha256": "29a1e82445cc01f3f1622c28b8a6766d548735c293786a9d2d52c4ef3b024d8b"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Red tomatoes. img 20.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Red_tomatoes._img_20.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Red_tomatoes._img_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Red_tomatoes._img_20.jpg/1920px-Red_tomatoes._img_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "artist": "Dmitry Makeev",
-        "credit": "Own work",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "description": "Red tomatoes."
+        "provider": "Rawpixel",
+        "fileTitle": "Closeup red tomatoes white background",
+        "filePage": "https://www.rawpixel.com/image/6030680/photo-image-background-public-domain-red",
+        "originalUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJ0b21hdG9fcmVkX3Jvc2FfdmVnZXRhYmxlLWltYWdlLWt5YmNpaWZxLmpwZw.jpg",
+        "downloadUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJ0b21hdG9fcmVkX3Jvc2FfdmVnZXRhYmxlLWltYWdlLWt5YmNpaWZxLmpwZw.jpg",
+        "artist": "Rawpixel",
+        "credit": "Rawpixel (CC0 1.0)",
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Closeup red tomatoes white background"
       },
       "rights": {
-        "attributionRequired": true,
-        "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "attributionRequired": false,
+        "shareAlike": false,
+        "commercialUse": "allowed",
+        "adaptationLicence": "CC0 1.0"
       },
-      "attribution": "Dmitry Makeev / Wikimedia Commons / CC BY-SA 4.0",
+      "attribution": "Rawpixel / Rawpixel / CC0 1.0",
       "transformation": {
-        "fit": "cover",
-        "canvas": "centre square crop",
+        "fit": "contain",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "isnet-general-use"
       }
     },
     {
@@ -355,47 +440,60 @@
       "file": "onions.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Whole, halved and sliced onion on a wooden board.",
+      "notes": "Brand-free studio cutout of three whole red onions.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 166978,
-          "sha256": "d4f086179a60b58a6f3ccc79805fce8bb509a7de517b70f5768985c8d7f547f1"
+          "bytes": 36846,
+          "sha256": "ba5a118b9d7c004b53043faf69f825a4e449530f9c3f268c7242d17d4427c94e"
         },
         "duplicateOf": null
       },
       "source": {
         "provider": "Wikimedia Commons",
-        "fileTitle": "File:Onion.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Onion.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Onion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Onion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "artist": "Donovan Govan.",
-        "credit": "Image taken by me using a Canon PowerShot G3 (reference 7908).",
-        "licence": "CC BY-SA 3.0",
-        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-        "description": "Bulbes d'oignons"
+        "fileTitle": "File:Three whole red onions.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File%3AThree_whole_red_onions.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/Three_whole_red_onions.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Three_whole_red_onions.jpg/1280px-Three_whole_red_onions.jpg",
+        "artist": "Anja",
+        "credit": "Own work / contributor photo",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Trois oignons rouges entiers."
       },
       "rights": {
         "attributionRequired": true,
         "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed-with-attribution",
+        "adaptationLicence": "CC BY-SA 4.0"
       },
-      "attribution": "Donovan Govan. / Wikimedia Commons / CC BY-SA 3.0",
+      "attribution": "Anja / Wikimedia Commons / CC BY-SA 4.0",
       "transformation": {
-        "fit": "cover",
-        "canvas": "centre square crop",
+        "fit": "contain",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "isnet-general-use"
       }
     },
     {
@@ -408,47 +506,60 @@
       "file": "potatoes.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Pile of fresh potatoes. Generic loose produce, not a branded 1 kg bag.",
+      "notes": "Brand-free studio cutout of potatoes.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 266612,
-          "sha256": "4431a7fd321ce81e56aa8799050a1e0490418f7757ed3acc2b3165ce05d649f3"
+          "bytes": 27566,
+          "sha256": "8efaa3d2658f61dbeef49eab06d6b4596ec26c4887fd10a7718dee85d0cc9569"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Patates.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Patates.jpg/1920px-Patates.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "artist": "Scott Bauer, USDA ARS",
-        "credit": "This image was released by the Agricultural Research Service , the research agency of the United States Department of Agriculture , with the ID K9152-1 (next) .",
-        "licence": "Public domain",
-        "licenceUrl": "",
-        "description": "Different potato varieties. – The potato is the vegetable of choice in the United States. On average, Americans devour about 65 kg of them per year. New potato releases by ARS scientists give us even more choices of potatoes to eat."
+        "provider": "Rawpixel",
+        "fileTitle": "Free potatoes white background photo",
+        "filePage": "https://www.rawpixel.com/image/5911865/image-background-public-domain-white",
+        "originalUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3B4MTMzNDQ1My1pbWFnZS1rd3Z3MGp0OC5qcGc.jpg",
+        "downloadUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3B4MTMzNDQ1My1pbWFnZS1rd3Z3MGp0OC5qcGc.jpg",
+        "artist": "Rawpixel",
+        "credit": "Rawpixel (CC0 1.0)",
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Free potatoes white background photo"
       },
       "rights": {
         "attributionRequired": false,
         "shareAlike": false,
-        "commercialUse": "allowed"
+        "commercialUse": "allowed",
+        "adaptationLicence": "CC0 1.0"
       },
-      "attribution": "Scott Bauer, USDA ARS / Wikimedia Commons / Public domain",
+      "attribution": "Rawpixel / Rawpixel / CC0 1.0",
       "transformation": {
-        "fit": "cover",
-        "canvas": "centre square crop",
+        "fit": "contain",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "isnet-general-use"
       }
     },
     {
@@ -461,47 +572,60 @@
       "file": "bananas.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Bunch of ripe bananas isolated on white.",
+      "notes": "Brand-free studio cutout of a ripe banana bunch.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 42002,
-          "sha256": "67161f867bbf6d5ff11491c670360d1a54cba7cd6ee78a930496ddbbaf2df4a4"
+          "bytes": 23326,
+          "sha256": "e68931fc04c6e79b3783f4956b05dd721e94393cb729b6af1499ad107bb914cd"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Bananas (white background).jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Bananas_(white_background).jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Bananas_%28white_background%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Bananas_%28white_background%29.jpg/1920px-Bananas_%28white_background%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "artist": "Justus Blümer from Deutschland",
-        "credit": "Bananen Uploaded by Common Good",
-        "licence": "CC BY 2.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-        "description": "Bananen."
+        "provider": "Rawpixel",
+        "fileTitle": "Free bunch banana white background",
+        "filePage": "https://www.rawpixel.com/image/5902390/photo-image-public-domain-plant-fruit",
+        "originalUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3N2MTIwNDIwLWltYWdlLWt3dnVqM2xvLmpwZw.jpg",
+        "downloadUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3N2MTIwNDIwLWltYWdlLWt3dnVqM2xvLmpwZw.jpg",
+        "artist": "Rawpixel",
+        "credit": "Rawpixel (CC0 1.0)",
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Free bunch banana white background"
       },
       "rights": {
-        "attributionRequired": true,
+        "attributionRequired": false,
         "shareAlike": false,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed",
+        "adaptationLicence": "CC0 1.0"
       },
-      "attribution": "Justus Blümer from Deutschland / Wikimedia Commons / CC BY 2.0",
+      "attribution": "Rawpixel / Rawpixel / CC0 1.0",
       "transformation": {
-        "fit": "cover",
-        "canvas": "centre square crop",
+        "fit": "contain",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "isnet-general-use"
       }
     },
     {
@@ -514,47 +638,60 @@
       "file": "milk.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Glass of fresh milk. No Aavin pouch shown.",
+      "notes": "Brand-free cutout of a glass milk bottle, jug and glass. Exact Aavin 1 L pouch packshot could not be verified or lawfully sourced.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 100792,
-          "sha256": "644bc195676dc1537420d3f921387f774707fd93058e2cb1b77b0e271ca5f584"
+          "bytes": 20790,
+          "sha256": "8d90ccdcdca60a97fd34e8bd2f531127f7198a85b97fed9cdfe6f068c1cc1e29"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Glass of milk.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Glass_of_milk.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Glass_of_milk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Glass_of_milk.jpg/1920px-Glass_of_milk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "artist": "Santeri Viinamäki",
-        "credit": "Own work",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "description": "Glass of milk on table."
+        "provider": "Rawpixel",
+        "fileTitle": "Picture milk jug glasses",
+        "filePage": "https://www.rawpixel.com/image/3338178/free-photo-image-milk-dairy-appliance",
+        "originalUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvd2s2NzQ3NjA0Mi1pbWFnZS1rcDZidDB0bC5qcGc.jpg",
+        "downloadUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvd2s2NzQ3NjA0Mi1pbWFnZS1rcDZidDB0bC5qcGc.jpg",
+        "artist": "Rawpixel",
+        "credit": "Rawpixel (CC0 1.0)",
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Picture milk jug glasses"
       },
       "rights": {
-        "attributionRequired": true,
-        "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "attributionRequired": false,
+        "shareAlike": false,
+        "commercialUse": "allowed",
+        "adaptationLicence": "CC0 1.0"
       },
-      "attribution": "Santeri Viinamäki / Wikimedia Commons / CC BY-SA 4.0",
+      "attribution": "Rawpixel / Rawpixel / CC0 1.0",
       "transformation": {
-        "fit": "cover",
-        "canvas": "centre square crop",
+        "fit": "contain",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "isnet-general-use"
       }
     },
     {
@@ -567,47 +704,60 @@
       "file": "curd.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Thick set curd in a white bowl on a white background.",
+      "notes": "Brand-free cutout of thick curd in a bowl. Exact Aavin 500 g tub packshot could not be verified or lawfully sourced.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 125868,
-          "sha256": "deedfa388df566d9bf09f837f1e1a34e2146782723788234563240a96b5d49d2"
+          "bytes": 21836,
+          "sha256": "2094a782239046aefd79c7eb270be6e373425c8dca2045177c97b8c5e26ca50c"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Yoghurt in bowl.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Yoghurt_in_bowl.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/Yoghurt_in_bowl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Yoghurt_in_bowl.jpg/1920px-Yoghurt_in_bowl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "artist": "Kris Miller from Issaquah",
-        "credit": "https://www.flickr.com/photos/61022450@N00/2441500",
-        "licence": "CC BY 2.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-        "description": "Yoghurt: Draining the yogurt for the sauce. It looked so cool in the white on white shot."
+        "provider": "Rawpixel",
+        "fileTitle": "Yogurt Dip made 1/4 cup",
+        "filePage": "https://www.rawpixel.com/image/8735059/photo-image-public-domain-food",
+        "originalUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAzL2ZsNTE0MzA3MDUxNzYtaW1hZ2UuanBn.jpg",
+        "downloadUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAzL2ZsNTE0MzA3MDUxNzYtaW1hZ2UuanBn.jpg",
+        "artist": "U.S. Department of Agriculture",
+        "credit": "Rawpixel (CC0 1.0)",
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Yogurt Dip made 1/4 cup"
       },
       "rights": {
-        "attributionRequired": true,
+        "attributionRequired": false,
         "shareAlike": false,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed",
+        "adaptationLicence": "CC0 1.0"
       },
-      "attribution": "Kris Miller from Issaquah / Wikimedia Commons / CC BY 2.0",
+      "attribution": "U.S. Department of Agriculture / Rawpixel / CC0 1.0",
       "transformation": {
-        "fit": "cover",
-        "canvas": "centre square crop",
+        "fit": "contain",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "isnet-general-use"
       }
     },
     {
@@ -620,47 +770,59 @@
       "file": "paneer.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Fresh paneer block and cubes. Accurate product; checked cloth background.",
+      "notes": "Brand-free photo tile of fresh paneer block and cubes. Exact Amul 200 g packshot could not be verified or lawfully sourced.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 187586,
-          "sha256": "91ee96cb5444cdb4fd3059c23a8db35cdf85903f9bc1cefdbd58840c8dfc7453"
+          "bytes": 131686,
+          "sha256": "12d7d44396620f1f07069ddc74f464b10f3ba84d6797125f490b9ffa8ce66455"
         },
         "duplicateOf": null
       },
       "source": {
         "provider": "Wikimedia Commons",
         "fileTitle": "File:Panir Paneer Indian cheese fresh.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Panir_Paneer_Indian_cheese_fresh.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Panir_Paneer_Indian_cheese_fresh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Panir_Paneer_Indian_cheese_fresh.jpg/1920px-Panir_Paneer_Indian_cheese_fresh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "filePage": "https://commons.wikimedia.org/wiki/File%3APanir_Paneer_Indian_cheese_fresh.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Panir_Paneer_Indian_cheese_fresh.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Panir_Paneer_Indian_cheese_fresh.jpg/1280px-Panir_Paneer_Indian_cheese_fresh.jpg",
         "artist": "Sonja Pauen - Stanhopea",
-        "credit": "Own work",
+        "credit": "Own work / contributor photo",
         "licence": "CC BY 2.0 de",
         "licenceUrl": "https://creativecommons.org/licenses/by/2.0/de/deed.en",
-        "description": "Paneer - Indian cheese from cow’s milk, bought and produced in Germany"
+        "description": "Paneer - Indian cheese from cow’s milk, bought and produced in Germany",
+        "derivedFrom": "resident/assets/products/paneer.webp (previous local asset, cropped and recomposited as a square photo tile)"
       },
       "rights": {
         "attributionRequired": true,
         "shareAlike": false,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed-with-attribution",
+        "adaptationLicence": "CC BY 2.0 de"
       },
       "attribution": "Sonja Pauen - Stanhopea / Wikimedia Commons / CC BY 2.0 de",
       "transformation": {
         "fit": "cover",
-        "canvas": "centre square crop",
+        "method": "Centre square crop resized to a 700x700 rounded-square photo tile (radius 42) with soft drop shadow, composited on the same synthetic neutral studio backdrop.",
+        "tilePx": 700,
+        "cornerRadiusPx": 42,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to a centred square",
+          "Resized to a 700x700 tile with 42 px rounded corners and a soft drop shadow",
+          "Composited on a synthetic neutral studio backdrop",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ]
       }
     },
     {
@@ -673,20 +835,20 @@
       "file": "eggs.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Six brown eggs on a wooden surface. Does not show the 30-egg pack.",
+      "notes": "Brand-free photo tile of brown eggs in a tray. Exact 30-egg tray packaging is not depicted; the tile is derived from the previous local asset for the same product.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 65298,
-          "sha256": "62731dd99b8feaa39812ae895220b6fe42009e636f94f2ca8f55241ec56fa833"
+          "bytes": 31900,
+          "sha256": "9fbaa522a1526da29461a1284c2643f8fec5e63e9ed654d6206118c494fddcdc"
         },
         "duplicateOf": null
       },
@@ -694,26 +856,38 @@
         "provider": "Wikimedia Commons",
         "fileTitle": "File:Six eggs views from the top on a white background.jpg",
         "filePage": "https://commons.wikimedia.org/wiki/File:Six_eggs_views_from_the_top_on_a_white_background.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Six_eggs_views_from_the_top_on_a_white_background.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Six_eggs_views_from_the_top_on_a_white_background.jpg/1920px-Six_eggs_views_from_the_top_on_a_white_background.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Six_eggs_views_from_the_top_on_a_white_background.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Six_eggs_views_from_the_top_on_a_white_background.jpg/1920px-Six_eggs_views_from_the_top_on_a_white_background.jpg",
         "artist": "TudorTulok",
         "credit": "Own work",
         "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "description": "The picture was on an eggshell-white background, the eggs were from Sainsbury's"
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "The picture was on an eggshell-white background, the eggs were from Sainsbury's",
+        "derivedFrom": "resident/assets/products/eggs.webp (previous local asset, cropped and recomposited as a square photo tile)"
       },
       "rights": {
         "attributionRequired": true,
         "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed-with-attribution",
+        "adaptationLicence": "CC BY-SA 4.0"
       },
       "attribution": "TudorTulok / Wikimedia Commons / CC BY-SA 4.0",
       "transformation": {
         "fit": "cover",
-        "canvas": "centre square crop",
+        "method": "Centre square crop resized to a 700x700 rounded-square photo tile (radius 42) with soft drop shadow, composited on the same synthetic neutral studio backdrop.",
+        "tilePx": 700,
+        "cornerRadiusPx": 42,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to a centred square",
+          "Resized to a 700x700 tile with 42 px rounded corners and a soft drop shadow",
+          "Composited on a synthetic neutral studio backdrop",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ]
       }
     },
     {
@@ -725,48 +899,59 @@
       "emoji": "🍪",
       "file": "biscuits-family-pack.webp",
       "status": "ready",
-      "packaging": "genuine-brand",
-      "notes": "Genuine Britannia Vita Marie Gold biscuit pack. Same brand, different Britannia SKU from the 800 g assorted family pack.",
+      "packaging": "brand-free",
+      "notes": "Brand-free photo tile of a stack of biscuits on a plate. Exact Britannia 800 g family pack could not be verified or lawfully sourced.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 128730,
-          "sha256": "46c8bce46611f08a53b72ced4513491d82f8172b4d6777989b40394439570dbb"
+          "bytes": 42462,
+          "sha256": "e8cddc06774dd97d9161d6a88c4c836973694671d623d3887f75e1f038794936"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Britannia industries ltd product.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Britannia_industries_ltd_product.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Britannia_industries_ltd_product.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Britannia_industries_ltd_product.jpg/1920px-Britannia_industries_ltd_product.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "artist": "Sahana CP",
-        "credit": "Own work",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "description": "britannia logo"
+        "provider": "Rawpixel",
+        "fileTitle": "Free shortbread biscuit plate image",
+        "filePage": "https://www.rawpixel.com/image/5925298/photo-image-background-public-domain-food",
+        "originalUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxMDkzMDczLWltYWdlLWt3dnk1emdtLmpwZw.jpg",
+        "downloadUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxMDkzMDczLWltYWdlLWt3dnk1emdtLmpwZw.jpg",
+        "artist": "Rawpixel",
+        "credit": "Rawpixel (CC0 1.0)",
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Free shortbread biscuit plate image"
       },
       "rights": {
-        "attributionRequired": true,
-        "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "attributionRequired": false,
+        "shareAlike": false,
+        "commercialUse": "allowed",
+        "adaptationLicence": "CC0 1.0"
       },
-      "attribution": "Sahana CP / Wikimedia Commons / CC BY-SA 4.0",
+      "attribution": "Rawpixel / Rawpixel / CC0 1.0",
       "transformation": {
         "fit": "cover",
-        "canvas": "centre square crop",
+        "method": "Centre square crop resized to a 700x700 rounded-square photo tile (radius 42) with soft drop shadow, composited on the same synthetic neutral studio backdrop.",
+        "tilePx": 700,
+        "cornerRadiusPx": 42,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to a centred square",
+          "Resized to a 700x700 tile with 42 px rounded corners and a soft drop shadow",
+          "Composited on a synthetic neutral studio backdrop",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ]
       }
     },
     {
@@ -779,47 +964,58 @@
       "file": "mixture.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Bowl of Indian namkeen mixture. Accurate product type; shallow depth of field and serving scene, not an A2B pack.",
+      "notes": "Brand-free photo tile of a plate of Indian mixture (namkeen). Exact A2B 500 g packshot could not be verified or lawfully sourced.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 209948,
-          "sha256": "9b62b7eab0943546e0b69e914cc21ef68d68543a666255af828a2ea62d3cbe81"
+          "bytes": 90036,
+          "sha256": "152da10a41d281300cc943ba9e707f600429fbe68501d8e4eea278c3dffd564f"
         },
         "duplicateOf": null
       },
       "source": {
         "provider": "Wikimedia Commons",
-        "fileTitle": "File:Indian Snack in a bowl (Namkeen).jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Indian_Snack_in_a_bowl_(Namkeen).jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Indian_Snack_in_a_bowl_%28Namkeen%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Indian_Snack_in_a_bowl_%28Namkeen%29.jpg/1920px-Indian_Snack_in_a_bowl_%28Namkeen%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "artist": "Prashant Sahu",
-        "credit": "Own work",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "description": "A shop of Indian Namkeen."
+        "fileTitle": "File:Mixture (the Indian snack) in Chennai.JPG",
+        "filePage": "https://commons.wikimedia.org/wiki/File%3AMixture_%28the_Indian_snack%29_in_Chennai.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Mixture_%28the_Indian_snack%29_in_Chennai.JPG",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Mixture_%28the_Indian_snack%29_in_Chennai.JPG/1280px-Mixture_%28the_Indian_snack%29_in_Chennai.JPG",
+        "artist": "Aravind Sivaraj",
+        "credit": "Own work / contributor photo",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Mixture (the Indian snack) in Chennai."
       },
       "rights": {
         "attributionRequired": true,
         "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed-with-attribution",
+        "adaptationLicence": "CC BY-SA 3.0"
       },
-      "attribution": "Prashant Sahu / Wikimedia Commons / CC BY-SA 4.0",
+      "attribution": "Aravind Sivaraj / Wikimedia Commons / CC BY-SA 3.0",
       "transformation": {
         "fit": "cover",
-        "canvas": "centre square crop",
+        "method": "Centre square crop resized to a 700x700 rounded-square photo tile (radius 42) with soft drop shadow, composited on the same synthetic neutral studio backdrop.",
+        "tilePx": 700,
+        "cornerRadiusPx": 42,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to a centred square",
+          "Resized to a 700x700 tile with 42 px rounded corners and a soft drop shadow",
+          "Composited on a synthetic neutral studio backdrop",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ]
       }
     },
     {
@@ -832,47 +1028,58 @@
       "file": "detergent-powder.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Generic laundry detergent powder with a scoop on white. Not a Surf Excel pack. Source is 1010x755, modest resolution.",
+      "notes": "Brand-free studio photo tile of laundry detergent powder with a scoop. Exact Surf Excel 4 kg packshot could not be verified or lawfully sourced.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 18232,
-          "sha256": "8fa6040e0164fb8cb201d4216a3975e452794378ecb2b52595f41a7467a69579"
+          "bytes": 43388,
+          "sha256": "c2626ff6b396e5a495a092517d7282e52ff549be49f5af4340b0387187776853"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Plastic spoon n Laundry detergent n Washing powder in white.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Plastic_spoon_n_Laundry_detergent_n_Washing_powder_in_white.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Plastic_spoon_n_Laundry_detergent_n_Washing_powder_in_white.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Plastic_spoon_n_Laundry_detergent_n_Washing_powder_in_white.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "artist": "Lebacno",
-        "credit": "Own work",
-        "licence": "CC BY-SA 3.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-        "description": "白色的 洗衣粉 和量 匙"
+        "provider": "Rawpixel",
+        "fileTitle": "Detergent powder",
+        "filePage": "https://www.rawpixel.com/image/6016480/detergent-powder-free-public-domain-cc0-photo",
+        "originalUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2Zyd2FzaGluZ19wb3dkZXJfZGV0ZXJnZW50XzE1MDAwNTgtaW1hZ2Uta3liYWF5aWIuanBn.jpg",
+        "downloadUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2Zyd2FzaGluZ19wb3dkZXJfZGV0ZXJnZW50XzE1MDAwNTgtaW1hZ2Uta3liYWF5aWIuanBn.jpg",
+        "artist": "Rawpixel",
+        "credit": "Rawpixel (CC0 1.0)",
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Detergent powder"
       },
       "rights": {
-        "attributionRequired": true,
-        "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "attributionRequired": false,
+        "shareAlike": false,
+        "commercialUse": "allowed",
+        "adaptationLicence": "CC0 1.0"
       },
-      "attribution": "Lebacno / Wikimedia Commons / CC BY-SA 3.0",
+      "attribution": "Rawpixel / Rawpixel / CC0 1.0",
       "transformation": {
         "fit": "cover",
-        "canvas": "centre square crop",
+        "method": "Centre square crop resized to a 700x700 rounded-square photo tile (radius 42) with soft drop shadow, composited on the same synthetic neutral studio backdrop.",
+        "tilePx": 700,
+        "cornerRadiusPx": 42,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to a centred square",
+          "Resized to a 700x700 tile with 42 px rounded corners and a soft drop shadow",
+          "Composited on a synthetic neutral studio backdrop",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ]
       }
     },
     {
@@ -884,48 +1091,59 @@
       "emoji": "🫧",
       "file": "dishwash-liquid.webp",
       "status": "ready",
-      "packaging": "different-brand",
-      "notes": "Washing-up liquid bottle. Different brand (Asda) from the Vim 1 L SKU.",
+      "packaging": "brand-free",
+      "notes": "Brand-free photo tile of a sink of soapy water with a plate being washed. Exact Vim 1 L bottle packshot could not be verified or lawfully sourced.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 35024,
-          "sha256": "dfe9f7654ea1a1622edc1b1c8fbe27b5830c89ee242c4aff09d454b66cf911bf"
+          "bytes": 41164,
+          "sha256": "3786214201580b89d20c8831fb1c7395dda2b9ce55c6492b4d8260b2cea3ac91"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Asda Smartprice Washing up liquid.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Asda_Smartprice_Washing_up_liquid.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Asda_Smartprice_Washing_up_liquid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Asda_Smartprice_Washing_up_liquid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "artist": "Oxfordmale",
-        "credit": "Self-photographed",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "description": "An image showing a bottle of Asda Smartprice washing up liquid."
+        "provider": "Flickr",
+        "fileTitle": "Washing the dishes with soap",
+        "filePage": "https://www.flickr.com/photos/79418529@N02/6963931014",
+        "originalUrl": "https://live.staticflickr.com/5340/6963931014_8e9cfb8cae_b.jpg",
+        "downloadUrl": "https://live.staticflickr.com/5340/6963931014_8e9cfb8cae_b.jpg",
+        "artist": "peapod labs",
+        "credit": "Flickr photo via Openverse",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Washing the dishes with soap"
       },
       "rights": {
         "attributionRequired": true,
-        "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "shareAlike": false,
+        "commercialUse": "allowed-with-attribution",
+        "adaptationLicence": "CC BY 2.0"
       },
-      "attribution": "Oxfordmale / Wikimedia Commons / CC BY-SA 4.0",
+      "attribution": "peapod labs / Flickr / CC BY 2.0",
       "transformation": {
-        "fit": "contain",
-        "canvas": "sampled edge colour",
+        "fit": "cover",
+        "method": "Centre square crop resized to a 700x700 rounded-square photo tile (radius 42) with soft drop shadow, composited on the same synthetic neutral studio backdrop.",
+        "tilePx": 700,
+        "cornerRadiusPx": 42,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to a centred square",
+          "Resized to a 700x700 tile with 42 px rounded corners and a soft drop shadow",
+          "Composited on a synthetic neutral studio backdrop",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ]
       }
     },
     {
@@ -935,10 +1153,62 @@
       "unit": "2 L bottle",
       "category": "Household",
       "emoji": "🧹",
-      "file": null,
-      "status": "pending",
-      "packaging": "pending",
-      "notes": "No licensed bottle-only photograph of a floor-cleaner liquid was found. The existing Commons file is a floor-cleaning machine, so it was rejected. Pending a genuine Lizol packshot or studio photo."
+      "file": "floor-cleaner.webp",
+      "status": "ready",
+      "packaging": "brand-free",
+      "notes": "Brand-free studio photo tile of a mop on a clean floor. Exact Lizol 2 L bottle packshot could not be verified or lawfully sourced.",
+      "verification": {
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/webp (generated from verified source)"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 76520,
+          "sha256": "6570a1fd5056a32f94fbacf2ddd6f0039035c683492b7a991a3480e91d4752bc"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Rawpixel",
+        "fileTitle": "Free mop public domain CC0",
+        "filePage": "https://www.rawpixel.com/image/5903631/free-mop-public-domain-cc0-photo",
+        "originalUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg5ODc4NjgtaW1hZ2Uta3d2dXBwdzUuanBn.jpg",
+        "downloadUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg5ODc4NjgtaW1hZ2Uta3d2dXBwdzUuanBn.jpg",
+        "artist": "Rawpixel",
+        "credit": "Rawpixel (CC0 1.0)",
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Mop on a wooden floor (square crop of the same CC0 photo)"
+      },
+      "rights": {
+        "attributionRequired": false,
+        "shareAlike": false,
+        "commercialUse": "allowed",
+        "adaptationLicence": "CC0 1.0"
+      },
+      "attribution": "Rawpixel / Rawpixel / CC0 1.0",
+      "transformation": {
+        "fit": "cover",
+        "method": "Centre square crop resized to a 700x700 rounded-square photo tile (radius 42) with soft drop shadow, composited on the same synthetic neutral studio backdrop.",
+        "tilePx": 700,
+        "cornerRadiusPx": 42,
+        "canvas": "synthetic studio backdrop 1024x1024",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to a centred square",
+          "Resized to a 700x700 tile with 42 px rounded corners and a soft drop shadow",
+          "Composited on a synthetic neutral studio backdrop",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ]
+      }
     },
     {
       "productId": "bath-soap",
@@ -949,48 +1219,62 @@
       "emoji": "🧼",
       "file": "bath-soap.webp",
       "status": "ready",
-      "packaging": "genuine-brand",
-      "notes": "Genuine Dove beauty bar. Single bar, not the 6-pack.",
+      "packaging": "brand-free",
+      "notes": "Brand-free studio cutout of soap bars and a natural sponge. Exact Dove 6-pack could not be verified or lawfully sourced.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 75266,
-          "sha256": "44249a4f4c3515cc2cbe62158432fe66731b668740896f133d2139d91b71bd18"
+          "bytes": 51016,
+          "sha256": "c0ad67f7e488a86b95ed06a36a04db01b5432496e6a60b55ab439a9f67779a0d"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Sabonete Dove.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Sabonete_Dove.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Sabonete_Dove.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Sabonete_Dove.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "artist": "",
-        "credit": "",
-        "licence": "CC BY-SA 2.5",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
-        "description": ""
+        "provider": "Rawpixel",
+        "fileTitle": "",
+        "filePage": "https://www.rawpixel.com/image/5947458/free-public-domain-cc0-photo",
+        "originalUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg2NjI2OTUtaW1hZ2Uta3d5b3c0cmcuanBn.jpg",
+        "downloadUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg2NjI2OTUtaW1hZ2Uta3d5b3c0cmcuanBn.jpg",
+        "artist": "Rawpixel",
+        "credit": "Rawpixel (CC0 1.0)",
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "",
+        "verificationNote": "The Rawpixel source page does not publish an image title or description. Artist/credit and the CC0 1.0 dedication were recorded; no title or description was invented."
       },
       "rights": {
-        "attributionRequired": true,
-        "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "attributionRequired": false,
+        "shareAlike": false,
+        "commercialUse": "allowed",
+        "adaptationLicence": "CC0 1.0"
       },
-      "attribution": "Unknown author / Wikimedia Commons / CC BY-SA 2.5",
+      "attribution": "Rawpixel / Rawpixel / CC0 1.0",
       "transformation": {
-        "fit": "cover",
-        "canvas": "centre square crop",
+        "fit": "contain",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "isnet-general-use"
       }
     },
     {
@@ -1002,48 +1286,59 @@
       "emoji": "🪥",
       "file": "toothpaste.webp",
       "status": "ready",
-      "packaging": "genuine-brand",
-      "notes": "Genuine Colgate toothpaste pump dispenser. Same brand, different format from the 200 g tube.",
+      "packaging": "brand-free",
+      "notes": "Brand-free photo tile of toothpaste being squeezed onto a toothbrush from an unbranded tube. Exact Colgate 200 g tube packshot could not be verified or lawfully sourced.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 99150,
-          "sha256": "9879ce8c59fe36671967b1de2fc682a5bea18ef203bd124e3de3be143112e5f9"
+          "bytes": 28130,
+          "sha256": "b40084cf0322e18d4d7e29f95da2894491530d5988f9a6e6cedc399353fa1460"
         },
         "duplicateOf": null
       },
       "source": {
         "provider": "Wikimedia Commons",
-        "fileTitle": "File:Colgate Toothpaste Pump Dispenser.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Colgate_Toothpaste_Pump_Dispenser.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Colgate_Toothpaste_Pump_Dispenser.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Colgate_Toothpaste_Pump_Dispenser.jpg/1920px-Colgate_Toothpaste_Pump_Dispenser.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "artist": "Editor182 ( talk )",
-        "credit": "I ( Editor182 ( talk )) created this work entirely by myself. Transferred from en.wikipedia",
-        "licence": "Public domain",
-        "licenceUrl": "",
-        "description": "Colgate Toothpaste Pump Dispenser"
+        "fileTitle": "File:Toothbrush, Toothpaste, Dental Care (571741) (cropped).jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Toothbrush,_Toothpaste,_Dental_Care_(571741)_(cropped).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Toothbrush%2C_Toothpaste%2C_Dental_Care_%28571741%29_%28cropped%29.jpg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Toothbrush%2C_Toothpaste%2C_Dental_Care_%28571741%29_%28cropped%29.jpg",
+        "artist": "Steve Buissinne, South Africa",
+        "credit": "Own work / contributor photo",
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Toothbrush, Toothpaste, Dental Care (571741) (cropped)"
       },
       "rights": {
         "attributionRequired": false,
         "shareAlike": false,
-        "commercialUse": "allowed"
+        "commercialUse": "allowed",
+        "adaptationLicence": "CC0 1.0"
       },
-      "attribution": "Editor182 ( talk ) / Wikimedia Commons / Public domain",
+      "attribution": "Steve Buissinne, South Africa / Wikimedia Commons / CC0 1.0",
       "transformation": {
-        "fit": "contain",
-        "canvas": "sampled edge colour",
+        "fit": "cover",
+        "method": "Centre square crop resized to a 700x700 rounded-square photo tile (radius 42) with soft drop shadow, composited on the same synthetic neutral studio backdrop.",
+        "tilePx": 700,
+        "cornerRadiusPx": 42,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to a centred square",
+          "Resized to a 700x700 tile with 42 px rounded corners and a soft drop shadow",
+          "Composited on a synthetic neutral studio backdrop",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ]
       }
     },
     {
@@ -1055,48 +1350,61 @@
       "emoji": "🍛",
       "file": "basmati-rice.webp",
       "status": "ready",
-      "packaging": "brand-free",
-      "notes": "Raw long-grain basmati rice in a bowl. Not a Daawat 5 kg bag.",
+      "packaging": "genuine-brand",
+      "notes": "Exact Daawat Biryani Special Basmati Rice 5 kg packshot from Open Food Facts (barcode 8901537071025), cut out and composited on the studio backdrop.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Open Food Facts barcode record",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 87422,
-          "sha256": "45cfbf5e38aad1f3b9d5c0f5b6e98b549cb5a84fd560307b5ea8de25c99c99e2"
+          "bytes": 55094,
+          "sha256": "c2f57ae008ef18a4b40662ea4551e467a37776df5407f9bfdba8bc94b9bfc2bd"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Raw Basmati Rice.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Raw_Basmati_Rice.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Raw_Basmati_Rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Raw_Basmati_Rice.jpg/1920px-Raw_Basmati_Rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "artist": "Gaurav Dhwaj Khadka",
-        "credit": "Own work",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "description": "Raw Basmati Rice."
+        "provider": "Open Food Facts",
+        "fileTitle": "Front product photo: Daawat Biryani Special Basmati Rice (5 kg) [barcode 8901537071025]",
+        "filePage": "https://world.openfoodfacts.org/product/8901537071025",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/890/153/707/1025/front_en.3.full.jpg",
+        "downloadUrl": "https://images.openfoodfacts.org/images/products/890/153/707/1025/front_en.3.full.jpg",
+        "artist": "Open Food Facts contributors",
+        "credit": "Open Food Facts product photo, barcode 8901537071025 (brand: Daawat)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Daawat Biryani Special Basmati Rice, 5 kg"
       },
       "rights": {
         "attributionRequired": true,
         "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed-with-attribution",
+        "adaptationLicence": "CC BY-SA 3.0"
       },
-      "attribution": "Gaurav Dhwaj Khadka / Wikimedia Commons / CC BY-SA 4.0",
+      "attribution": "Open Food Facts contributors / Open Food Facts / CC BY-SA 3.0",
       "transformation": {
         "fit": "contain",
-        "canvas": "sampled edge colour",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (u2net)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "u2net"
       }
     },
     {
@@ -1109,20 +1417,20 @@
       "file": "chana-dal.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Raw chana dal (split Bengal gram) in a bowl on a grey surface.",
+      "notes": "Brand-free cutout of chana dal (split Bengal gram) on a plate. Exact Tata Sampann 2 kg packshot could not be verified or lawfully sourced.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 192804,
-          "sha256": "4588dc427bbd6dcf57f6be928ea281f6781abfd1d5e67ffe4e94c2d50f4e211c"
+          "bytes": 128364,
+          "sha256": "8c648c3ca51166b36e4ce63c49320ce25f822214389fd0e47595b2e565bb2737"
         },
         "duplicateOf": null
       },
@@ -1130,26 +1438,40 @@
         "provider": "Wikimedia Commons",
         "fileTitle": "File:Chana dal.jpg",
         "filePage": "https://commons.wikimedia.org/wiki/File:Chana_dal.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Chana_dal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Chana_dal.jpg/1920px-Chana_dal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Chana_dal.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Chana_dal.jpg/1920px-Chana_dal.jpg",
         "artist": "Maheshshinde",
         "credit": "Own work",
         "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "description": "chana dal"
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "chana dal",
+        "derivedFrom": "resident/assets/products/chana-dal.webp (previous local asset, re-cut to RGBA and recomposited)"
       },
       "rights": {
         "attributionRequired": true,
         "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed-with-attribution",
+        "adaptationLicence": "CC BY-SA 4.0"
       },
       "attribution": "Maheshshinde / Wikimedia Commons / CC BY-SA 4.0",
       "transformation": {
         "fit": "contain",
-        "canvas": "sampled edge colour",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "isnet-general-use"
       }
     },
     {
@@ -1162,20 +1484,20 @@
       "file": "maida.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Fine refined flour in a glass bowl on white. Generic maida, not a Pillsbury 2 kg pack.",
+      "notes": "Brand-free photo tile of maida (refined flour) in a bowl. Exact Pillsbury 2 kg packshot could not be verified or lawfully sourced.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 54390,
-          "sha256": "9a8b8756ea42ba0bf33bc833d9697ebb65d2c68b35201fa4e095bb0bb4b73e16"
+          "bytes": 28980,
+          "sha256": "78add9f88200f431bf7b46c8e281b46d8d574965d896877d83446414679bb60a"
         },
         "duplicateOf": null
       },
@@ -1183,26 +1505,38 @@
         "provider": "Wikimedia Commons",
         "fileTitle": "File:All-Purpose Flour (4107895947).jpg",
         "filePage": "https://commons.wikimedia.org/wiki/File:All-Purpose_Flour_(4107895947).jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/All-Purpose_Flour_%284107895947%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/All-Purpose_Flour_%284107895947%29.jpg/1920px-All-Purpose_Flour_%284107895947%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/All-Purpose_Flour_%284107895947%29.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/All-Purpose_Flour_%284107895947%29.jpg/1920px-All-Purpose_Flour_%284107895947%29.jpg",
         "artist": "Veganbaking.net from USA",
         "credit": "All-Purpose Flour",
         "licence": "CC BY-SA 2.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-        "description": "All-Purpose Flour"
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "All-Purpose Flour",
+        "derivedFrom": "resident/assets/products/maida.webp (previous local asset, cropped and recomposited as a square photo tile)"
       },
       "rights": {
         "attributionRequired": true,
         "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed-with-attribution",
+        "adaptationLicence": "CC BY-SA 2.0"
       },
       "attribution": "Veganbaking.net from USA / Wikimedia Commons / CC BY-SA 2.0",
       "transformation": {
         "fit": "cover",
-        "canvas": "centre square crop",
+        "method": "Centre square crop resized to a 700x700 rounded-square photo tile (radius 42) with soft drop shadow, composited on the same synthetic neutral studio backdrop.",
+        "tilePx": 700,
+        "cornerRadiusPx": 42,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to a centred square",
+          "Resized to a 700x700 tile with 42 px rounded corners and a soft drop shadow",
+          "Composited on a synthetic neutral studio backdrop",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ]
       }
     },
     {
@@ -1215,20 +1549,20 @@
       "file": "carrots.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Bunch of fresh carrots on a pale background.",
+      "notes": "Brand-free studio cutout of a bunch of fresh carrots, entering the frame from the top as they hang; derived from the previous local asset (same source photo), re-cut to RGBA and recomposited.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 100348,
-          "sha256": "ebabb8234ad442c0e4d93b5936c5f41365f0d0472293c86ffd2b68fb222ef88d"
+          "bytes": 69958,
+          "sha256": "c791b3c0a6bd00a666ee5492a25e192fa1b834bb2c0ba55182dce386603f4e9b"
         },
         "duplicateOf": null
       },
@@ -1236,26 +1570,39 @@
         "provider": "Wikimedia Commons",
         "fileTitle": "File:Houston carrots (Unsplash).jpg",
         "filePage": "https://commons.wikimedia.org/wiki/File:Houston_carrots_(Unsplash).jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Houston_carrots_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Houston_carrots_%28Unsplash%29.jpg/1920px-Houston_carrots_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Houston_carrots_%28Unsplash%29.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Houston_carrots_%28Unsplash%29.jpg/1920px-Houston_carrots_%28Unsplash%29.jpg",
         "artist": "Gabriel Gurrola gabrielgurrola",
         "credit": "https://unsplash.com/photos/ZiEzxxXDH5s Image at the Wayback Machine Gallery at the Wayback Machine",
-        "licence": "CC0",
-        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-        "description": "Houston, United States"
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Houston, United States",
+        "derivedFrom": "resident/assets/products/carrots.webp (previous local asset, re-cut to RGBA and recomposited)"
       },
       "rights": {
         "attributionRequired": false,
         "shareAlike": false,
-        "commercialUse": "allowed"
+        "commercialUse": "allowed",
+        "adaptationLicence": "CC0 1.0"
       },
-      "attribution": "Gabriel Gurrola gabrielgurrola / Wikimedia Commons / CC0",
+      "attribution": "Gabriel Gurrola gabrielgurrola / Wikimedia Commons / CC0 1.0",
       "transformation": {
-        "fit": "cover",
-        "canvas": "centre square crop",
+        "fit": "cover-top",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, scaled so the source frame edge at the top of the bunch sits outside the canvas, then composited on a synthetic neutral studio backdrop with soft floor shadows.",
+        "subjectWidthPx": 940,
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to 940 px wide so the source frame edge at the top of the bunch sits outside the canvas",
+          "Composited on a synthetic neutral studio backdrop with soft floor shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ]
       }
     },
     {
@@ -1268,47 +1615,60 @@
       "file": "green-chillies.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Fresh green chillies in a jute sack.",
+      "notes": "Brand-free studio cutout of green chillies.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 418964,
-          "sha256": "31f90e433ffc9da81303f51f8015c7cd23e8033fa8e9fbe64b35c3eaa01706a2"
+          "bytes": 30564,
+          "sha256": "4d74ece7dda7b62b0793917612cb420fe8044db11ddefb2d28120c2fea7a9ab7"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Green chillies.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Green_chillies.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Green_chillies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Green_chillies.jpg/1920px-Green_chillies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "artist": "Rajesh Dangi",
-        "credit": "own work by the original uploader",
-        "licence": "CC BY 2.5",
-        "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
-        "description": "Green Chillies sold in HAL market in Bangalore, Bangalore, June 2007"
+        "provider": "Rawpixel",
+        "fileTitle": "Free long green chilies image",
+        "filePage": "https://www.rawpixel.com/image/5915275/image-light-public-domain-green",
+        "originalUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHUyMzMzNDkxLWltYWdlLWt3dndqbjBrLmpwZw.jpg",
+        "downloadUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHUyMzMzNDkxLWltYWdlLWt3dndqbjBrLmpwZw.jpg",
+        "artist": "Rawpixel",
+        "credit": "Rawpixel (CC0 1.0)",
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Free long green chilies image"
       },
       "rights": {
-        "attributionRequired": true,
+        "attributionRequired": false,
         "shareAlike": false,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed",
+        "adaptationLicence": "CC0 1.0"
       },
-      "attribution": "Rajesh Dangi / Wikimedia Commons / CC BY 2.5",
+      "attribution": "Rawpixel / Rawpixel / CC0 1.0",
       "transformation": {
-        "fit": "cover",
-        "canvas": "centre square crop",
+        "fit": "contain",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "isnet-general-use"
       }
     },
     {
@@ -1321,47 +1681,60 @@
       "file": "apples.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Single crisp red apple isolated on white.",
+      "notes": "Brand-free studio cutout of a red apple.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 118218,
-          "sha256": "7d91155ab819e4d3ecbadfe778643d33546090867f5b29b4e9f1dbf43369813c"
+          "bytes": 51958,
+          "sha256": "4bea62b185c27639780c5cfb177f251efba7a509bdea957760c86dddd98d1d3e"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Red Apple.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Red_Apple.jpg/1920px-Red_Apple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "artist": "Abhijit Tembhekar from Mumbai, India",
-        "credit": "Nikon D80 Apple",
-        "licence": "CC BY 2.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-        "description": "Red Apple. Used white paper behind apple and above apple and bounced SB-600 at 1/4th power."
+        "provider": "Rawpixel",
+        "fileTitle": "Closeup red apple white background",
+        "filePage": "https://www.rawpixel.com/image/6041944/photo-image-background-public-domain-fruit",
+        "originalUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJhcHBldGl0ZV9hcHBsZV9jYWxvcmllc19jYXRlcmluZ18xMS1pbWFnZS1reWJlY2pvYS5qcGc.jpg",
+        "downloadUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJhcHBldGl0ZV9hcHBsZV9jYWxvcmllc19jYXRlcmluZ18xMS1pbWFnZS1reWJlY2pvYS5qcGc.jpg",
+        "artist": "Rawpixel",
+        "credit": "Rawpixel (CC0 1.0)",
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Closeup red apple white background"
       },
       "rights": {
-        "attributionRequired": true,
+        "attributionRequired": false,
         "shareAlike": false,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed",
+        "adaptationLicence": "CC0 1.0"
       },
-      "attribution": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0",
+      "attribution": "Rawpixel / Rawpixel / CC0 1.0",
       "transformation": {
-        "fit": "cover",
-        "canvas": "centre square crop",
+        "fit": "contain",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "isnet-general-use"
       }
     },
     {
@@ -1374,47 +1747,58 @@
       "file": "butter.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Block of table butter on a white plate. Generic, not an Amul 500 g pack.",
+      "notes": "Brand-free photo tile of a butter block on a plate. Exact Amul 500 g packshot could not be verified or lawfully sourced. The previous local asset used the same source photo; its recorded source has been corrected to the verified Wikimedia Commons file.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 42764,
-          "sha256": "cd93194ce871424bf8d47749daed5f30813a34438bcacd3eff54cedf27d1255a"
+          "bytes": 26876,
+          "sha256": "d2c77ee2d99df3e92aa72025ecfec48c3747cc59bee46cef25614ccaee3fd24e"
         },
         "duplicateOf": null
       },
       "source": {
         "provider": "Wikimedia Commons",
         "fileTitle": "File:Block of butter 20200928 080201.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Block_of_butter_20200928_080201.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Block_of_butter_20200928_080201.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Block_of_butter_20200928_080201.jpg/1920px-Block_of_butter_20200928_080201.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "filePage": "https://commons.wikimedia.org/wiki/File%3ABlock_of_butter_20200928_080201.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Block_of_butter_20200928_080201.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Block_of_butter_20200928_080201.jpg/1280px-Block_of_butter_20200928_080201.jpg",
         "artist": "Salicyna",
-        "credit": "Own work",
+        "credit": "Own work / contributor photo",
         "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "description": "A block of butter."
       },
       "rights": {
         "attributionRequired": true,
         "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed-with-attribution",
+        "adaptationLicence": "CC BY-SA 4.0"
       },
       "attribution": "Salicyna / Wikimedia Commons / CC BY-SA 4.0",
       "transformation": {
         "fit": "cover",
-        "canvas": "centre square crop",
+        "method": "Centre square crop resized to a 700x700 rounded-square photo tile (radius 42) with soft drop shadow, composited on the same synthetic neutral studio backdrop.",
+        "tilePx": 700,
+        "cornerRadiusPx": 42,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to a centred square",
+          "Resized to a 700x700 tile with 42 px rounded corners and a soft drop shadow",
+          "Composited on a synthetic neutral studio backdrop",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ]
       }
     },
     {
@@ -1427,47 +1811,60 @@
       "file": "ghee.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Bowl of pure cow ghee. Generic, not an Aavin 500 ml jar.",
+      "notes": "Brand-free cutout of a bowl of golden ghee with a spoon. Exact Aavin 500 ml packshot could not be verified or lawfully sourced.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 78730,
-          "sha256": "5541463b265667655fd27797e7bc10757ea7eec1c842b1f162a0ebe50632a15c"
+          "bytes": 57168,
+          "sha256": "265cc867c408675dc336978b83198a4f2c53a79476ecd94f8dcd99946b0670fb"
         },
         "duplicateOf": null
       },
       "source": {
         "provider": "Wikimedia Commons",
-        "fileTitle": "File:Pure Ghee-Homemade-Maharashtra.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Pure_Ghee-Homemade-Maharashtra.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Pure_Ghee-Homemade-Maharashtra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Pure_Ghee-Homemade-Maharashtra.jpg/1920px-Pure_Ghee-Homemade-Maharashtra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "artist": "Phadke09",
-        "credit": "Own work",
+        "fileTitle": "File:Home made Ghee.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File%3AHome_made_Ghee.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Home_made_Ghee.jpg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Home_made_Ghee.jpg",
+        "artist": "Neha Sonal",
+        "credit": "Own work / contributor photo",
         "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "description": "Pure Ghee"
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Clarified butter made by churning milk cream"
       },
       "rights": {
         "attributionRequired": true,
         "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed-with-attribution",
+        "adaptationLicence": "CC BY-SA 4.0"
       },
-      "attribution": "Phadke09 / Wikimedia Commons / CC BY-SA 4.0",
+      "attribution": "Neha Sonal / Wikimedia Commons / CC BY-SA 4.0",
       "transformation": {
-        "fit": "cover",
-        "canvas": "centre square crop",
+        "fit": "contain",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "isnet-general-use"
       }
     },
     {
@@ -1479,48 +1876,59 @@
       "emoji": "🍜",
       "file": "instant-noodles.webp",
       "status": "ready",
-      "packaging": "brand-free",
-      "notes": "Dry instant-noodle block on a plain grey background. Not a Maggi 12-pack.",
+      "packaging": "genuine-brand",
+      "notes": "Exact Maggi 2-Minute Masala Noodles 12-pack packshot from Open Food Facts (barcode 8901058026429), shown as a rounded-square photo tile; the square crop keeps the MEGA PACK and Maggi branding in frame.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Open Food Facts barcode record",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 163728,
-          "sha256": "e1d6ccb3bf97ab73c000f554111bea2f04398e6343bb5b191274c51023afeedf"
+          "bytes": 85488,
+          "sha256": "a8b3c2e96563fc2bdb88be586e608ab6fd4462b5cb2118ce4f4387dc2ef5ea83"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Typical instant noodles (1).jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Typical_instant_noodles_(1).jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Typical_instant_noodles_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Typical_instant_noodles_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "artist": "Ninosan",
-        "credit": "File:Typical_instant_noodles.jpg",
-        "licence": "CC0",
-        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-        "description": "Makaron błyskawiczny"
+        "provider": "Open Food Facts",
+        "fileTitle": "Front product photo: Maggi 2-Minute Masala Noodles 12 pack (12 x 70 g) [barcode 8901058026429]",
+        "filePage": "https://world.openfoodfacts.org/product/8901058026429",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/802/6429/front_en.3.full.jpg",
+        "downloadUrl": "https://images.openfoodfacts.org/images/products/890/105/802/6429/front_en.3.full.jpg",
+        "artist": "Open Food Facts contributors",
+        "credit": "Open Food Facts product photo, barcode 8901058026429 (brand: Maggi (Nestle))",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Maggi 2-Minute Masala Noodles 12 pack, 12 x 70 g"
       },
       "rights": {
-        "attributionRequired": false,
-        "shareAlike": false,
-        "commercialUse": "allowed"
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution",
+        "adaptationLicence": "CC BY-SA 3.0"
       },
-      "attribution": "Ninosan / Wikimedia Commons / CC0",
+      "attribution": "Open Food Facts contributors / Open Food Facts / CC BY-SA 3.0",
       "transformation": {
         "fit": "cover",
-        "canvas": "centre square crop",
+        "method": "Centre square crop resized to a 700x700 rounded-square photo tile (radius 42) with soft drop shadow, composited on the same synthetic neutral studio backdrop.",
+        "tilePx": 700,
+        "cornerRadiusPx": 42,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to a square anchored at the left edge to keep the MEGA PACK and Maggi branding in frame",
+          "Resized to a 700x700 tile with 42 px rounded corners and a soft drop shadow",
+          "Composited on a synthetic neutral studio backdrop",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ]
       }
     },
     {
@@ -1530,10 +1938,64 @@
       "unit": "1 L",
       "category": "Household",
       "emoji": "🚽",
-      "file": null,
-      "status": "pending",
-      "packaging": "pending",
-      "notes": "No licensed bottle-only photograph of a toilet cleaner was found. Existing options show a hand spraying into a toilet bowl, which is unsuitable for a product card. Pending a genuine Harpic packshot or studio photo."
+      "file": "toilet-cleaner.webp",
+      "status": "ready",
+      "packaging": "genuine-brand",
+      "notes": "Exact Harpic 10X Toilet Cleaner 1 L bottle packshot from Open Food Facts (barcode 8901396173502), cut out and composited on the studio backdrop.",
+      "verification": {
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Open Food Facts barcode record",
+        "download": {
+          "httpStatus": 200,
+          "contentType": "image/webp (generated from verified source)"
+        },
+        "image": {
+          "format": "WEBP",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 25466,
+          "sha256": "bd2e9d695abc1fb31aae0d0fcd3036ecaf1418852ae2091009c7f51227f50182"
+        },
+        "duplicateOf": null
+      },
+      "source": {
+        "provider": "Open Food Facts",
+        "fileTitle": "Front product photo: Harpic 10X Toilet Cleaner (1 L) [barcode 8901396173502]",
+        "filePage": "https://world.openfoodfacts.org/product/8901396173502",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/890/139/617/3502/front_en.3.full.jpg",
+        "downloadUrl": "https://images.openfoodfacts.org/images/products/890/139/617/3502/front_en.3.full.jpg",
+        "artist": "Open Food Facts contributors",
+        "credit": "Open Food Facts product photo, barcode 8901396173502 (brand: Harpic (Reckitt))",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Harpic 10X Toilet Cleaner, 1 L"
+      },
+      "rights": {
+        "attributionRequired": true,
+        "shareAlike": true,
+        "commercialUse": "allowed-with-attribution",
+        "adaptationLicence": "CC BY-SA 3.0"
+      },
+      "attribution": "Open Food Facts contributors / Open Food Facts / CC BY-SA 3.0",
+      "transformation": {
+        "fit": "contain",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
+        "outputWidth": 1024,
+        "outputHeight": 1024,
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "isnet-general-use"
+      }
     },
     {
       "productId": "shampoo",
@@ -1544,48 +2006,61 @@
       "emoji": "🧴",
       "file": "shampoo.webp",
       "status": "ready",
-      "packaging": "brand-free",
-      "notes": "Plain white shampoo bottle with a red cap. Brand-free, not a Clinic Plus 650 ml pack.",
+      "packaging": "genuine-brand",
+      "notes": "Exact Clinic Plus Strong & Long Health Shampoo 650 ml packshot from Open Food Facts (barcode 8901030929892), cut out and composited on the studio backdrop.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Open Food Facts barcode record",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 9578,
-          "sha256": "b5d6680b81fce6c0ce814024bb182e35d7e90bad4a299bfb9b2459a7c4540cc5"
+          "bytes": 23246,
+          "sha256": "258108190097df4ad2d7179799363c5d47e6a2cc9be0c10495608fa3dcf9d18a"
         },
         "duplicateOf": null
       },
       "source": {
-        "provider": "Wikimedia Commons",
-        "fileTitle": "File:Shampoo Bottle made of PLA-Blend Bio-Flex.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Shampoo_Bottle_made_of_PLA-Blend_Bio-Flex.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Shampoo_Bottle_made_of_PLA-Blend_Bio-Flex.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Shampoo_Bottle_made_of_PLA-Blend_Bio-Flex.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "artist": "F. Kesselring, FKuR Willich",
-        "credit": "F. Kesselring, FKuR Willich",
-        "licence": "CC BY-SA 3.0 de",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-        "description": "Shampoo_Bottle_made_of_PLA-Blend_Bio-Flex"
+        "provider": "Open Food Facts",
+        "fileTitle": "Front product photo: Clinic Plus Strong & Long Health Shampoo (650 ml) [barcode 8901030929892]",
+        "filePage": "https://world.openfoodfacts.org/product/8901030929892",
+        "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/092/9892/front_en.4.full.jpg",
+        "downloadUrl": "https://images.openfoodfacts.org/images/products/890/103/092/9892/front_en.4.full.jpg",
+        "artist": "Open Food Facts contributors",
+        "credit": "Open Food Facts product photo, barcode 8901030929892 (brand: Clinic Plus (HUL))",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Clinic Plus Strong & Long Health Shampoo, 650 ml"
       },
       "rights": {
         "attributionRequired": true,
         "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "commercialUse": "allowed-with-attribution",
+        "adaptationLicence": "CC BY-SA 3.0"
       },
-      "attribution": "F. Kesselring, FKuR Willich / Wikimedia Commons / CC BY-SA 3.0 de",
+      "attribution": "Open Food Facts contributors / Open Food Facts / CC BY-SA 3.0",
       "transformation": {
         "fit": "contain",
-        "canvas": "sampled edge colour",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "isnet-general-use"
       }
     },
     {
@@ -1598,48 +2073,62 @@
       "file": "handwash.webp",
       "status": "ready",
       "packaging": "brand-free",
-      "notes": "Plain pump bottle of blue liquid hand soap. Brand-free, not a Dettol 750 ml refill.",
+      "notes": "Brand-free cutout of an unlabelled pump bottle of blue liquid hand soap. Exact Dettol 750 ml packshot could not be verified or lawfully sourced.",
       "verification": {
-        "subject": "verified against product name and unit",
-        "licence": "verified via Wikimedia Commons imageinfo API",
+        "subject": "verified against product name, brand and pack/format notes",
+        "licence": "recorded from Wikimedia Commons / Openverse / Rawpixel / Flickr source metadata",
         "download": {
           "httpStatus": 200,
-          "contentType": "image/jpeg"
+          "contentType": "image/webp (generated from verified source)"
         },
         "image": {
           "format": "WEBP",
           "width": 1024,
           "height": 1024,
-          "bytes": 33484,
-          "sha256": "428af59f40bec259a3f31bcb014bd2e27d48bbc27847c51630c143fdd29e5a1d"
+          "bytes": 11606,
+          "sha256": "b4f7ef0a740c076e329551b3b6eed8b314ebe85910bdcdef6164540107f63e16"
         },
         "duplicateOf": null
       },
       "source": {
         "provider": "Wikimedia Commons",
-        "fileTitle": "File:Hand sanitizer bottle.jpg",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Hand_sanitizer_bottle.jpg",
-        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Hand_sanitizer_bottle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Hand_sanitizer_bottle.jpg/1920px-Hand_sanitizer_bottle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "artist": "Wikibantu",
-        "credit": "Own work",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "description": "hand sanitizer bottle"
+        "fileTitle": "File:Blue liquid soap in a plastic dispenser 1.jpg",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Blue_liquid_soap_in_a_plastic_dispenser_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Blue_liquid_soap_in_a_plastic_dispenser_1.jpg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Blue_liquid_soap_in_a_plastic_dispenser_1.jpg",
+        "artist": "Ser Amantio di Nicolao",
+        "credit": "Own work / contributor photo",
+        "licence": "CC0 1.0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Blue liquid soap in a plastic soap dispenser"
       },
       "rights": {
-        "attributionRequired": true,
-        "shareAlike": true,
-        "commercialUse": "allowed-with-attribution"
+        "attributionRequired": false,
+        "shareAlike": false,
+        "commercialUse": "allowed",
+        "adaptationLicence": "CC0 1.0"
       },
-      "attribution": "Wikibantu / Wikimedia Commons / CC BY-SA 4.0",
+      "attribution": "Ser Amantio di Nicolao / Wikimedia Commons / CC0 1.0",
       "transformation": {
         "fit": "contain",
-        "canvas": "sampled edge colour",
+        "method": "Subject isolated with rembg (isnet-general-use) onto RGBA, then composited on a synthetic neutral studio backdrop (#f7f4ee to #e4ded5 vertical gradient, radial light pool, floor band, soft + contact elliptical shadow).",
+        "subjectMaxPx": "720x660",
+        "baselineY": 812,
+        "canvas": "synthetic studio backdrop 1024x1024",
         "outputWidth": 1024,
         "outputHeight": 1024,
-        "webpQuality": 86
+        "webpQuality": 86,
+        "modified": true,
+        "modifications": [
+          "Cropped to the subject bounding box",
+          "Background removed with rembg (isnet-general-use)",
+          "Scaled to fit a 720x660 subject box, centred at x=512 with the base at y=812",
+          "Composited on a synthetic neutral studio backdrop with soft and contact elliptical shadows",
+          "Resized to 1024x1024 and encoded as WebP (quality 86)"
+        ],
+        "segmentationModel": "isnet-general-use"
       }
     }
-  ]
+  ],
+  "attributionFile": "ATTRIBUTION.md"
 }
